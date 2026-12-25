@@ -1,0 +1,2748 @@
+{
+  "system": {
+    "model": "Mac17,2",
+    "chip": "Apple M5",
+    "ramGiB": 24.0,
+    "macOS": "26.5.2",
+    "chrome": "159.0.8154.59",
+    "headless": true,
+    "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "drawingBuffer": [
+      1920,
+      1080
+    ],
+    "viewport": [
+      1920,
+      1080
+    ],
+    "dpr": 1
+  },
+  "rounds": 3,
+  "snowSeed": "1428901853",
+  "assetRequests": [
+    "%E5%A4%AA%E6%B9%96.js",
+    "%E9%BB%84%E5%B1%B1.js"
+  ],
+  "idleSeconds": 1.0,
+  "startup": {
+    "atMs": 810.8999999761581,
+    "intervalsMs": [
+      66.7,
+      16.7,
+      16.6,
+      150,
+      16.7,
+      16.7,
+      16.6,
+      16.6,
+      33.3,
+      16.7,
+      16.8,
+      16.6,
+      16.7,
+      16.6,
+      16.6,
+      16.8,
+      16.6,
+      16.7,
+      16.6,
+      16.8,
+      16.6,
+      16.7,
+      200
+    ],
+    "state": {
+      "scene": "taihu",
+      "phase": "idle",
+      "trips": 0,
+      "quality": "high",
+      "textures": 26,
+      "geometries": 165,
+      "programs": 48,
+      "calls": 253,
+      "triangles": 1931215,
+      "width": 1920,
+      "height": 1080,
+      "position": [
+        -15.38,
+        0.9452795772149155,
+        29.8
+      ],
+      "prepared": false
+    },
+    "stats": {
+      "frames": 23,
+      "elapsedMs": 766.7,
+      "fps": 30.0,
+      "frameMs": {
+        "min": 16.6,
+        "median": 16.7,
+        "p95": 150,
+        "max": 200
+      },
+      "over25ms": 4,
+      "over50ms": 3,
+      "estimatedMissedAt60Hz": 23
+    },
+    "memory": {
+      "rssAtMs": 862.4,
+      "stage": "loading",
+      "rendererPids": [
+        86044,
+        86045
+      ],
+      "rendererRssMiB": 577.17,
+      "gpuPids": [
+        86038
+      ],
+      "gpuRssMiB": 244.2,
+      "heapAtMs": 862.7,
+      "jsHeapMiB": 43.23,
+      "backingMiB": 128.82
+    }
+  },
+  "idle": {
+    "taihu": {
+      "intervalsMs": [
+        33.3,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        50,
+        33.3,
+        33.3,
+        33.4,
+        66.7,
+        49.9,
+        33.4,
+        33.3,
+        16.7,
+        16.7,
+        33.2,
+        16.7,
+        33.4,
+        16.7,
+        16.7,
+        33.2,
+        50,
+        50.1
+      ],
+      "state": {
+        "scene": "taihu",
+        "phase": "idle",
+        "trips": 0,
+        "quality": "high",
+        "textures": 26,
+        "geometries": 165,
+        "programs": 48,
+        "calls": 135,
+        "triangles": 1075298,
+        "width": 1920,
+        "height": 1080,
+        "position": [
+          -15.38,
+          0.9441000104996898,
+          29.8
+        ],
+        "prepared": false
+      },
+      "stats": {
+        "frames": 40,
+        "elapsedMs": 1000.0,
+        "fps": 40.0,
+        "frameMs": {
+          "min": 16.6,
+          "median": 16.7,
+          "p95": 50,
+          "max": 66.7
+        },
+        "over25ms": 14,
+        "over50ms": 2,
+        "estimatedMissedAt60Hz": 20
+      }
+    },
+    "huangshan": {
+      "intervalsMs": [
+        16.7,
+        16.5,
+        16.8,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.8,
+        16.6,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        33.3,
+        16.7,
+        33.4,
+        33.3,
+        33.3,
+        50,
+        16.7,
+        16.6,
+        16.7,
+        33.3,
+        16.7,
+        16.7,
+        33.3,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        33.3,
+        50,
+        33.4,
+        50,
+        33.3,
+        16.6,
+        16.7,
+        16.7
+      ],
+      "state": {
+        "scene": "huangshan",
+        "phase": "idle",
+        "trips": 1,
+        "quality": "high",
+        "textures": 23,
+        "geometries": 43,
+        "programs": 28,
+        "calls": 42,
+        "triangles": 556393,
+        "width": 1920,
+        "height": 1080,
+        "position": [
+          0,
+          7.038,
+          10.66
+        ],
+        "prepared": false
+      },
+      "stats": {
+        "frames": 46,
+        "elapsedMs": 1016.6,
+        "fps": 45.25,
+        "frameMs": {
+          "min": 16.5,
+          "median": 16.7,
+          "p95": 50,
+          "max": 50
+        },
+        "over25ms": 12,
+        "over50ms": 0,
+        "estimatedMissedAt60Hz": 15
+      }
+    }
+  },
+  "motion": {},
+  "trips": [
+    {
+      "from": "taihu",
+      "state": {
+        "scene": "huangshan",
+        "phase": "idle",
+        "trips": 1,
+        "quality": "high",
+        "textures": 23,
+        "geometries": 43,
+        "programs": 28,
+        "calls": 42,
+        "triangles": 556393,
+        "width": 1920,
+        "height": 1080,
+        "position": [
+          0,
+          7.038000000005153,
+          10.66
+        ],
+        "prepared": false
+      },
+      "switchedMs": 1116,
+      "durationMs": 1614,
+      "intervalsMs": [
+        50,
+        16.6,
+        50,
+        16.6,
+        16.7,
+        33.3,
+        16.7,
+        33.4,
+        16.6,
+        16.7,
+        33.4,
+        33.2,
+        16.7,
+        33.4,
+        33.2,
+        33.5,
+        83.3,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.8,
+        16.6,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        66.6,
+        33.4,
+        50,
+        33.3,
+        116.6,
+        16.8,
+        16.6,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        33.4,
+        33.3,
+        16.6,
+        33.4,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.6,
+        16.7
+      ],
+      "stats": {
+        "frames": 66,
+        "elapsedMs": 1616.5,
+        "fps": 40.83,
+        "frameMs": {
+          "min": 16.6,
+          "median": 16.7,
+          "p95": 50,
+          "max": 116.6
+        },
+        "over25ms": 18,
+        "over50ms": 3,
+        "estimatedMissedAt60Hz": 31
+      }
+    },
+    {
+      "from": "huangshan",
+      "state": {
+        "scene": "taihu",
+        "phase": "idle",
+        "trips": 2,
+        "quality": "high",
+        "textures": 28,
+        "geometries": 165,
+        "programs": 49,
+        "calls": 135,
+        "triangles": 1075298,
+        "width": 1920,
+        "height": 1080,
+        "position": [
+          -15.38,
+          0.9441000105006794,
+          29.8
+        ],
+        "prepared": false
+      },
+      "switchedMs": 994.3000000119209,
+      "durationMs": 1610.6000000238419,
+      "intervalsMs": [
+        16.6,
+        16.7,
+        33.3,
+        16.7,
+        33.4,
+        16.6,
+        16.7,
+        33.3,
+        16.7,
+        16.6,
+        16.7,
+        33.3,
+        16.7,
+        16.7,
+        66.6,
+        33.3,
+        116.7,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.5,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        33.3,
+        33.5,
+        33.3,
+        33.2,
+        33.4,
+        33.3,
+        33.4,
+        33.3,
+        16.7,
+        33.3,
+        16.7,
+        16.6,
+        33.3,
+        16.8,
+        33.2,
+        16.8,
+        16.6,
+        33.4,
+        49.9,
+        66.7,
+        33.3,
+        16.7,
+        16.7,
+        33.3,
+        33.4,
+        16.6,
+        33.3,
+        16.7
+      ],
+      "stats": {
+        "frames": 62,
+        "elapsedMs": 1616.6,
+        "fps": 38.35,
+        "frameMs": {
+          "min": 16.5,
+          "median": 16.7,
+          "p95": 49.9,
+          "max": 116.7
+        },
+        "over25ms": 25,
+        "over50ms": 3,
+        "estimatedMissedAt60Hz": 35
+      }
+    },
+    {
+      "from": "taihu",
+      "state": {
+        "scene": "huangshan",
+        "phase": "idle",
+        "trips": 3,
+        "quality": "high",
+        "textures": 23,
+        "geometries": 43,
+        "programs": 28,
+        "calls": 42,
+        "triangles": 556393,
+        "width": 1920,
+        "height": 1080,
+        "position": [
+          0,
+          7.038000000001678,
+          10.66
+        ],
+        "prepared": false
+      },
+      "switchedMs": 990.5,
+      "durationMs": 1589.2000000178814,
+      "intervalsMs": [
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        33.4,
+        16.6,
+        33.4,
+        49.9,
+        33.4,
+        100,
+        33.3,
+        16.7,
+        16.6,
+        83.4,
+        16.7,
+        16.6,
+        16.7,
+        33.3,
+        66.7,
+        49.9,
+        33.4,
+        16.7,
+        33.3,
+        33.3,
+        33.3,
+        33.4,
+        16.6,
+        50.1,
+        16.6,
+        33.3,
+        33.4,
+        50,
+        33.3,
+        33.4,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.8,
+        16.6,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.8,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7
+      ],
+      "stats": {
+        "frames": 62,
+        "elapsedMs": 1600.0,
+        "fps": 38.75,
+        "frameMs": {
+          "min": 16.6,
+          "median": 16.7,
+          "p95": 50.1,
+          "max": 100
+        },
+        "over25ms": 21,
+        "over50ms": 4,
+        "estimatedMissedAt60Hz": 34
+      }
+    },
+    {
+      "from": "huangshan",
+      "state": {
+        "scene": "taihu",
+        "phase": "idle",
+        "trips": 4,
+        "quality": "high",
+        "textures": 28,
+        "geometries": 165,
+        "programs": 49,
+        "calls": 135,
+        "triangles": 1075298,
+        "width": 1920,
+        "height": 1080,
+        "position": [
+          -15.38,
+          0.9441000105000185,
+          29.8
+        ],
+        "prepared": false
+      },
+      "switchedMs": 998.6999999880791,
+      "durationMs": 1666,
+      "intervalsMs": [
+        16.7,
+        16.7,
+        33.3,
+        16.7,
+        33.3,
+        83.3,
+        16.7,
+        16.7,
+        33.3,
+        33.3,
+        33.4,
+        16.7,
+        16.6,
+        33.4,
+        16.6,
+        16.7,
+        83.3,
+        33.3,
+        16.7,
+        16.7,
+        16.6,
+        33.4,
+        33.3,
+        33.3,
+        50,
+        33.4,
+        33.3,
+        33.3,
+        33.4,
+        33.2,
+        33.4,
+        16.6,
+        33.4,
+        33.4,
+        16.6,
+        16.7,
+        33.3,
+        16.6,
+        16.8,
+        33.3,
+        16.6,
+        33.4,
+        33.3,
+        16.7,
+        33.3,
+        16.7,
+        33.3,
+        33.3,
+        16.7,
+        16.6,
+        33.4,
+        16.7,
+        33.3,
+        33.3,
+        16.7,
+        33.3,
+        83.4
+      ],
+      "stats": {
+        "frames": 57,
+        "elapsedMs": 1666.7,
+        "fps": 34.2,
+        "frameMs": {
+          "min": 16.6,
+          "median": 33.3,
+          "p95": 83.3,
+          "max": 83.4
+        },
+        "over25ms": 33,
+        "over50ms": 3,
+        "estimatedMissedAt60Hz": 43
+      }
+    },
+    {
+      "from": "taihu",
+      "state": {
+        "scene": "huangshan",
+        "phase": "idle",
+        "trips": 5,
+        "quality": "high",
+        "textures": 23,
+        "geometries": 43,
+        "programs": 28,
+        "calls": 42,
+        "triangles": 556393,
+        "width": 1920,
+        "height": 1080,
+        "position": [
+          0,
+          7.038000000000336,
+          10.66
+        ],
+        "prepared": false
+      },
+      "switchedMs": 1020.6999999880791,
+      "durationMs": 1623.7999999821186,
+      "intervalsMs": [
+        16.6,
+        16.6,
+        33.4,
+        50,
+        33.3,
+        33.3,
+        33.4,
+        16.7,
+        83.3,
+        33.3,
+        33.3,
+        50.1,
+        33.3,
+        33.3,
+        83.4,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        33.3,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        33.4,
+        16.6,
+        50.1,
+        49.9,
+        66.7,
+        50,
+        33.4,
+        66.6,
+        33.4,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        33.4,
+        16.7,
+        16.6,
+        16.8,
+        16.6,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        33.4,
+        33.3,
+        33.4,
+        33.3
+      ],
+      "stats": {
+        "frames": 58,
+        "elapsedMs": 1649.9,
+        "fps": 35.15,
+        "frameMs": {
+          "min": 16.6,
+          "median": 16.7,
+          "p95": 66.7,
+          "max": 83.4
+        },
+        "over25ms": 26,
+        "over50ms": 6,
+        "estimatedMissedAt60Hz": 41
+      }
+    },
+    {
+      "from": "huangshan",
+      "state": {
+        "scene": "taihu",
+        "phase": "idle",
+        "trips": 6,
+        "quality": "high",
+        "textures": 28,
+        "geometries": 165,
+        "programs": 49,
+        "calls": 135,
+        "triangles": 1075298,
+        "width": 1920,
+        "height": 1080,
+        "position": [
+          -15.38,
+          0.9441000105013733,
+          29.8
+        ],
+        "prepared": false
+      },
+      "switchedMs": 935.9000000059605,
+      "durationMs": 1550.5,
+      "intervalsMs": [
+        33.2,
+        16.7,
+        33.4,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        33.3,
+        16.8,
+        16.6,
+        16.7,
+        50,
+        33.2,
+        16.7,
+        83.4,
+        16.7,
+        16.7,
+        16.6,
+        150,
+        33.3,
+        33.4,
+        16.6,
+        33.4,
+        16.6,
+        16.7,
+        33.3,
+        16.7,
+        16.6,
+        33.4,
+        16.6,
+        33.4,
+        16.6,
+        16.7,
+        16.7,
+        33.3,
+        16.6,
+        33.4,
+        33.3,
+        33.4,
+        50,
+        33.3,
+        33.4,
+        16.6,
+        33.3,
+        16.7,
+        33.4,
+        33.3,
+        16.6,
+        33.3,
+        16.7,
+        16.7,
+        33.3,
+        16.6
+      ],
+      "stats": {
+        "frames": 56,
+        "elapsedMs": 1549.8,
+        "fps": 36.13,
+        "frameMs": {
+          "min": 16.6,
+          "median": 16.7,
+          "p95": 50,
+          "max": 150
+        },
+        "over25ms": 25,
+        "over50ms": 2,
+        "estimatedMissedAt60Hz": 37
+      }
+    }
+  ],
+  "transfers": {
+    "huangshan": {
+      "frameStats": {
+        "frames": 186,
+        "elapsedMs": 4866.4,
+        "fps": 38.22,
+        "frameMs": {
+          "min": 16.6,
+          "median": 16.7,
+          "p95": 66.6,
+          "max": 116.6
+        },
+        "over25ms": 65,
+        "over50ms": 13,
+        "estimatedMissedAt60Hz": 106
+      },
+      "durationMs": {
+        "min": 1589.2,
+        "median": 1614,
+        "p95": 1623.8,
+        "max": 1623.8
+      },
+      "switchedMs": {
+        "min": 990.5,
+        "median": 1020.7,
+        "p95": 1116,
+        "max": 1116
+      }
+    },
+    "taihu": {
+      "frameStats": {
+        "frames": 175,
+        "elapsedMs": 4833.1,
+        "fps": 36.21,
+        "frameMs": {
+          "min": 16.5,
+          "median": 16.7,
+          "p95": 50,
+          "max": 150
+        },
+        "over25ms": 83,
+        "over50ms": 8,
+        "estimatedMissedAt60Hz": 115
+      },
+      "durationMs": {
+        "min": 1550.5,
+        "median": 1610.6,
+        "p95": 1666,
+        "max": 1666
+      },
+      "switchedMs": {
+        "min": 935.9,
+        "median": 994.3,
+        "p95": 998.7,
+        "max": 998.7
+      }
+    },
+    "all": {
+      "frameStats": {
+        "frames": 361,
+        "elapsedMs": 9699.5,
+        "fps": 37.22,
+        "frameMs": {
+          "min": 16.5,
+          "median": 16.7,
+          "p95": 50.1,
+          "max": 150
+        },
+        "over25ms": 148,
+        "over50ms": 21,
+        "estimatedMissedAt60Hz": 221
+      },
+      "durationMs": {
+        "min": 1550.5,
+        "median": 1612.3,
+        "p95": 1666,
+        "max": 1666
+      },
+      "switchedMs": {
+        "min": 935.9,
+        "median": 996.5,
+        "p95": 1116,
+        "max": 1116
+      }
+    }
+  },
+  "memory": {
+    "systemAtStart": "System-wide memory free percentage: 29%",
+    "systemAtEnd": "System-wide memory free percentage: 23%",
+    "periodMs": 250.0,
+    "settleMs": 500.0,
+    "blank": {
+      "rssAtMs": 14.7,
+      "stage": "blank",
+      "rendererPids": [
+        86044,
+        86045
+      ],
+      "rendererRssMiB": 192.03,
+      "gpuPids": [
+        86038
+      ],
+      "gpuRssMiB": 99.92,
+      "heapAtMs": 14.9,
+      "jsHeapMiB": 0.58,
+      "backingMiB": 0.0
+    },
+    "checkpoints": [
+      {
+        "state": {
+          "scene": "taihu",
+          "phase": "idle",
+          "trips": 0,
+          "quality": "high",
+          "textures": 26,
+          "geometries": 165,
+          "programs": 48,
+          "calls": 135,
+          "triangles": 1075298,
+          "width": 1920,
+          "height": 1080,
+          "position": [
+            -15.38,
+            0.9441000105012761,
+            29.8
+          ],
+          "prepared": false
+        },
+        "rssAtMs": 1475.1,
+        "stage": "settling-0",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 371.48,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 214.31,
+        "heapAtMs": 1475.4,
+        "jsHeapMiB": 43.96,
+        "backingMiB": 128.82
+      },
+      {
+        "state": {
+          "scene": "huangshan",
+          "phase": "idle",
+          "trips": 1,
+          "quality": "high",
+          "textures": 23,
+          "geometries": 43,
+          "programs": 28,
+          "calls": 42,
+          "triangles": 556393,
+          "width": 1920,
+          "height": 1080,
+          "position": [
+            0,
+            7.038000000000001,
+            10.66
+          ],
+          "prepared": false
+        },
+        "rssAtMs": 4625.8,
+        "stage": "settling-1",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 473.23,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 237.3,
+        "heapAtMs": 4626.1,
+        "jsHeapMiB": 47.41,
+        "backingMiB": 177.96
+      },
+      {
+        "state": {
+          "scene": "taihu",
+          "phase": "idle",
+          "trips": 2,
+          "quality": "high",
+          "textures": 28,
+          "geometries": 165,
+          "programs": 49,
+          "calls": 135,
+          "triangles": 1075298,
+          "width": 1920,
+          "height": 1080,
+          "position": [
+            -15.38,
+            0.9441000104996898,
+            29.8
+          ],
+          "prepared": false
+        },
+        "rssAtMs": 7798.8,
+        "stage": "settling-2",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 379.62,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 221.73,
+        "heapAtMs": 7799.2,
+        "jsHeapMiB": 51.55,
+        "backingMiB": 227.82
+      },
+      {
+        "state": {
+          "scene": "huangshan",
+          "phase": "idle",
+          "trips": 3,
+          "quality": "high",
+          "textures": 23,
+          "geometries": 43,
+          "programs": 28,
+          "calls": 42,
+          "triangles": 556393,
+          "width": 1920,
+          "height": 1080,
+          "position": [
+            0,
+            7.038000000000001,
+            10.66
+          ],
+          "prepared": false
+        },
+        "rssAtMs": 9902.3,
+        "stage": "settling-3",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 323.47,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 216.81,
+        "heapAtMs": 9902.5,
+        "jsHeapMiB": 55.52,
+        "backingMiB": 247.34
+      },
+      {
+        "state": {
+          "scene": "taihu",
+          "phase": "idle",
+          "trips": 4,
+          "quality": "high",
+          "textures": 28,
+          "geometries": 165,
+          "programs": 49,
+          "calls": 135,
+          "triangles": 1075298,
+          "width": 1920,
+          "height": 1080,
+          "position": [
+            -15.38,
+            0.9441000104996898,
+            29.8
+          ],
+          "prepared": false
+        },
+        "rssAtMs": 12081.4,
+        "stage": "settling-4",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 402.31,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 230.03,
+        "heapAtMs": 12081.7,
+        "jsHeapMiB": 59.26,
+        "backingMiB": 297.2
+      },
+      {
+        "state": {
+          "scene": "huangshan",
+          "phase": "idle",
+          "trips": 5,
+          "quality": "high",
+          "textures": 23,
+          "geometries": 43,
+          "programs": 28,
+          "calls": 42,
+          "triangles": 556393,
+          "width": 1920,
+          "height": 1080,
+          "position": [
+            0,
+            7.038,
+            10.66
+          ],
+          "prepared": false
+        },
+        "rssAtMs": 14220.0,
+        "stage": "settling-5",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 398.42,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 241.11,
+        "heapAtMs": 14220.3,
+        "jsHeapMiB": 62.44,
+        "backingMiB": 316.71
+      },
+      {
+        "state": {
+          "scene": "taihu",
+          "phase": "idle",
+          "trips": 6,
+          "quality": "high",
+          "textures": 28,
+          "geometries": 165,
+          "programs": 49,
+          "calls": 135,
+          "triangles": 1075298,
+          "width": 1920,
+          "height": 1080,
+          "position": [
+            -15.38,
+            0.9441000104996898,
+            29.8
+          ],
+          "prepared": false
+        },
+        "rssAtMs": 16283.7,
+        "stage": "settling-6",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 488.02,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 231.16,
+        "heapAtMs": 16284.3,
+        "jsHeapMiB": 53.2,
+        "backingMiB": 92.92
+      }
+    ],
+    "rssHistory": [
+      {
+        "rssAtMs": 53.4,
+        "stage": "loading",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 203.97,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 100.92
+      },
+      {
+        "rssAtMs": 292.3,
+        "stage": "loading",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 328.45,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 111.16
+      },
+      {
+        "rssAtMs": 544.4,
+        "stage": "loading",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 567.69,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 119.52
+      },
+      {
+        "rssAtMs": 792.6,
+        "stage": "loading",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 571.89,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 233.73
+      },
+      {
+        "rssAtMs": 1052.1,
+        "stage": "settling-0",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 367.58,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 212.88
+      },
+      {
+        "rssAtMs": 1292.6,
+        "stage": "settling-0",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 370.25,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 214.02
+      },
+      {
+        "rssAtMs": 1544.5,
+        "stage": "idle-taihu",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 372.58,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 214.34
+      },
+      {
+        "rssAtMs": 1795.2,
+        "stage": "idle-taihu",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 373.09,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 214.45
+      },
+      {
+        "rssAtMs": 2043.8,
+        "stage": "idle-taihu",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 374.55,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 210.17
+      },
+      {
+        "rssAtMs": 2295.1,
+        "stage": "idle-taihu",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 375.55,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 209.44
+      },
+      {
+        "rssAtMs": 2547.5,
+        "stage": "transfer-1",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 377.22,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 209.45
+      },
+      {
+        "rssAtMs": 2799.7,
+        "stage": "transfer-1",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 487.38,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 228.05
+      },
+      {
+        "rssAtMs": 3053.1,
+        "stage": "transfer-1",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 487.41,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 250.22
+      },
+      {
+        "rssAtMs": 3299.6,
+        "stage": "transfer-1",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 487.34,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 243.58
+      },
+      {
+        "rssAtMs": 3549.7,
+        "stage": "transfer-1",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 470.75,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 244.0
+      },
+      {
+        "rssAtMs": 3803.4,
+        "stage": "transfer-1",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 472.56,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 237.56
+      },
+      {
+        "rssAtMs": 4053.5,
+        "stage": "transfer-1",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 473.11,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 237.28
+      },
+      {
+        "rssAtMs": 4305.2,
+        "stage": "settling-1",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 473.23,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 237.3
+      },
+      {
+        "rssAtMs": 4556.9,
+        "stage": "settling-1",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 473.23,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 237.3
+      },
+      {
+        "rssAtMs": 4809.3,
+        "stage": "idle-huangshan",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 473.25,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 237.3
+      },
+      {
+        "rssAtMs": 5059.8,
+        "stage": "idle-huangshan",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 473.38,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 237.3
+      },
+      {
+        "rssAtMs": 5313.0,
+        "stage": "idle-huangshan",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 435.38,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 235.53
+      },
+      {
+        "rssAtMs": 5564.9,
+        "stage": "idle-huangshan",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 435.45,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 235.53
+      },
+      {
+        "rssAtMs": 5813.2,
+        "stage": "transfer-2",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 513.88,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 232.72
+      },
+      {
+        "rssAtMs": 6071.9,
+        "stage": "transfer-2",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 521.22,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 211.95
+      },
+      {
+        "rssAtMs": 6326.0,
+        "stage": "transfer-2",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 485.31,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 245.3
+      },
+      {
+        "rssAtMs": 6564.5,
+        "stage": "transfer-2",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 485.36,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 245.0
+      },
+      {
+        "rssAtMs": 6815.9,
+        "stage": "transfer-2",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 470.17,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 226.09
+      },
+      {
+        "rssAtMs": 7067.7,
+        "stage": "transfer-2",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 470.23,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 226.47
+      },
+      {
+        "rssAtMs": 7316.0,
+        "stage": "settling-2",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 377.22,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 221.64
+      },
+      {
+        "rssAtMs": 7567.8,
+        "stage": "settling-2",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 378.62,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 221.72
+      },
+      {
+        "rssAtMs": 7819.3,
+        "stage": "transfer-3",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 386.27,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 221.73
+      },
+      {
+        "rssAtMs": 8097.0,
+        "stage": "transfer-3",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 429.8,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 242.25
+      },
+      {
+        "rssAtMs": 8331.2,
+        "stage": "transfer-3",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 412.55,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 246.92
+      },
+      {
+        "rssAtMs": 8575.8,
+        "stage": "transfer-3",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 354.2,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 228.22
+      },
+      {
+        "rssAtMs": 8828.0,
+        "stage": "transfer-3",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 337.77,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 228.44
+      },
+      {
+        "rssAtMs": 9075.3,
+        "stage": "transfer-3",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 338.0,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 222.34
+      },
+      {
+        "rssAtMs": 9328.6,
+        "stage": "transfer-3",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 323.62,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 218.94
+      },
+      {
+        "rssAtMs": 9578.5,
+        "stage": "settling-3",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 324.11,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 216.69
+      },
+      {
+        "rssAtMs": 9827.6,
+        "stage": "settling-3",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 325.08,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 216.69
+      },
+      {
+        "rssAtMs": 10079.2,
+        "stage": "transfer-4",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 415.64,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 216.91
+      },
+      {
+        "rssAtMs": 10332.8,
+        "stage": "transfer-4",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 423.09,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 234.84
+      },
+      {
+        "rssAtMs": 10583.9,
+        "stage": "transfer-4",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 421.89,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 253.14
+      },
+      {
+        "rssAtMs": 10832.3,
+        "stage": "transfer-4",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 415.59,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 250.8
+      },
+      {
+        "rssAtMs": 11083.2,
+        "stage": "transfer-4",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 400.95,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 230.83
+      },
+      {
+        "rssAtMs": 11334.9,
+        "stage": "transfer-4",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 402.22,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 230.83
+      },
+      {
+        "rssAtMs": 11583.7,
+        "stage": "settling-4",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 402.28,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 230.86
+      },
+      {
+        "rssAtMs": 11834.5,
+        "stage": "settling-4",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 402.3,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 230.83
+      },
+      {
+        "rssAtMs": 12093.7,
+        "stage": "transfer-5",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 402.38,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 230.03
+      },
+      {
+        "rssAtMs": 12342.5,
+        "stage": "transfer-5",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 443.56,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 242.23
+      },
+      {
+        "rssAtMs": 12594.2,
+        "stage": "transfer-5",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 444.91,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 251.09
+      },
+      {
+        "rssAtMs": 12844.4,
+        "stage": "transfer-5",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 416.92,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 251.72
+      },
+      {
+        "rssAtMs": 13094.2,
+        "stage": "transfer-5",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 416.98,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 251.91
+      },
+      {
+        "rssAtMs": 13345.9,
+        "stage": "transfer-5",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 398.14,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 241.23
+      },
+      {
+        "rssAtMs": 13595.0,
+        "stage": "transfer-5",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 398.38,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 241.11
+      },
+      {
+        "rssAtMs": 13845.9,
+        "stage": "settling-5",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 398.41,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 241.11
+      },
+      {
+        "rssAtMs": 14096.4,
+        "stage": "settling-5",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 398.41,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 241.11
+      },
+      {
+        "rssAtMs": 14352.2,
+        "stage": "transfer-6",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 475.58,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 241.11
+      },
+      {
+        "rssAtMs": 14602.1,
+        "stage": "transfer-6",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 511.23,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 252.06
+      },
+      {
+        "rssAtMs": 14851.5,
+        "stage": "transfer-6",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 511.23,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 253.67
+      },
+      {
+        "rssAtMs": 15105.3,
+        "stage": "transfer-6",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 509.42,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 252.05
+      },
+      {
+        "rssAtMs": 15400.8,
+        "stage": "transfer-6",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 489.3,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 231.58
+      },
+      {
+        "rssAtMs": 15604.2,
+        "stage": "transfer-6",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 488.61,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 231.91
+      },
+      {
+        "rssAtMs": 15860.0,
+        "stage": "settling-6",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 488.03,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 231.94
+      },
+      {
+        "rssAtMs": 16105.7,
+        "stage": "settling-6",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 488.03,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 231.16
+      },
+      {
+        "rssAtMs": 16356.9,
+        "stage": "after-loops",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 488.02,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 231.16
+      },
+      {
+        "rssAtMs": 16608.3,
+        "stage": "after-loops",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 488.05,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 231.16
+      },
+      {
+        "rssAtMs": 16859.9,
+        "stage": "after-loops",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 488.05,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 231.16
+      },
+      {
+        "rssAtMs": 17109.1,
+        "stage": "after-loops",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 488.88,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 231.19
+      },
+      {
+        "rssAtMs": 17360.6,
+        "stage": "after-loops",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 488.38,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 230.7
+      },
+      {
+        "rssAtMs": 17610.7,
+        "stage": "after-loops",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 488.38,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 230.72
+      },
+      {
+        "rssAtMs": 17862.1,
+        "stage": "after-loops",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 488.38,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 230.28
+      },
+      {
+        "rssAtMs": 18116.9,
+        "stage": "after-loops",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 390.53,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 220.22
+      },
+      {
+        "rssAtMs": 18365.4,
+        "stage": "after-loops",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 391.66,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 220.22
+      },
+      {
+        "rssAtMs": 18615.5,
+        "stage": "after-loops",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 393.31,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 220.22
+      },
+      {
+        "rssAtMs": 18867.6,
+        "stage": "after-loops",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 394.84,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 220.17
+      },
+      {
+        "rssAtMs": 19116.6,
+        "stage": "after-loops",
+        "rendererPids": [
+          86044,
+          86045
+        ],
+        "rendererRssMiB": 394.25,
+        "gpuPids": [
+          86038
+        ],
+        "gpuRssMiB": 220.19
+      }
+    ],
+    "heapHistory": [
+      {
+        "heapAtMs": 66.7,
+        "stage": "loading",
+        "jsHeapMiB": 0.97,
+        "backingMiB": 0.0
+      },
+      {
+        "heapAtMs": 310.0,
+        "stage": "loading",
+        "jsHeapMiB": 29.06,
+        "backingMiB": 14.2
+      },
+      {
+        "heapAtMs": 545.0,
+        "stage": "loading",
+        "jsHeapMiB": 40.99,
+        "backingMiB": 128.47
+      },
+      {
+        "heapAtMs": 839.8,
+        "stage": "loading",
+        "jsHeapMiB": 47.06,
+        "backingMiB": 128.82
+      },
+      {
+        "heapAtMs": 1052.4,
+        "stage": "settling-0",
+        "jsHeapMiB": 37.51,
+        "backingMiB": 128.82
+      },
+      {
+        "heapAtMs": 1293.9,
+        "stage": "settling-0",
+        "jsHeapMiB": 41.26,
+        "backingMiB": 128.82
+      },
+      {
+        "heapAtMs": 1546.0,
+        "stage": "idle-taihu",
+        "jsHeapMiB": 45.38,
+        "backingMiB": 128.82
+      },
+      {
+        "heapAtMs": 1796.5,
+        "stage": "idle-taihu",
+        "jsHeapMiB": 35.84,
+        "backingMiB": 128.82
+      },
+      {
+        "heapAtMs": 2046.6,
+        "stage": "idle-taihu",
+        "jsHeapMiB": 37.35,
+        "backingMiB": 128.82
+      },
+      {
+        "heapAtMs": 2296.8,
+        "stage": "idle-taihu",
+        "jsHeapMiB": 38.68,
+        "backingMiB": 128.82
+      },
+      {
+        "heapAtMs": 2550.1,
+        "stage": "transfer-1",
+        "jsHeapMiB": 40.53,
+        "backingMiB": 128.82
+      },
+      {
+        "heapAtMs": 2801.8,
+        "stage": "transfer-1",
+        "jsHeapMiB": 48.02,
+        "backingMiB": 177.96
+      },
+      {
+        "heapAtMs": 3054.2,
+        "stage": "transfer-1",
+        "jsHeapMiB": 50.09,
+        "backingMiB": 177.96
+      },
+      {
+        "heapAtMs": 3305.1,
+        "stage": "transfer-1",
+        "jsHeapMiB": 53.48,
+        "backingMiB": 177.96
+      },
+      {
+        "heapAtMs": 3617.4,
+        "stage": "transfer-1",
+        "jsHeapMiB": 55.29,
+        "backingMiB": 177.96
+      },
+      {
+        "heapAtMs": 3806.2,
+        "stage": "transfer-1",
+        "jsHeapMiB": 56.46,
+        "backingMiB": 177.96
+      },
+      {
+        "heapAtMs": 4056.2,
+        "stage": "transfer-1",
+        "jsHeapMiB": 45.28,
+        "backingMiB": 177.96
+      },
+      {
+        "heapAtMs": 4311.8,
+        "stage": "settling-1",
+        "jsHeapMiB": 46.5,
+        "backingMiB": 177.96
+      },
+      {
+        "heapAtMs": 4558.2,
+        "stage": "settling-1",
+        "jsHeapMiB": 47.22,
+        "backingMiB": 177.96
+      },
+      {
+        "heapAtMs": 4810.3,
+        "stage": "idle-huangshan",
+        "jsHeapMiB": 47.94,
+        "backingMiB": 177.96
+      },
+      {
+        "heapAtMs": 5062.2,
+        "stage": "idle-huangshan",
+        "jsHeapMiB": 48.5,
+        "backingMiB": 177.96
+      },
+      {
+        "heapAtMs": 5314.3,
+        "stage": "idle-huangshan",
+        "jsHeapMiB": 48.97,
+        "backingMiB": 177.96
+      },
+      {
+        "heapAtMs": 5567.5,
+        "stage": "idle-huangshan",
+        "jsHeapMiB": 49.59,
+        "backingMiB": 177.96
+      },
+      {
+        "heapAtMs": 5843.4,
+        "stage": "transfer-2",
+        "jsHeapMiB": 48.39,
+        "backingMiB": 225.68
+      },
+      {
+        "heapAtMs": 6188.7,
+        "stage": "transfer-2",
+        "jsHeapMiB": 54.66,
+        "backingMiB": 227.82
+      },
+      {
+        "heapAtMs": 6330.8,
+        "stage": "transfer-2",
+        "jsHeapMiB": 55.25,
+        "backingMiB": 227.82
+      },
+      {
+        "heapAtMs": 6578.2,
+        "stage": "transfer-2",
+        "jsHeapMiB": 55.7,
+        "backingMiB": 227.82
+      },
+      {
+        "heapAtMs": 6829.0,
+        "stage": "transfer-2",
+        "jsHeapMiB": 57.26,
+        "backingMiB": 227.82
+      },
+      {
+        "heapAtMs": 7080.3,
+        "stage": "transfer-2",
+        "jsHeapMiB": 58.52,
+        "backingMiB": 227.82
+      },
+      {
+        "heapAtMs": 7331.0,
+        "stage": "settling-2",
+        "jsHeapMiB": 48.34,
+        "backingMiB": 227.82
+      },
+      {
+        "heapAtMs": 7581.2,
+        "stage": "settling-2",
+        "jsHeapMiB": 49.79,
+        "backingMiB": 227.82
+      },
+      {
+        "heapAtMs": 7832.3,
+        "stage": "transfer-3",
+        "jsHeapMiB": 52.16,
+        "backingMiB": 246.6
+      },
+      {
+        "heapAtMs": 8098.6,
+        "stage": "transfer-3",
+        "jsHeapMiB": 48.6,
+        "backingMiB": 247.34
+      },
+      {
+        "heapAtMs": 8352.2,
+        "stage": "transfer-3",
+        "jsHeapMiB": 50.31,
+        "backingMiB": 247.34
+      },
+      {
+        "heapAtMs": 8604.2,
+        "stage": "transfer-3",
+        "jsHeapMiB": 51.65,
+        "backingMiB": 247.34
+      },
+      {
+        "heapAtMs": 8852.5,
+        "stage": "transfer-3",
+        "jsHeapMiB": 52.96,
+        "backingMiB": 247.34
+      },
+      {
+        "heapAtMs": 9103.0,
+        "stage": "transfer-3",
+        "jsHeapMiB": 53.46,
+        "backingMiB": 247.34
+      },
+      {
+        "heapAtMs": 9355.6,
+        "stage": "transfer-3",
+        "jsHeapMiB": 54.09,
+        "backingMiB": 247.34
+      },
+      {
+        "heapAtMs": 9604.9,
+        "stage": "settling-3",
+        "jsHeapMiB": 54.67,
+        "backingMiB": 247.34
+      },
+      {
+        "heapAtMs": 9857.7,
+        "stage": "settling-3",
+        "jsHeapMiB": 55.45,
+        "backingMiB": 247.34
+      },
+      {
+        "heapAtMs": 10113.9,
+        "stage": "transfer-4",
+        "jsHeapMiB": 60.2,
+        "backingMiB": 295.41
+      },
+      {
+        "heapAtMs": 10424.1,
+        "stage": "transfer-4",
+        "jsHeapMiB": 51.77,
+        "backingMiB": 297.2
+      },
+      {
+        "heapAtMs": 10609.1,
+        "stage": "transfer-4",
+        "jsHeapMiB": 52.29,
+        "backingMiB": 297.2
+      },
+      {
+        "heapAtMs": 10861.0,
+        "stage": "transfer-4",
+        "jsHeapMiB": 52.9,
+        "backingMiB": 297.2
+      },
+      {
+        "heapAtMs": 11112.2,
+        "stage": "transfer-4",
+        "jsHeapMiB": 54.69,
+        "backingMiB": 297.2
+      },
+      {
+        "heapAtMs": 11362.6,
+        "stage": "transfer-4",
+        "jsHeapMiB": 56.4,
+        "backingMiB": 297.2
+      },
+      {
+        "heapAtMs": 11613.6,
+        "stage": "settling-4",
+        "jsHeapMiB": 57.28,
+        "backingMiB": 297.2
+      },
+      {
+        "heapAtMs": 11864.9,
+        "stage": "settling-4",
+        "jsHeapMiB": 58.09,
+        "backingMiB": 297.2
+      },
+      {
+        "heapAtMs": 12127.5,
+        "stage": "transfer-5",
+        "jsHeapMiB": 59.72,
+        "backingMiB": 315.97
+      },
+      {
+        "heapAtMs": 12366.5,
+        "stage": "transfer-5",
+        "jsHeapMiB": 60.72,
+        "backingMiB": 316.71
+      },
+      {
+        "heapAtMs": 12642.2,
+        "stage": "transfer-5",
+        "jsHeapMiB": 56.49,
+        "backingMiB": 316.71
+      },
+      {
+        "heapAtMs": 12868.9,
+        "stage": "transfer-5",
+        "jsHeapMiB": 58.53,
+        "backingMiB": 316.71
+      },
+      {
+        "heapAtMs": 13119.9,
+        "stage": "transfer-5",
+        "jsHeapMiB": 60.05,
+        "backingMiB": 316.71
+      },
+      {
+        "heapAtMs": 13370.9,
+        "stage": "transfer-5",
+        "jsHeapMiB": 60.71,
+        "backingMiB": 316.71
+      },
+      {
+        "heapAtMs": 13621.9,
+        "stage": "transfer-5",
+        "jsHeapMiB": 61.47,
+        "backingMiB": 316.71
+      },
+      {
+        "heapAtMs": 13872.9,
+        "stage": "settling-5",
+        "jsHeapMiB": 61.86,
+        "backingMiB": 316.71
+      },
+      {
+        "heapAtMs": 14126.1,
+        "stage": "settling-5",
+        "jsHeapMiB": 62.31,
+        "backingMiB": 316.71
+      },
+      {
+        "heapAtMs": 14384.5,
+        "stage": "transfer-6",
+        "jsHeapMiB": 51.36,
+        "backingMiB": 90.83
+      },
+      {
+        "heapAtMs": 14685.9,
+        "stage": "transfer-6",
+        "jsHeapMiB": 44.88,
+        "backingMiB": 92.92
+      },
+      {
+        "heapAtMs": 14877.2,
+        "stage": "transfer-6",
+        "jsHeapMiB": 45.17,
+        "backingMiB": 92.92
+      },
+      {
+        "heapAtMs": 15134.1,
+        "stage": "transfer-6",
+        "jsHeapMiB": 45.54,
+        "backingMiB": 92.92
+      },
+      {
+        "heapAtMs": 15404.8,
+        "stage": "transfer-6",
+        "jsHeapMiB": 47.44,
+        "backingMiB": 92.92
+      },
+      {
+        "heapAtMs": 15653.8,
+        "stage": "transfer-6",
+        "jsHeapMiB": 48.91,
+        "backingMiB": 92.92
+      },
+      {
+        "heapAtMs": 15904.7,
+        "stage": "settling-6",
+        "jsHeapMiB": 50.82,
+        "backingMiB": 92.92
+      },
+      {
+        "heapAtMs": 16156.0,
+        "stage": "settling-6",
+        "jsHeapMiB": 52.56,
+        "backingMiB": 92.92
+      },
+      {
+        "heapAtMs": 16407.0,
+        "stage": "after-loops",
+        "jsHeapMiB": 53.83,
+        "backingMiB": 92.92
+      },
+      {
+        "heapAtMs": 16658.2,
+        "stage": "after-loops",
+        "jsHeapMiB": 55.45,
+        "backingMiB": 92.92
+      },
+      {
+        "heapAtMs": 16909.5,
+        "stage": "after-loops",
+        "jsHeapMiB": 57.01,
+        "backingMiB": 92.92
+      },
+      {
+        "heapAtMs": 17159.5,
+        "stage": "after-loops",
+        "jsHeapMiB": 58.88,
+        "backingMiB": 92.92
+      },
+      {
+        "heapAtMs": 17410.6,
+        "stage": "after-loops",
+        "jsHeapMiB": 59.59,
+        "backingMiB": 92.92
+      },
+      {
+        "heapAtMs": 17660.4,
+        "stage": "after-loops",
+        "jsHeapMiB": 60.66,
+        "backingMiB": 92.92
+      },
+      {
+        "heapAtMs": 17912.7,
+        "stage": "after-loops",
+        "jsHeapMiB": 61.69,
+        "backingMiB": 92.92
+      },
+      {
+        "heapAtMs": 18163.7,
+        "stage": "after-loops",
+        "jsHeapMiB": 62.69,
+        "backingMiB": 92.92
+      },
+      {
+        "heapAtMs": 18413.3,
+        "stage": "after-loops",
+        "jsHeapMiB": 64.03,
+        "backingMiB": 92.92
+      },
+      {
+        "heapAtMs": 18663.8,
+        "stage": "after-loops",
+        "jsHeapMiB": 65.42,
+        "backingMiB": 92.92
+      },
+      {
+        "heapAtMs": 18914.0,
+        "stage": "after-loops",
+        "jsHeapMiB": 67.02,
+        "backingMiB": 92.92
+      },
+      {
+        "heapAtMs": 19165.4,
+        "stage": "after-loops",
+        "jsHeapMiB": 67.88,
+        "backingMiB": 92.92
+      }
+    ],
+    "peakMiB": {
+      "rendererRssMiB": 577.17,
+      "gpuRssMiB": 253.67,
+      "jsHeapMiB": 67.88,
+      "backingMiB": 316.71
+    },
+    "cooldownSeconds": 3.0,
+    "final": {
+      "state": {
+        "scene": "taihu",
+        "phase": "idle",
+        "trips": 6,
+        "quality": "high",
+        "textures": 28,
+        "geometries": 165,
+        "programs": 49,
+        "calls": 135,
+        "triangles": 1075298,
+        "width": 1920,
+        "height": 1080,
+        "position": [
+          -15.38,
+          0.9441000104996898,
+          29.8
+        ],
+        "prepared": false
+      },
+      "rssAtMs": 19295.1,
+      "stage": "after-loops",
+      "rendererPids": [
+        86044,
+        86045
+      ],
+      "rendererRssMiB": 396.81,
+      "gpuPids": [
+        86038
+      ],
+      "gpuRssMiB": 220.22,
+      "heapAtMs": 19295.5,
+      "jsHeapMiB": 44.4,
+      "backingMiB": 92.92
+    },
+    "rssSpacingMs": {
+      "min": 203.4,
+      "median": 251.25,
+      "p95": 259.2,
+      "max": 295.5
+    },
+    "heapSpacingMs": {
+      "min": 142.1,
+      "median": 251.05,
+      "p95": 301.4,
+      "max": 345.3
+    }
+  },
+  "errors": []
+}

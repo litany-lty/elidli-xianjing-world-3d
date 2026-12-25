@@ -1,0 +1,248 @@
+{
+ "basenormal": {
+  "state": {
+   "scene": "huangshan",
+   "phase": "idle",
+   "trips": 1,
+   "quality": "high",
+   "textures": 23,
+   "geometries": 43,
+   "programs": 28,
+   "calls": 20,
+   "triangles": 455551,
+   "width": 1600,
+   "height": 900,
+   "position": [
+    0,
+    7.038,
+    10.66
+   ],
+   "prepared": false
+  },
+  "hash": "",
+  "region": "黄山",
+  "hidden": 1,
+  "time": "2026-12-16T15:34:46.577+00:00"
+ },
+ "basegate": {
+  "state": {
+   "scene": "huangshan",
+   "phase": "idle",
+   "trips": 1,
+   "quality": "high",
+   "textures": 23,
+   "geometries": 43,
+   "programs": 28,
+   "calls": 19,
+   "triangles": 455549,
+   "width": 1600,
+   "height": 900,
+   "position": [
+    0,
+    7.038,
+    10.66
+   ],
+   "prepared": false
+  },
+  "hash": "",
+  "region": "黄山",
+  "hidden": 1,
+  "time": "2026-12-16T15:34:47.005+00:00"
+ },
+ "baserange": {
+  "state": {
+   "scene": "huangshan",
+   "phase": "idle",
+   "trips": 1,
+   "quality": "high",
+   "textures": 23,
+   "geometries": 43,
+   "programs": 28,
+   "calls": 18,
+   "triangles": 440623,
+   "width": 1600,
+   "height": 900,
+   "position": [
+    0,
+    7.038,
+    10.66
+   ],
+   "prepared": false
+  },
+  "hash": "",
+  "region": "黄山",
+  "hidden": 1,
+  "time": "2026-12-16T15:34:47.381+00:00"
+ },
+ "basecloud": {
+  "state": {
+   "scene": "huangshan",
+   "phase": "idle",
+   "trips": 1,
+   "quality": "high",
+   "textures": 23,
+   "geometries": 43,
+   "programs": 28,
+   "calls": 19,
+   "triangles": 455419,
+   "width": 1600,
+   "height": 900,
+   "position": [
+    0,
+    7.038,
+    10.66
+   ],
+   "prepared": false
+  },
+  "hash": "",
+  "region": "黄山",
+  "hidden": 1,
+  "time": "2026-12-16T15:34:47.781+00:00"
+ },
+ "highnormal": {
+  "state": {
+   "scene": "huangshan",
+   "phase": "idle",
+   "trips": 1,
+   "quality": "high",
+   "textures": 23,
+   "geometries": 43,
+   "programs": 28,
+   "calls": 20,
+   "triangles": 284951,
+   "width": 1600,
+   "height": 900,
+   "position": [
+    0,
+    7.038,
+    10.66
+   ],
+   "prepared": false
+  },
+  "hash": "",
+  "region": "黄山",
+  "hidden": 1,
+  "time": "2026-12-16T15:34:48.155+00:00"
+ },
+ "highgate": {
+  "state": {
+   "scene": "huangshan",
+   "phase": "idle",
+   "trips": 1,
+   "quality": "high",
+   "textures": 23,
+   "geometries": 43,
+   "programs": 28,
+   "calls": 19,
+   "triangles": 284949,
+   "width": 1600,
+   "height": 900,
+   "position": [
+    0,
+    7.038,
+    10.66
+   ],
+   "prepared": false
+  },
+  "hash": "",
+  "region": "黄山",
+  "hidden": 1,
+  "time": "2026-12-16T15:34:48.497+00:00"
+ },
+ "highrange": {
+  "state": {
+   "scene": "huangshan",
+   "phase": "idle",
+   "trips": 1,
+   "quality": "high",
+   "textures": 23,
+   "geometries": 43,
+   "programs": 28,
+   "calls": 18,
+   "triangles": 270023,
+   "width": 1600,
+   "height": 900,
+   "position": [
+    0,
+    7.038,
+    10.66
+   ],
+   "prepared": false
+  },
+  "hash": "",
+  "region": "黄山",
+  "hidden": 1,
+  "time": "2026-12-16T15:34:48.850+00:00"
+ },
+ "highcloud": {
+  "state": {
+   "scene": "huangshan",
+   "phase": "idle",
+   "trips": 1,
+   "quality": "high",
+   "textures": 23,
+   "geometries": 43,
+   "programs": 28,
+   "calls": 19,
+   "triangles": 284819,
+   "width": 1600,
+   "height": 900,
+   "position": [
+    0,
+    7.038,
+    10.66
+   ],
+   "prepared": false
+  },
+  "hash": "",
+  "region": "黄山",
+  "hidden": 1,
+  "time": "2026-12-16T15:34:49.201+00:00"
+ },
+ "test": {
+  "start": "2026-12-16T15:34:41.160+00:00",
+  "during": [
+   [
+    "2026-12-16T15:34:42.225+00:00",
+    66,
+    94
+   ],
+   [
+    "2026-12-16T15:34:43.262+00:00",
+    37,
+    99
+   ],
+   [
+    "2026-12-16T15:34:44.296+00:00",
+    38,
+    100
+   ],
+   [
+    "2026-12-16T15:34:45.320+00:00",
+    22,
+    100
+   ],
+   [
+    "2026-12-16T15:34:46.347+00:00",
+    24,
+    99
+   ],
+   [
+    "2026-12-16T15:34:47.378+00:00",
+    25,
+    100
+   ],
+   [
+    "2026-12-16T15:34:48.412+00:00",
+    22,
+    99
+   ],
+   [
+    "2026-12-16T15:34:49.445+00:00",
+    26,
+    98
+   ]
+  ],
+  "end": "2026-12-16T15:34:49.201+00:00"
+ }
+}

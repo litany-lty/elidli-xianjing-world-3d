@@ -1,0 +1,200 @@
+{
+ "touch": {
+  "scene": "wuyue",
+  "mountain": "songshan",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 23,
+  "geometries": 95,
+  "programs": 29,
+  "calls": 86,
+  "triangles": 300908,
+  "width": 390,
+  "height": 844,
+  "position": [
+   0,
+   15.038000000001992,
+   16.6
+  ],
+  "prepared": false,
+  "flying": false,
+  "riding": false,
+  "rideAmount": 0,
+  "spirits": [],
+  "unlocked": false,
+  "nearSpirit": null,
+  "progressSaved": true
+ },
+ "menu": {
+  "scene": "wuyue",
+  "mountain": "songshan",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 23,
+  "geometries": 95,
+  "programs": 29,
+  "calls": 86,
+  "triangles": 300908,
+  "width": 390,
+  "height": 844,
+  "position": [
+   0,
+   15.038000000000002,
+   16.6
+  ],
+  "prepared": false,
+  "flying": false,
+  "riding": false,
+  "rideAmount": 0,
+  "spirits": [],
+  "unlocked": false,
+  "nearSpirit": null,
+  "progressSaved": true
+ },
+ "peak": {
+  "scene": "wuyue",
+  "mountain": "hengshan-north",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 23,
+  "geometries": 96,
+  "programs": 29,
+  "calls": 56,
+  "triangles": 216592,
+  "width": 390,
+  "height": 844,
+  "position": [
+   1,
+   16.03800000001511,
+   -80
+  ],
+  "prepared": false,
+  "flying": false,
+  "riding": false,
+  "rideAmount": 0,
+  "spirits": [],
+  "unlocked": false,
+  "nearSpirit": null,
+  "progressSaved": true
+ },
+ "rise": {
+  "scene": "wuyue",
+  "mountain": "hengshan-north",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 23,
+  "geometries": 103,
+  "programs": 30,
+  "calls": 62,
+  "triangles": 220694,
+  "width": 390,
+  "height": 844,
+  "position": [
+   1,
+   18.783181993696253,
+   -80
+  ],
+  "prepared": false,
+  "flying": true,
+  "riding": false,
+  "rideAmount": 0,
+  "spirits": [],
+  "unlocked": false,
+  "nearSpirit": null,
+  "progressSaved": true
+ },
+ "wide": {
+  "scene": "wuyue",
+  "mountain": "hengshan-north",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 23,
+  "geometries": 106,
+  "programs": 30,
+  "calls": 65,
+  "triangles": 271622,
+  "width": 844,
+  "height": 390,
+  "position": [
+   1,
+   18.875878423741934,
+   -80
+  ],
+  "prepared": false,
+  "flying": true,
+  "riding": false,
+  "rideAmount": 0,
+  "spirits": [],
+  "unlocked": false,
+  "nearSpirit": null,
+  "progressSaved": true
+ },
+ "taishan": {
+  "scene": "wuyue",
+  "mountain": "taishan",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 25,
+  "geometries": 128,
+  "programs": 30,
+  "calls": 85,
+  "triangles": 284292,
+  "width": 844,
+  "height": 390,
+  "position": [
+   112,
+   17.03800000001516,
+   19
+  ],
+  "prepared": false,
+  "flying": false,
+  "riding": false,
+  "rideAmount": 0,
+  "spirits": [],
+  "unlocked": false,
+  "nearSpirit": null,
+  "progressSaved": true
+ },
+ "test": {
+  "start": "2026-12-16T17:49:56.222+00:00",
+  "during": [
+   [
+    "2026-12-16T17:49:57.261+00:00",
+    23,
+    29
+   ],
+   [
+    "2026-12-16T17:49:58.294+00:00",
+    28,
+    44
+   ],
+   [
+    "2026-12-16T17:49:59.326+00:00",
+    22,
+    41
+   ],
+   [
+    "2026-12-16T17:50:00.364+00:00",
+    19,
+    42
+   ],
+   [
+    "2026-12-16T17:50:01.397+00:00",
+    18,
+    46
+   ],
+   [
+    "2026-12-16T17:50:02.430+00:00",
+    14,
+    38
+   ]
+  ],
+  "end": "2026-12-16T17:50:02.400+00:00"
+ }
+}

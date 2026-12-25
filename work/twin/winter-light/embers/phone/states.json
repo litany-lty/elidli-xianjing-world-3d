@@ -1,0 +1,409 @@
+{
+ "entry": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 27,
+   "geometries": 168,
+   "programs": 52,
+   "calls": 105,
+   "triangles": 821589,
+   "width": 390,
+   "height": 844,
+   "position": [
+    -15.38,
+    0.94410001049969,
+    29.8
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": "sakura",
+   "progressSaved": true
+  },
+  "hash": "",
+  "region": "太湖",
+  "hidden": 0,
+  "time": "2026-12-16T15:49:58.938+00:00"
+ },
+ "book": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 27,
+   "geometries": 168,
+   "programs": 52,
+   "calls": 105,
+   "triangles": 821589,
+   "width": 390,
+   "height": 844,
+   "position": [
+    -15.38,
+    0.94410001049969,
+    29.8
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": "sakura",
+   "progressSaved": true
+  },
+  "hash": "",
+  "region": "太湖",
+  "hidden": 0,
+  "time": "2026-12-16T15:49:59.519+00:00"
+ },
+ "petal": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 27,
+   "geometries": 168,
+   "programs": 52,
+   "calls": 105,
+   "triangles": 679684,
+   "width": 390,
+   "height": 844,
+   "position": [
+    -16.244694995868933,
+    0.9278569669499521,
+    23.543824418634784
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [
+    "sakura"
+   ],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "",
+  "region": "太湖",
+  "hidden": 0,
+  "time": "2026-12-16T15:50:01.416+00:00"
+ },
+ "flying": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 27,
+   "geometries": 175,
+   "programs": 53,
+   "calls": 193,
+   "triangles": 1103899,
+   "width": 390,
+   "height": 844,
+   "position": [
+    -16.244694995868933,
+    3.5768787693845443,
+    23.543824418634784
+   ],
+   "prepared": false,
+   "flying": true,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [
+    "sakura"
+   ],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "",
+  "region": "太湖",
+  "hidden": 0,
+  "time": "2026-12-16T15:50:01.966+00:00"
+ },
+ "pinch": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 27,
+   "geometries": 175,
+   "programs": 53,
+   "calls": 190,
+   "triangles": 976103,
+   "width": 390,
+   "height": 844,
+   "position": [
+    -16.244694995868933,
+    8.178379924491905,
+    23.543824418634784
+   ],
+   "prepared": false,
+   "flying": true,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [
+    "sakura"
+   ],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "",
+  "region": "太湖",
+  "hidden": 0,
+  "time": "2026-12-16T15:50:03.315+00:00"
+ },
+ "options": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 27,
+   "geometries": 175,
+   "programs": 53,
+   "calls": 190,
+   "triangles": 976547,
+   "width": 390,
+   "height": 844,
+   "position": [
+    -16.244694995868933,
+    8.209582072169143,
+    23.543824418634784
+   ],
+   "prepared": false,
+   "flying": true,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [
+    "sakura"
+   ],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "",
+  "region": "太湖",
+  "hidden": 0,
+  "time": "2026-12-16T15:50:03.865+00:00"
+ },
+ "landscape": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 27,
+   "geometries": 176,
+   "programs": 53,
+   "calls": 125,
+   "triangles": 699220,
+   "width": 844,
+   "height": 390,
+   "position": [
+    33.27011423053081,
+    1.025866210937607,
+    -45
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [
+    "sakura"
+   ],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "",
+  "region": "太湖",
+  "hidden": 0,
+  "time": "2026-12-16T15:50:04.687+00:00"
+ },
+ "landBook": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 27,
+   "geometries": 176,
+   "programs": 53,
+   "calls": 70,
+   "triangles": 401571,
+   "width": 844,
+   "height": 390,
+   "position": [
+    33.27011423053081,
+    1.0258662109375003,
+    -45
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [
+    "sakura"
+   ],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "",
+  "region": "太湖",
+  "hidden": 0,
+  "time": "2026-12-16T15:50:05.229+00:00"
+ },
+ "hs": {
+  "state": {
+   "scene": "huangshan",
+   "phase": "idle",
+   "trips": 1,
+   "quality": "high",
+   "textures": 24,
+   "geometries": 53,
+   "programs": 32,
+   "calls": 42,
+   "triangles": 569853,
+   "width": 844,
+   "height": 390,
+   "position": [
+    0,
+    7.038000000000001,
+    10.66
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [
+    "sakura"
+   ],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "",
+  "region": "黄山",
+  "hidden": 0,
+  "time": "2026-12-16T15:50:07.343+00:00"
+ },
+ "back": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 2,
+   "quality": "high",
+   "textures": 29,
+   "geometries": 175,
+   "programs": 54,
+   "calls": 137,
+   "triangles": 1076327,
+   "width": 844,
+   "height": 390,
+   "position": [
+    -15.38,
+    0.94410001049969,
+    29.8
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [
+    "sakura"
+   ],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "",
+  "region": "太湖",
+  "hidden": 0,
+  "time": "2026-12-16T15:50:09.531+00:00"
+ },
+ "test": {
+  "start": "2026-12-16T15:49:57.089+00:00",
+  "during": [
+   [
+    "2026-12-16T15:49:58.118+00:00",
+    45,
+    60
+   ],
+   [
+    "2026-12-16T15:49:59.144+00:00",
+    27,
+    62
+   ],
+   [
+    "2026-12-16T15:50:00.171+00:00",
+    28,
+    66
+   ],
+   [
+    "2026-12-16T15:50:01.198+00:00",
+    28,
+    66
+   ],
+   [
+    "2026-12-16T15:50:02.224+00:00",
+    26,
+    65
+   ],
+   [
+    "2026-12-16T15:50:03.250+00:00",
+    26,
+    64
+   ],
+   [
+    "2026-12-16T15:50:04.279+00:00",
+    28,
+    62
+   ],
+   [
+    "2026-12-16T15:50:05.310+00:00",
+    29,
+    64
+   ],
+   [
+    "2026-12-16T15:50:06.339+00:00",
+    41,
+    66
+   ],
+   [
+    "2026-12-16T15:50:07.366+00:00",
+    36,
+    64
+   ],
+   [
+    "2026-12-16T15:50:08.394+00:00",
+    37,
+    62
+   ],
+   [
+    "2026-12-16T15:50:09.420+00:00",
+    32,
+    72
+   ],
+   [
+    "2026-12-16T15:50:10.446+00:00",
+    25,
+    77
+   ]
+  ],
+  "end": "2026-12-16T15:50:09.532+00:00"
+ }
+}

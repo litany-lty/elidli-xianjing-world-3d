@@ -1,0 +1,513 @@
+{
+ "before": {
+  "state": {
+   "scene": "taihu",
+   "mountain": null,
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 27,
+   "geometries": 168,
+   "programs": 52,
+   "calls": 137,
+   "triangles": 1019117,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    -15.38,
+    0.944100010499692,
+    29.8
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": "sakura",
+   "progressSaved": true
+  },
+  "hash": "",
+  "region": "太湖",
+  "view": "长春桥 · 雪樱照影",
+  "hidden": 0,
+  "time": "2026-12-16T17:54:04.397+00:00"
+ },
+ "flowers": {
+  "state": {
+   "scene": "taihu",
+   "mountain": null,
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 29,
+   "geometries": 171,
+   "programs": 54,
+   "calls": 53,
+   "triangles": 330631,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    77.72352127180426,
+    9.194637291012599,
+    -45.923825524072996
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [
+    "sakura",
+    "plum",
+    "peach"
+   ],
+   "unlocked": true,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "",
+  "region": "桃花岛",
+  "view": "安期峰 · 望海",
+  "hidden": 0,
+  "time": "2026-12-16T17:54:31.810+00:00"
+ },
+ "hub": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "songshan",
+   "phase": "idle",
+   "trips": 1,
+   "quality": "high",
+   "textures": 28,
+   "geometries": 115,
+   "programs": 35,
+   "calls": 101,
+   "triangles": 384563,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    0,
+    15.038000000000002,
+    16.6
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [
+    "sakura",
+    "plum",
+    "peach"
+   ],
+   "unlocked": true,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "",
+  "region": "五岳",
+  "view": "中岳嵩山 · 少林塔林",
+  "hidden": 0,
+  "time": "2026-12-16T17:54:33.559+00:00"
+ },
+ "flight15": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "songshan",
+   "phase": "idle",
+   "trips": 1,
+   "quality": "high",
+   "textures": 28,
+   "geometries": 122,
+   "programs": 36,
+   "calls": 99,
+   "triangles": 378410,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    -1.7594761056945174,
+    17.877978691317686,
+    3.7425371367802716
+   ],
+   "prepared": false,
+   "flying": true,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [
+    "sakura",
+    "plum",
+    "peach"
+   ],
+   "unlocked": true,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "",
+  "region": "五岳",
+  "view": "中岳嵩山 · 少林塔林",
+  "hidden": 0,
+  "time": "2026-12-16T17:54:35.592+00:00"
+ },
+ "dragon": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "songshan",
+   "phase": "idle",
+   "trips": 1,
+   "quality": "high",
+   "textures": 31,
+   "geometries": 147,
+   "programs": 36,
+   "calls": 103,
+   "triangles": 556977,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    0,
+    23.694334804110596,
+    16.6
+   ],
+   "prepared": false,
+   "flying": true,
+   "riding": true,
+   "rideAmount": 1,
+   "spirits": [
+    "sakura",
+    "plum",
+    "peach"
+   ],
+   "unlocked": true,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "",
+  "region": "五岳",
+  "view": "中岳嵩山 · 少林塔林",
+  "hidden": 0,
+  "time": "2026-12-16T17:54:37.720+00:00"
+ },
+ "riding": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "songshan",
+   "phase": "idle",
+   "trips": 1,
+   "quality": "high",
+   "textures": 31,
+   "geometries": 149,
+   "programs": 36,
+   "calls": 93,
+   "triangles": 496176,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    -3.710865253070809,
+    30.41537385697045,
+    -10.51734022834995
+   ],
+   "prepared": false,
+   "flying": true,
+   "riding": true,
+   "rideAmount": 1,
+   "spirits": [
+    "sakura",
+    "plum",
+    "peach"
+   ],
+   "unlocked": true,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "",
+  "region": "五岳",
+  "view": "中岳嵩山 · 少林塔林",
+  "hidden": 0,
+  "time": "2026-12-16T17:54:40.472+00:00"
+ },
+ "back": {
+  "state": {
+   "scene": "taihu",
+   "mountain": null,
+   "phase": "idle",
+   "trips": 2,
+   "quality": "high",
+   "textures": 32,
+   "geometries": 179,
+   "programs": 56,
+   "calls": 134,
+   "triangles": 1018315,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    -15.38,
+    0.94410001049969,
+    29.8
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [
+    "sakura",
+    "plum",
+    "peach"
+   ],
+   "unlocked": true,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "",
+  "region": "太湖",
+  "view": "长春桥 · 雪樱照影",
+  "hidden": 0,
+  "time": "2026-12-16T17:54:43.373+00:00"
+ },
+ "entry": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "songshan",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 23,
+   "geometries": 110,
+   "programs": 31,
+   "calls": 101,
+   "triangles": 384563,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    0,
+    15.038000000052254,
+    16.6
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [
+    "sakura",
+    "plum",
+    "peach"
+   ],
+   "unlocked": true,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "中岳嵩山 · 少林塔林",
+  "hidden": 0,
+  "time": "2026-12-16T17:54:44.586+00:00"
+ },
+ "test": {
+  "start": "2026-12-16T17:54:02.818+00:00",
+  "during": [
+   [
+    "2026-12-16T17:54:03.853+00:00",
+    38,
+    34
+   ],
+   [
+    "2026-12-16T17:54:04.879+00:00",
+    21,
+    60
+   ],
+   [
+    "2026-12-16T17:54:05.918+00:00",
+    14,
+    59
+   ],
+   [
+    "2026-12-16T17:54:06.958+00:00",
+    16,
+    53
+   ],
+   [
+    "2026-12-16T17:54:08.000+00:00",
+    12,
+    43
+   ],
+   [
+    "2026-12-16T17:54:09.039+00:00",
+    18,
+    47
+   ],
+   [
+    "2026-12-16T17:54:10.080+00:00",
+    18,
+    49
+   ],
+   [
+    "2026-12-16T17:54:11.111+00:00",
+    25,
+    50
+   ],
+   [
+    "2026-12-16T17:54:12.136+00:00",
+    25,
+    48
+   ],
+   [
+    "2026-12-16T17:54:13.195+00:00",
+    31,
+    64
+   ],
+   [
+    "2026-12-16T17:54:14.233+00:00",
+    16,
+    98
+   ],
+   [
+    "2026-12-16T17:54:15.262+00:00",
+    26,
+    79
+   ],
+   [
+    "2026-12-16T17:54:16.291+00:00",
+    16,
+    95
+   ],
+   [
+    "2026-12-16T17:54:17.318+00:00",
+    28,
+    95
+   ],
+   [
+    "2026-12-16T17:54:18.346+00:00",
+    13,
+    94
+   ],
+   [
+    "2026-12-16T17:54:19.375+00:00",
+    14,
+    95
+   ],
+   [
+    "2026-12-16T17:54:20.422+00:00",
+    16,
+    92
+   ],
+   [
+    "2026-12-16T17:54:21.451+00:00",
+    12,
+    98
+   ],
+   [
+    "2026-12-16T17:54:22.478+00:00",
+    21,
+    84
+   ],
+   [
+    "2026-12-16T17:54:23.508+00:00",
+    11,
+    99
+   ],
+   [
+    "2026-12-16T17:54:24.537+00:00",
+    16,
+    92
+   ],
+   [
+    "2026-12-16T17:54:25.576+00:00",
+    31,
+    63
+   ],
+   [
+    "2026-12-16T17:54:26.681+00:00",
+    47,
+    35
+   ],
+   [
+    "2026-12-16T17:54:27.715+00:00",
+    39,
+    83
+   ],
+   [
+    "2026-12-16T17:54:28.747+00:00",
+    29,
+    85
+   ],
+   [
+    "2026-12-16T17:54:29.778+00:00",
+    28,
+    90
+   ],
+   [
+    "2026-12-16T17:54:30.810+00:00",
+    31,
+    88
+   ],
+   [
+    "2026-12-16T17:54:31.843+00:00",
+    30,
+    33
+   ],
+   [
+    "2026-12-16T17:54:32.870+00:00",
+    26,
+    44
+   ],
+   [
+    "2026-12-16T17:54:33.898+00:00",
+    21,
+    43
+   ],
+   [
+    "2026-12-16T17:54:34.932+00:00",
+    22,
+    47
+   ],
+   [
+    "2026-12-16T17:54:35.963+00:00",
+    34,
+    50
+   ],
+   [
+    "2026-12-16T17:54:36.997+00:00",
+    23,
+    45
+   ],
+   [
+    "2026-12-16T17:54:38.035+00:00",
+    13,
+    50
+   ],
+   [
+    "2026-12-16T17:54:39.076+00:00",
+    13,
+    53
+   ],
+   [
+    "2026-12-16T17:54:40.115+00:00",
+    13,
+    55
+   ],
+   [
+    "2026-12-16T17:54:41.150+00:00",
+    13,
+    51
+   ],
+   [
+    "2026-12-16T17:54:42.186+00:00",
+    19,
+    51
+   ],
+   [
+    "2026-12-16T17:54:43.222+00:00",
+    14,
+    62
+   ],
+   [
+    "2026-12-16T17:54:44.254+00:00",
+    21,
+    40
+   ],
+   [
+    "2026-12-16T17:54:45.323+00:00",
+    19,
+    49
+   ]
+  ],
+  "end": "2026-12-16T17:54:44.587+00:00"
+ }
+}

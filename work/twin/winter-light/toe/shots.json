@@ -1,0 +1,40 @@
+{
+ "basin": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 145,
+  "programs": 41,
+  "calls": 23,
+  "triangles": 218608,
+  "width": 1008,
+  "height": 567,
+  "position": [
+   9.94,
+   2.39,
+   -173.49
+  ],
+  "prepared": false
+ },
+ "lip": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 145,
+  "programs": 41,
+  "calls": 35,
+  "triangles": 229023,
+  "width": 1008,
+  "height": 567,
+  "position": [
+   8,
+   25.6,
+   -180
+  ],
+  "prepared": false
+ }
+}

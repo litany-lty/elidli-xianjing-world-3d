@@ -1,0 +1,116 @@
+{
+ "cloudgate": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 143,
+  "programs": 41,
+  "calls": 30,
+  "triangles": 338213,
+  "width": 1440,
+  "height": 810,
+  "position": [
+   11,
+   7.1,
+   -138
+  ],
+  "prepared": false
+ },
+ "icefall": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 21,
+  "geometries": 143,
+  "programs": 41,
+  "calls": 23,
+  "triangles": 279716,
+  "width": 1440,
+  "height": 810,
+  "position": [
+   -1.2,
+   7.118000000000001,
+   -167
+  ],
+  "prepared": false
+ },
+ "winterlake": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 143,
+  "programs": 41,
+  "calls": 143,
+  "triangles": 996597,
+  "width": 1440,
+  "height": 810,
+  "position": [
+   -7,
+   24.37,
+   128
+  ],
+  "prepared": false
+ },
+ "bridge": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 143,
+  "programs": 41,
+  "calls": 71,
+  "triangles": 519390,
+  "width": 1440,
+  "height": 810,
+  "position": [
+   -1.88,
+   4.499183563629427,
+   -0.73
+  ],
+  "prepared": false
+ },
+ "returnpass": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 143,
+  "programs": 41,
+  "calls": 143,
+  "triangles": 1067262,
+  "width": 1440,
+  "height": 810,
+  "position": [
+   11,
+   4.49,
+   -209
+  ],
+  "prepared": false
+ },
+ "eastpeak": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 143,
+  "programs": 41,
+  "calls": 142,
+  "triangles": 904513,
+  "width": 1440,
+  "height": 810,
+  "position": [
+   29,
+   10.898000000000001,
+   -179
+  ],
+  "prepared": false
+ }
+}

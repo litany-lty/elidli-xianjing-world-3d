@@ -1,0 +1,484 @@
+import * as T from 'three'
+import {winterSun} from './air.js'
+import {bridgeRise} from './lake-ground.js'
+import {Water} from 'three/addons/objects/Water.js'
+import {random} from '../game/materials.js'
+
+const {PI,cos,sin}=Math
+const transparent={transparent:true,depthWrite:false}
+const glow={...transparent,blending:T.AdditiveBlending}
+export function weather({scene,lake,time}){
+  const rng=random(27318)
+  const count=lake?41000:360
+  const coords=Float32Array.from({length:3*count},rng)
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.BufferAttribute(coords,3))
+  const motes=new T.Points(g,new T.ShaderMaterial({
+    ...transparent,
+    uniforms:{clock:time,winter:{value:lake?1:0}},
+    vertexShader:`
+      uniform float clock,winter;
+      varying float fade,diameter;
+      varying float petal;
+      varying vec3 form;
+      void main(){
+        vec3 p=position;
+        float variety=fract(dot(position,vec3(113.3,47.91,21.7)));
+        petal=step(.984,variety)*winter;
+        // A separate volume of finer flakes sits between the bridge and
+        // the mist. Both volumes travel with the viewer in a single draw.
+        float farLayer=winter*step(.623,fract(position.y*127.+position.z*53.));
+        float t=clock*(.42+.58*p.y)*(1.-.62*farLayer);
+        p.x+=.027*sin(t+position.z*42.)+.017*t;
+        p.y+=(1.-2.*winter)*t*(.086-.032*petal);
+        p.z+=.01*cos(t*1.2+p.x*86.);
+        p.x+=.031*petal*sin(t*1.46+position.z*87.);
+        p.y+=.013*petal*sin(t*3.1+position.y*28.);
+        float tilt=mix(-.53+.18*sin(t*1.83+position.z*37.),.66*sin(t*1.46+position.z*87.),petal);
+        form=vec3(cos(tilt),sin(tilt),.5+.5*sin(t*2.85+position.y*68.));
+        vec3 field=vec3(34.,17.,34.)*(1.+1.48*farLayer);
+        p=(fract(p-cameraPosition/field)-.5)*field+cameraPosition;
+        vec4 view=modelViewMatrix*vec4(p,1.);
+        gl_Position=projectionMatrix*view;
+        float reach=max(.2,-view.z);
+        // Most flakes catch a point of light. Leave the largest soft
+        // circles to the few flakes that pass very close to the lens.
+        float size=mix(22.+37.*position.x,25.+48.*variety*variety+124.*petal,winter);
+        diameter=clamp((size+farLayer*22.)/reach,1.,39.);
+        gl_PointSize=diameter;
+        float closeSnow=smoothstep(.2,2.4,reach)*(1.-smoothstep(8.,17.,reach));
+        float farSnow=smoothstep(8.,15.,reach)*(1.-smoothstep(27.,42.,reach));
+        fade=mix(closeSnow,farSnow,farLayer)*(.41+.59*position.y);
+        float fringe=smoothstep(1.1,5.8,reach);
+        fade*=mix(1.,(.36+.49*fringe+.12*form.z)*(.87+.49*petal),winter);
+      }`,
+    fragmentShader:`
+      uniform float winter;
+      varying float fade,petal,diameter;
+      varying vec3 form;
+      void main(){
+        vec2 q=gl_PointCoord-.5;
+        q=mat2(form.x,form.y,-form.y,form.x)*q;
+        q.x*=1.+winter*(1.-petal)*(.21+.42*form.z);
+        q.y+=petal*(.62*q.x*q.x-.035);
+        q.y*=1.+petal*(.81+1.6*form.z);
+        vec3 tint=mix(vec3(1.,.66,.23),vec3(1.044,1.017,1.065),winter);
+        float alpha=1.-smoothstep(.096+.136*petal,.48,length(q));
+        float focus=1.-smoothstep(9.,29.,diameter);
+        alpha*=mix(1.,.69+.31*focus,winter*(1.-petal));
+        vec3 pink=mix(vec3(.813,.192,.347),vec3(1.3,.659,.812),clamp(.71+q.x-.6*q.y,0.,1.));
+        gl_FragColor=vec4(mix(tint,pink,petal),alpha*fade);
+        #include <colorspace_fragment>
+      }`
+  }))
+  // The weather volume follows the main camera. A reflected camera under
+  // the water would create a second, unrelated field of flakes.
+  if(lake)motes.onBeforeRender=(_renderer,_scene,camera)=>{
+    g.setDrawRange(0,camera.position.y>0?count:0)
+  }
+  motes.frustumCulled=false
+  motes.renderOrder=6
+  scene.add(motes)
+}
+
+export function skyAndWater(world){
+  const {lake,scene,assets,time}=world
+  const sky=new T.Mesh(new T.SphereGeometry(335,48,24),new T.ShaderMaterial({
+    side:T.BackSide,depthWrite:false,
+    uniforms:{
+      veil:{value:assets.noise},sky:{value:assets.dome},lightBreak:{value:lake?assets.overcast:assets.dawn},
+      winter:{value:Number(lake)},clock:time
+    },
+    vertexShader:`
+      varying vec3 ray;
+      void main(){
+        ray=position;
+        vec4 clip=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);
+        gl_Position=clip.xyww;
+      }`,
+    fragmentShader:`
+      ${winterSun}
+      uniform sampler2D sky,lightBreak,veil;
+      uniform float winter,clock;
+      varying vec3 ray;
+      void main(){
+        vec3 dir=normalize(ray);
+        vec3 colour;
+        if(winter>.5){
+          vec2 front=dir.xz/(.35+max(0.,dir.y));
+          float cirrus=texture2D(veil,front*.87+vec2(.0013*clock,0.)).r;
+          float billow=texture2D(veil,front*3.25+vec2(-.003*clock,.04*cirrus)).r;
+          float lace=texture2D(veil,front*11.5+.14*billow).r;
+          float roll=(cirrus-.61)*.117+(billow-.62)*.11+(lace-.62)*.069;
+          vec2 vault=vec2(.592,.772)+.163*dir.xz/(.55+max(dir.y,0.));
+          float cover=texture2D(lightBreak,vault+.003*cos(.037*clock)).g;
+          colour=vec3(.134,.204,.373)+vec3(.492,.482,.409)*sqrt(cover)+roll;
+          float facing=dot(dir,normalize(vec3(.49,.18,-.856)));
+          if(facing>.918){
+            vec2 p=solarPlane(dir);
+            // Keep the scalloped underside of the real cloud bank. The
+            // colder, lower layer moves independently across the light.
+            vec2 uv=vec2(.083-.817*p.x,.853+1.57*p.y-.058*p.x);
+            uv+=vec2(.004*sin(.028*clock),.011*(billow-.63))+.061*roll;
+            vec3 cloud=texture2D(lightBreak,clamp(uv,vec2(.002,.416),vec2(.358,.996))).rgb;
+            float density=dot(cloud,vec3(.36,.54,.1));
+            vec2 shelf=vec2(.283-.527*p.x,.866+1.24*p.y)+.005*cos(.074*clock)+.053*roll;
+            float passage=texture2D(lightBreak,clamp(shelf,.008,.995)).g;
+            float slit=exp(-100.*p.x*p.x-424.*p.y*p.y);
+            float glow=exp(-51.*p.x*p.x-99.*p.y*p.y);
+            float edge=clamp(sqrt(density)+.44*roll,0.,1.);
+            float opening=.29+.71*smoothstep(.165,.77,passage+.32*roll);
+            vec3 grey=vec3(.172,.219,.361)+vec3(.495,.467,.382)*edge;
+            vec3 rays=vec3(.232,.159,.112)*density*glow;
+            vec3 gold=vec3(1.64,.651,.196)*smoothstep(.35,.91,density);
+            vec3 white=vec3(3.68,2.78,2.18)*smoothstep(.682,.971,density);
+            vec3 rim=rays+(gold+white)*slit*opening;
+            float boundary=smoothstep(.002,.037,min(uv.x,1.-uv.y));
+            float blend=boundary*(1.-smoothstep(.094,.181,abs(p.x)))*smoothstep(-.16,-.052,p.y);
+            colour=mix(colour,grey+rim,blend);
+            colour+=vec3(.106,.058,.038)*glow+shafts(dir,p,veil,clock);
+            // A thin warm fringe around the gaps gives way to almost
+            // white light where the last veil of cloud disappears.
+            float fringe=smoothstep(.568,.83,colour.g);
+            float highlight=smoothstep(.78,1.24,colour.g);
+            colour+=vec3(.158,-.012,-.061)*fringe;
+            colour+=vec3(.376,.124,-.139)*highlight;
+          }
+          colour=mix(vec3(.495,.547,.668),colour,smoothstep(.028,.134,dir.y));
+        }else{
+          float h=asin(dir.y);
+          float a=atan(dir.x,-dir.z);
+          vec2 uv=vec2(.388+a*.31831+.003*sin(.023*clock),min(.96,.31+1.26*h));
+          vec3 high=texture2D(sky,uv).rgb;
+          vec3 source=normalize(vec3(-.663,.022,-.748));
+          float halo=pow(max(0.,dot(dir,source)),14.);
+          float horizon=1.-smoothstep(.001,.223,h);
+          vec3 rose=mix(vec3(.183,.157,.235),vec3(.565,.354,.317),horizon);
+          colour=rose+high*vec3(.24,.149,.174)+vec3(.415,.116,.024)*halo;
+          colour=mix(colour,vec3(.32,.34,.511),smoothstep(.18,.68,h));
+          // Reproject the small clear-sky atlas onto a fixed solar bearing.
+          vec3 F=vec3(-.22524,-.15438,-.96199);
+          vec3 R=vec3(.973666,0.,-.227978);
+          vec3 U=cross(R,F);
+          vec2 point=vec2(.5)+vec2(dot(dir,R),dot(dir,U))/max(.04,dot(dir,F))*vec2(.6965,1.23756);
+          vec2 tile=(point-vec2(0.,1.))*vec2(1672.,941.)/vec2(640.,320.)+vec2(0.,1.);
+          vec3 fire=texture2D(lightBreak,clamp(tile,.002,.998)).rgb;
+          float margin=min(min(tile.x+.068,1.-tile.x),min(tile.y,1.13-tile.y));
+          float k=smoothstep(0.,.163,margin)*smoothstep(.45,.67,dot(dir,F));
+          colour=mix(colour,fire,k);
+          colour+=vec3(.38,.166,.043)*pow(max(0.,dot(dir,source)),968.);
+          colour=mix(vec3(.585,.388,.387),colour,smoothstep(-.158,-.008,h));
+        }
+        gl_FragColor=vec4(colour,1.);
+        #include <colorspace_fragment>
+      }`
+  }))
+  sky.frustumCulled=false
+  sky.renderOrder=500
+  scene.add(sky)
+  if(lake)reflection(world)
+  else cloudBank(world)
+}
+
+function reflection({scene,assets,owned,time}){
+  const lakePlane=new Water(new T.PlaneGeometry(618,618),{
+    textureWidth:1152,textureHeight:648,waterNormals:assets.ripples,
+    sunDirection:new T.Vector3(.49,.18,-.856).normalize(),
+    sunColor:0xffeed9,waterColor:0x304362,fog:false
+  })
+  const mat=lakePlane.material
+  const mirror=mat.uniforms.mirrorSampler.value.renderTarget
+  owned.add(mirror)
+  mirror.scissorTest=true
+  const mirrorScale=new T.Vector2(1,1)
+  mat.uniforms.mirrorScale={value:mirrorScale}
+  // Derive the distortion from travelling waves in world space. The
+  // reflection texture is still rendered from the live scene by Water.
+  mat.fragmentShader=`
+    uniform sampler2D normalSampler,mirrorSampler;
+    uniform vec2 mirrorScale;
+    uniform vec3 eye,waterColor,sunColor,sunDirection;
+    uniform float time;
+    varying vec4 mirrorCoord,worldPosition;
+    vec2 ripple(vec2 uv){
+      return texture2D(normalSampler,uv).rg-.5;
+    }
+    // Each patch has a different impact moment and centre. Circles expire
+    // inside their cells, and fade before they become sub-pixel in the distance.
+    vec2 impact(vec2 at,out float sparkle){
+      vec2 tile=floor(at);
+      vec3 seed=fract(vec3(tile.xyx)*vec3(.1031,.103,.0973));
+      seed+=dot(seed,seed.yzx+33.33);
+      vec3 random=fract((seed.xxy+seed.yzz)*seed.zyx);
+      float age=fract(time*.81+random.z);
+      vec2 offset=fract(at)-.5+.42*(random.xy-.5);
+      float r=length(offset);
+      float front=r-.275*age;
+      float ridge=sin(181.*front)*exp(-abs(front)*56.);
+      float fade=smoothstep(0.,.12,age)*(1.-smoothstep(.16,.83,age));
+      sparkle=fade*ridge;
+      return offset*inversesqrt(max(.0001,dot(offset,offset)))*sparkle;
+    }
+    void main(){
+      vec2 p=worldPosition.xz;
+      vec3 toEye=eye-worldPosition.xyz;
+      float distance=length(toEye);
+      vec3 view=toEye/distance;
+      float rim=clamp(1.-view.y,0.,1.);
+      vec2 current=ripple(p*.056+time*vec2(-.013,.009));
+      vec2 wind=ripple(p*vec2(.179,.442)+time*vec2(.027,.072)+.033*current);
+      vec2 eddy=ripple(mat2(.49,-.36,.36,.73)*p+time*vec2(-.061,.037));
+      vec2 fine=ripple(p*vec2(.94,1.4)+time*vec2(.014,-.119));
+      float sparkle;
+      float visible=1.-smoothstep(9.,31.,distance);
+      vec2 drop=impact(p*.97,sparkle)*visible;
+      vec2 wave=.27*current+.66*wind+.51*eddy+.33*fine+.118*drop;
+      vec2 slope=(mat3(viewMatrix)*vec3(wave.x,0.,wave.y)).xz;
+      // Oblique ripples split the long reflected edges into short strokes.
+      float chop=smoothstep(.043,.294,view.y);
+      vec2 aberration=slope*vec2(.013,.022)*(.51+.73*chop);
+      aberration+=vec2(.0019,.013)*fine*(.33+.71*chop);
+      vec2 uv=mirrorCoord.xy/mirrorCoord.w;
+      vec3 reflection=texture2D(mirrorSampler,mirrorScale*clamp(uv+aberration,.002,.998)).rgb;
+      float light=dot(reflection,vec3(.25,.65,.10));
+      float openSky=smoothstep(.16,.59,light);
+      vec3 jade=waterColor*(.84+.56*current.x)+vec3(.013,.015,.013);
+      // Preserve luminous cloud and lantern reflections at grazing angles.
+      // Looking down into the nearby lake lets the deeper jade show through.
+      float shallows=1.-smoothstep(.061,.347,view.y);
+      float fresnel=.044+(.726+.184*openSky)*shallows;
+      float lamp=smoothstep(.8,.99,reflection.r)*smoothstep(.1,.376,reflection.r-reflection.b);
+      fresnel=mix(fresnel,.917,lamp);
+      vec3 reflected=reflection*vec3(.844,.91,1.08)+lamp*vec3(.446,.157,.059);
+      float blossom=smoothstep(.028,.18,reflection.r-reflection.g)*smoothstep(.0,.057,reflection.b-reflection.g);
+      reflected+=blossom*vec3(.081,.019,.047);
+      vec3 lake=mix(jade,reflected,fresnel);
+      // A steep viewing angle sees deeper water. Resolve the short crests
+      // even in the smooth blue part of the sky reflection.
+      float crest=dot(wave,vec2(.344,.916));
+      float broken=dot(eddy+fine,vec2(.44,.68));
+      float skyWeight=.29+.71*shallows;
+      lake*=1.+crest*(.202+.334*visible);
+      lake+=skyWeight*max(0.,broken-.099)*vec3(.062,.072,.083);
+      vec3 normal=normalize(vec3(wave.x*.18,1.,wave.y*.18));
+      float highlight=pow(max(0.,dot(reflect(-view,normal),sunDirection)),381.);
+      float shimmer=smoothstep(.101,.36,dot(wave,vec2(.58,.92)));
+      lake+=sunColor*highlight*(.019+.078*openSky)*(.16+shimmer);
+      lake+=vec3(.917,.873,.877)*(.029*shimmer*skyWeight+.093*visible*max(0.,sparkle));
+      // Dark patches carry a faint broken band of skylight between wavelets.
+      float line=smoothstep(.018,.295,broken+.52*crest)*smoothstep(-.175,.11,fine.x);
+      lake+=vec3(.058,.062,.062)*line*(.38+.62*visible)*skyWeight;
+      lake+=vec3(.006,.013,.011)*rim;
+      lake=mix(lake,vec3(.43,.452,.535),smoothstep(53.,119.,distance));
+      gl_FragColor=vec4(lake,1.);
+      #include <colorspace_fragment>
+    }`
+  lakePlane.rotation.x=-PI/2
+  const reflect=lakePlane.onBeforeRender
+  const last=new T.Matrix4()
+  const lastEye=new T.Vector3()
+  const projection=new T.Matrix4()
+  let at=-10
+  lakePlane.onBeforeRender=function(renderer,scene,camera){
+    mat.uniforms.time.value=time.value*.68
+    const axes=camera.matrixWorld.elements
+    const elapsed=time.value-at
+    if(elapsed<.105 && projection.equals(camera.projectionMatrix)){
+      const previous=last.elements
+      // Ignore residual sub-millimetre motion as the follow spring settles.
+      if(previous.every((value,i)=>Math.abs(value-axes[i])<.00002))return
+      // Water projects world points with the last mirror matrix. During a
+      // pan, reuse that projection briefly if the eye barely moved. Waves
+      // and the viewing angle still use the current frame.
+      if(elapsed<.027 && camera.position.distanceToSquared(lastEye)<.007){
+        const turn=Math.hypot(axes[8]-previous[8],axes[9]-previous[9],axes[10]-previous[10])
+        if(turn>.2*elapsed && turn<.017){
+          mat.uniforms.eye.value.copy(camera.position)
+          return
+        }
+      }
+    }
+    // The lake is horizontal and the pilot never rolls the camera. Only
+    // the area below the horizon can sample the reflection. Include room
+    // for distorted wave crests, and skip the pass when looking straight up.
+    const horizon=.5+.5*camera.projectionMatrix.elements[5]*axes[9]/axes[5]
+    if(horizon<=0)return
+    // At steep angles the near water reflects very little. Shrink the
+    // viewport inside the same allocation, keeping the bridge view at 1:1.
+    const steep=T.MathUtils.smoothstep(axes[9],.14,.57)
+    const width=Math.round(mirror.width*(1-.44*steep))
+    const height=Math.round(mirror.height*(1-.44*steep))
+    mirrorScale.set(width/mirror.width,height/mirror.height)
+    mirror.viewport.set(0,0,width,height)
+    mirror.scissor.set(0,0,width,Math.min(height,Math.ceil((horizon+.06)*height)))
+    reflect.call(this,renderer,scene,camera)
+    lastEye.copy(camera.position)
+    last.copy(camera.matrixWorld)
+    projection.copy(camera.projectionMatrix)
+    at=time.value
+  }
+  scene.add(lakePlane)
+}
+
+// A distant bank gives the volume a detailed horizon, including when flying
+// above the peaks. Keep these well behind the near ridges.
+function cloudBank({scene,time,assets}){
+  const rng=random(622)
+  const count=66
+  const wisps=new T.InstancedMesh(new T.PlaneGeometry(),new T.ShaderMaterial({
+    ...transparent,
+    uniforms:{mist:{value:assets.cloud},clock:time},
+    vertexShader:`
+      uniform float clock;
+      varying vec2 coord;
+      varying float heat;
+      void main(){
+        vec3 center=instanceMatrix[3].xyz;
+        float phase=instanceMatrix[2].z;
+        center.x+=sin(clock*.056+phase)*2.61;
+        center.y+=sin(clock*.11+phase)*.47;
+        vec4 p=viewMatrix*vec4(center,1.);
+        p.xy+=position.xy*vec2(instanceMatrix[0].x,instanceMatrix[1].y);
+        coord=uv;
+        if(fract(phase)>.5)coord.x=1.-coord.x;
+        heat=pow(max(dot(normalize(center-cameraPosition),normalize(vec3(-.663,-.03,-.748))),.0),8.);
+        gl_Position=projectionMatrix*p;
+      }`,
+    fragmentShader:`
+      uniform sampler2D mist;
+      varying vec2 coord;
+      varying float heat;
+      void main(){
+        vec4 c=texture2D(mist,coord);
+        float a=c.a*smoothstep(.08,.6,coord.y);
+        if(a<.019)discard;
+        vec3 night=mix(vec3(.218,.183,.245),vec3(.754,.616,.569),c.r);
+        vec3 sun=mix(vec3(.38,.22,.21),vec3(1.7,.83,.337),c.r);
+        gl_FragColor=vec4(mix(night,sun,heat),a*.94);
+        #include <colorspace_fragment>
+      }`
+  }),count)
+  wisps.frustumCulled=false
+  for(let i=0;i<count;i++){
+    const a=i*2.4,d=89+105*rng()
+    const m=new T.Matrix4().makeScale(41+rng()*50,10+rng()*11,2+rng()*12)
+    m.setPosition(cos(a)*d,-8+rng()*6,sin(a)*d)
+    wisps.setMatrixAt(i,m)
+  }
+  wisps.renderOrder=2
+  scene.add(wisps)
+}
+
+const veilVertex=`
+  varying vec2 coord;
+  void main(){
+    coord=uv;
+    gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+  }`
+function cloudGate({scene,assets,time}){
+  const veil=new T.Mesh(new T.PlaneGeometry(17,35),new T.ShaderMaterial({
+    ...transparent,side:T.DoubleSide,forceSinglePass:true,
+    uniforms:{clock:time,noise:{value:assets.noise}},
+    vertexShader:veilVertex,
+    fragmentShader:`
+      uniform float clock;
+      uniform sampler2D noise;
+      varying vec2 coord;
+      void main(){
+        float t=clock*.049;
+        float h=coord.y;
+        float u=coord.x-.51-.25*(h-.33)-.061*sin(h*16.-t*2.)-.21*pow(h,7.);
+        vec2 at=vec2(u*2.24,h*.98-t*.51);
+        float f=texture2D(noise,at*.51).r;
+        float n=texture2D(noise,at*vec2(1.7,.88)+.28*f).r;
+        float detail=texture2D(noise,at*vec2(3.9,2.3)+.42*n).r;
+        float w=.061+smoothstep(.54,.99,h)*.152;
+        float sleeve=exp(-abs(u+.146*(f-.5)+.052*(n-.5))/w);
+        float line=pow(n*.57+detail*.43,1.37)*sleeve;
+        float peak=smoothstep(.12,.47,h)*(1.-smoothstep(.68,1.,h));
+        float bright=exp(-length(vec2((coord.x-.49)*6.,(h-.206)*7.)));
+        float opacity=clamp(line*peak*1.65+bright*.86,0.,.97)*smoothstep(0.,.19,min(coord.x,1.-coord.x));
+        vec3 silk=mix(vec3(.994,.64,.441),vec3(1.76,.92,.28),smoothstep(.08,.45,bright));
+        gl_FragColor=vec4(silk+bright*vec3(1.,.66,.43),opacity);
+        #include <colorspace_fragment>
+      }`
+  }))
+  veil.position.set(-13.17,10.1,-30.4)
+  veil.rotation.y=.27
+  veil.renderOrder=4
+  scene.add(veil)
+}
+
+export function portal(world){
+  const {scene,lake,assets,lamps,time}=world
+  if(!lake){
+    cloudGate(world)
+    return
+  }
+  const veil=new T.Mesh(new T.PlaneGeometry(9.29,5.24),new T.ShaderMaterial({
+    transparent:true,depthWrite:true,side:T.DoubleSide,forceSinglePass:true,
+    uniforms:{clock:time,noise:{value:assets.noise},horizon:{value:assets.horizon}},
+    vertexShader:veilVertex,
+    fragmentShader:`
+      uniform sampler2D horizon,noise;
+      uniform float clock;
+      varying vec2 coord;
+      // Layer two banks at different depths. Each has a shaded core and
+      // a narrow sunlit crest that moves across the base of the rock.
+      vec3 billow(vec3 behind,vec2 at,float top,float shade){
+        float bulk=texture2D(noise,at*vec2(.117,.271)).r;
+        float shape=texture2D(noise,at*vec2(.263,.481)+.061*bulk).r;
+        float fray=texture2D(noise,at*.83+.094*shape).r;
+        float h=at.y-top-.94*(bulk-.5)-.41*(shape-.5)-.095*(fray-.5);
+        float cover=1.-smoothstep(-.25,.085,h);
+        float crest=smoothstep(-.59,.045,h+.35*(shape-.5));
+        vec3 body=mix(vec3(.324,.342,.447),vec3(.849,.738,.718),crest)*shade;
+        return mix(behind,body+.083*(fray-.5),.91*cover);
+      }
+      void main(){
+        vec2 p=vec2((coord.x-.5)*9.29,coord.y*5.24-.16);
+        float archY=p.y+${1/bridgeRise-1}*max(0.,p.y-.92);
+        float r=length(vec2(p.x,archY));
+        if(r>4.33)discard;
+        // Parallax between the far summit and the nearer drifting cloud bank.
+        float bearing=cameraPosition.x/max(9.,abs(cameraPosition.z+1.5));
+        float shift=clamp(bearing,-1.,1.);
+        vec2 uv=vec2(.432+.117*p.x+.059*shift,.154+.158*p.y);
+        uv.y+=.036*smoothstep(.046,.216,abs(uv.x-.535))-.015;
+        vec3 peak=texture2D(horizon,clamp(uv,.003,.997)).rgb;
+        float light=dot(peak,vec3(.29,.56,.15));
+        float crag=1.-smoothstep(.087,.32,peak.b);
+        vec3 sky=mix(vec3(.49,.476,.601),vec3(1.066,.844,.774),smoothstep(.31,.725,light));
+        vec3 granite=vec3(.163,.196,.282)+light*vec3(.77,.748,.809);
+        float summitSun=smoothstep(.364,.582,uv.y)*smoothstep(.372,.536,uv.x);
+        float gold=smoothstep(.052,.225,peak.r)*summitSun;
+        granite+=gold*vec3(2.08,.874,.195);
+        vec3 summit=mix(sky,granite,crag);
+        vec2 farCloud=p+vec2(.77*shift-.048*clock,0.);
+        vec2 nearCloud=p+vec2(1.39*shift+.086*clock+7.,0.);
+        vec3 pearl=mix(summit,vec3(.586,.588,.674),.137);
+        pearl=billow(pearl,farCloud,1.286,1.12);
+        pearl=billow(pearl,nearCloud,.637,.975);
+        pearl=mix(vec3(.467,.502,.594),pearl,smoothstep(-.09,.41,p.y));
+        float edge=texture2D(noise,p*.105+clock*vec2(-.012,.008)).r;
+        float fringe=exp(-abs(r-4.18+.063*edge)*18.);
+        gl_FragColor=vec4(pearl+vec3(.127,.1,.081)*fringe*edge,1.-smoothstep(4.17,4.34,r));
+        #include <colorspace_fragment>
+      }`
+  }))
+  veil.position.set(0,2.46,-1.5)
+  veil.renderOrder=4
+  scene.add(veil)
+  // A world-space halo has the same angular size and depth relationship
+  // to the lamp in the live view and the lower-resolution mirror.
+  for(const [x,y,z] of lamps){
+    const pool=new T.Mesh(new T.PlaneGeometry(2.47,2.61),new T.MeshBasicMaterial({
+      ...glow,map:assets.soft,color:0xff9e4a,opacity:.476
+    }))
+    pool.position.set(x,y,z+.32)
+    pool.rotation.y=-Math.atan(.12)
+    pool.renderOrder=5
+    scene.add(pool)
+  }
+}
+

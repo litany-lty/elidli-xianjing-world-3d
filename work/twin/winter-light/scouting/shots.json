@@ -1,0 +1,97 @@
+{
+ "lip": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 145,
+  "programs": 41,
+  "calls": 23,
+  "triangles": 202083,
+  "width": 960,
+  "height": 540,
+  "position": [
+   8,
+   25.6,
+   -180
+  ],
+  "prepared": false
+ },
+ "needles": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 145,
+  "programs": 41,
+  "calls": 23,
+  "triangles": 212744,
+  "width": 960,
+  "height": 540,
+  "position": [
+   8.1,
+   14.7,
+   -177.45
+  ],
+  "prepared": false
+ },
+ "basin": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 145,
+  "programs": 41,
+  "calls": 23,
+  "triangles": 213924,
+  "width": 960,
+  "height": 540,
+  "position": [
+   9.45,
+   2.72,
+   -176.21
+  ],
+  "prepared": false
+ },
+ "throat": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 145,
+  "programs": 41,
+  "calls": 34,
+  "triangles": 289416,
+  "width": 960,
+  "height": 540,
+  "position": [
+   12.5,
+   14.8,
+   -188.8
+  ],
+  "prepared": false
+ },
+ "overlook": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 145,
+  "programs": 41,
+  "calls": 43,
+  "triangles": 363806,
+  "width": 960,
+  "height": 540,
+  "position": [
+   19,
+   37.15,
+   -164
+  ],
+  "prepared": false
+ }
+}

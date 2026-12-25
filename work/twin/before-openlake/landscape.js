@@ -1,0 +1,440 @@
+import * as T from 'three'
+import {noiseMap,random,softDisc} from '../game/materials.js'
+import sky from '../game/art/sky.webp'
+import storm from '../game/art/storm.webp'
+import shale from '../game/art/dark_rock_diff_1k.jpg'
+import relief from '../game/art/dark_rock_disp_1k.jpg'
+import {materialFor} from './pigment.js'
+import {cherrySpray} from './cherry-spray.js'
+import {settleSnow} from './drifts.js'
+import {places} from './places.js'
+import {moonShimmer} from './lake-lights.js'
+import {profiles} from './quality.js'
+import {prepareSight} from './sight.js'
+import bark from '../game/art/fine_grained_wood_col_1k.jpg'
+import {surface} from './ground.js'
+import {skyAndWater,portal,weather} from './light.js'
+
+export const restFrame=()=>new Promise(resolve=>requestAnimationFrame(resolve))
+const {sin,cos,PI}=Math
+
+function sheet(paint){
+  const canvas=document.createElement('canvas')
+  canvas.width=canvas.height=512
+  const ctx=canvas.getContext('2d')
+  const rng=random(175)
+  paint(ctx,rng)
+  const texture=new T.CanvasTexture(canvas)
+  texture.colorSpace=T.SRGBColorSpace
+  texture.anisotropy=4
+  return texture
+}
+function pineSpray(ctx,rng){
+  for(let j=0;j<54;j++){
+    const a=2.4*j,d=rng()**.6
+    const x=256+205*d*cos(a),y=247+157*d*sin(a)
+    ctx.strokeStyle='#473b27'
+    ctx.lineWidth=4
+    ctx.beginPath()
+    ctx.moveTo(251,358)
+    ctx.lineTo(x,y)
+    ctx.stroke()
+    for(let i=0;i<87;i++){
+      const angle=PI*(1.14*rng()-.09)
+      const len=15+rng()*55
+      const u=x+21*(rng()-.5),v=y+25*rng()
+      ctx.strokeStyle='hsl('+(69+30*rng())+',27%,'+(25+20*rng()+29*(1-y/512))+'%)'
+      ctx.lineWidth=1.4+2*rng()
+      ctx.beginPath()
+      ctx.moveTo(u,v)
+      ctx.lineTo(u+len*cos(angle),v-len*sin(angle))
+      ctx.stroke()
+    }
+  }
+}
+async function loadImage(src){
+  const image=new Image()
+  image.src=src
+  await image.decode()
+  const texture=new T.Texture(image)
+  texture.wrapS=texture.wrapT=T.RepeatWrapping
+  texture.colorSpace=T.SRGBColorSpace
+  texture.anisotropy=2
+  texture.needsUpdate=true
+  return texture
+}
+
+export async function common(){
+  const [dome,overcast,stone,grain,wood]=await Promise.all([sky,storm,shale,relief,bark].map(loadImage))
+  for(const map of [dome,overcast])map.wrapS=map.wrapT=T.MirroredRepeatWrapping
+  grain.colorSpace=T.NoColorSpace
+  return {dome,overcast,stone,grain,wood,soft:softDisc(2.7),noise:noiseMap(),ripples:noiseMap(true)}
+}
+
+// Script delivery permits local double-click play. Each request owns its own
+// callback, including when a cancelled load finishes after a newer one.
+function readPackage(id,signal){
+  return new Promise((resolve,reject)=>{
+    const script=document.createElement('script')
+    function remove(){
+      clearTimeout(timer)
+      signal?.removeEventListener('abort',fail)
+      script.onload=script.onerror=null
+      script.remove()
+      script.accept=()=>{}
+    }
+    const fail=()=>{remove();reject(new Error('无法读取地图资源'))}
+    const timer=setTimeout(fail,12000)
+    signal?.addEventListener('abort',fail,{once:true})
+    script.src='烟柳·山河入梦/三维地图/'+places[id].name+'.js'
+    script.accept=data=>{remove();resolve(data)}
+    script.onerror=script.onload=fail
+    document.head.append(script)
+  })
+}
+function bytes(data){
+  return Uint8Array.fromBase64 ? Uint8Array.fromBase64(data) : Uint8Array.from(atob(data),c=>c.charCodeAt(0))
+}
+// Cache compressed source bytes only. A new map evicts the oldest entry.
+// Keep the live scene, GPU objects and decoded images out of this cache.
+const sourceCache=new Map()
+const budget=24*1024*1024
+let spareBuffer
+async function sourceFor(id,signal){
+  if(sourceCache.has(id)){
+    const cached=sourceCache.get(id)
+    sourceCache.delete(id)
+    sourceCache.set(id,cached)
+    return cached
+  }
+  const pack=await readPackage(id,signal)
+  if(pack.settings.id!==id)throw Error('景点与地图资源不匹配')
+  pack.data=new Blob([bytes(pack.data)])
+  let size=pack.data.size
+  for(const [key,data] of Object.entries(pack.images)){
+    const type=data.slice(5,data.indexOf(';'))
+    pack.images[key]=new Blob([bytes(data.slice(data.indexOf(',')+1))],{type})
+    size+=pack.images[key].size
+  }
+  pack.bytes=size
+  return pack
+}
+function remember(id,pack){
+  if(pack.bytes>budget||sourceCache.has(id))return
+  if(sourceCache.size===2)sourceCache.delete(sourceCache.keys().next().value)
+  if(sourceCache.size && sourceCache.values().next().value.bytes+pack.bytes>budget)sourceCache.clear()
+  sourceCache.set(id,pack)
+}
+async function unpack(pack){
+  const buffer=spareBuffer?.byteLength>=pack.size?spareBuffer:new ArrayBuffer(pack.size)
+  spareBuffer=null
+  const target=new Uint8Array(buffer,0,pack.size)
+  let offset=0
+  const stream=pack.data.stream().pipeThrough(new DecompressionStream('gzip'))
+  await stream.pipeTo(new WritableStream({
+    write(chunk){
+      target.set(chunk,offset)
+      offset+=chunk.byteLength
+    }
+  }))
+  if(offset!==pack.size)throw Error('地图数据不完整')
+  return buffer
+}
+async function decodeSurface(blob){
+  const bitmap=await createImageBitmap(blob,{imageOrientation:'flipY',premultiplyAlpha:'none'})
+  const texture=new T.Texture(bitmap)
+  texture.wrapS=texture.wrapT=T.RepeatWrapping
+  texture.colorSpace=T.SRGBColorSpace
+  texture.anisotropy=2
+  texture.flipY=false
+  texture.needsUpdate=true
+  return texture
+}
+
+// The reflection uses an oblique projection. Reuse planes between draws
+// only while both the view and projection matrices match.
+const planes=new T.Frustum(),view=new T.Matrix4(),projection=new T.Matrix4(),clip=new T.Matrix4()
+function frustumFor(camera){
+  if(!view.equals(camera.matrixWorldInverse) || !projection.equals(camera.projectionMatrix)){
+    view.copy(camera.matrixWorldInverse)
+    projection.copy(camera.projectionMatrix)
+    planes.setFromProjectionMatrix(clip.multiplyMatrices(projection,view))
+  }
+  return planes
+}
+
+function stripsFor(zones){
+  return zones.map(zone=>({
+    start:zone[0],end:zone[0]+zone[1],
+    bounds:new T.Box3(new T.Vector3().fromArray(zone,2),new T.Vector3().fromArray(zone,5)).expandByScalar(.35)
+  }))
+}
+
+function cutToView(mesh,band,world){
+  const geometry=mesh.geometry
+  const strips=stripsFor(band.zones)
+  const far=band.far && stripsFor(band.far)
+  const bounds=new T.Box3()
+  for(const strip of strips)bounds.union(strip.bounds)
+  const sphere=bounds.getBoundingSphere(new T.Sphere())
+  sphere.center.sub(mesh.position).divideScalar(mesh.scale.x)
+  sphere.radius/=mesh.scale.x
+  geometry.boundingSphere=sphere
+  const first=strips[0].start,count=strips.at(-1).end-first
+  const petals=mesh.name==='pink'
+  const mirrorScale=mesh.name==='bridge'?.85:.36
+  let distant=false,reflected=false
+  mesh.onBeforeRender=(_renderer,_scene,camera)=>{
+    const eye=camera.position
+    if(petals && (eye.y<=0 || eye.z>=16))return geometry.setDrawRange(0,0)
+    const frustum=frustumFor(camera)
+    let visible=strips
+    if(far){
+      // Separate hysteresis for each eye. The rippled, lower-resolution
+      // reflection can use the same vertex data at a shorter distance.
+      const mirror=world.lake && eye.y<0
+      const distance=bounds.distanceToPoint(eye)
+      const limit=band.distance*world.profile.detail
+      if(mirror){
+        reflected=distance>limit*mirrorScale*(reflected?.91:1)
+        if(reflected)visible=far
+      }else{
+        distant=distance>limit*(distant?.91:1)
+        if(distant)visible=far
+      }
+    }
+    let start=-1,end=0
+    for(const strip of visible){
+      if(!frustum.intersectsBox(strip.bounds))continue
+      if(petals && strip.bounds.distanceToPoint(eye)>35)continue
+      if(start<0)start=strip.start
+      end=strip.end
+    }
+    if(start<0)geometry.setDrawRange(0,0)
+    else geometry.setDrawRange(start,end-start)
+  }
+  mesh.onBeforeShadow=()=>geometry.setDrawRange(first,count)
+}
+
+// Set up the extra draws only after camera collision and snow normals have
+// read the original triangles. Share all GPU buffers, including the indices.
+function installBands(world,part,base){
+  const source=base.geometry
+  if(part.drawIndices){
+    const full=source.index.array
+    source.setIndex(new T.BufferAttribute(new full.constructor(full.buffer,full.byteOffset,part.drawIndices),1))
+  }
+  for(const [i,band] of part.bands.entries()){
+    const mesh=i?base.clone(false):base
+    if(i){
+      mesh.geometry=new T.BufferGeometry()
+      Object.assign(mesh.geometry.attributes,source.attributes)
+      mesh.geometry.setIndex(source.index)
+      world.scene.add(mesh)
+    }
+    cutToView(mesh,band,world)
+  }
+}
+
+function meshFor(part,buffer,material,world){
+  const {name,count,indices,wide,origin,scale,offsets}=part
+  const g=new T.BufferGeometry()
+  const [p,n,c,u,i]=offsets
+  const coordinates=part.instances?new Float32Array(buffer,p,3*count):new Uint16Array(buffer,p,3*count)
+  g.setAttribute('position',new T.BufferAttribute(coordinates,3,!part.instances))
+  g.setAttribute('normal',new T.BufferAttribute(new Int8Array(buffer,n,3*count),3,true))
+  g.setAttribute('color',new T.BufferAttribute(new Uint8Array(buffer,c,3*count),3,true))
+  if(u!=null)g.setAttribute('uv',new T.BufferAttribute(new Float32Array(buffer,u,2*count),2))
+  const length=part.drawIndices||indices
+  const faces=wide?new Uint32Array(buffer,i,length):new Uint16Array(buffer,i,length)
+  if(part.delta){
+    // Modular addition in the source integer width also restores negative jumps.
+    for(let k=1;k<length;k++)faces[k]+=faces[k-1]
+  }
+  g.setIndex(new T.BufferAttribute(faces.subarray(0,indices),1))
+  let mesh
+  if(part.instances){
+    const batch=part.instances
+    mesh=new T.InstancedMesh(g,material,0)
+    mesh.count=batch.count
+    mesh.instanceMatrix=new T.InstancedBufferAttribute(new Float32Array(buffer,batch.matrices,16*mesh.count),16)
+    mesh.instanceColor=new T.InstancedBufferAttribute(new Float32Array(buffer,batch.tints,3*mesh.count),3)
+    const sphere=new T.Sphere(new T.Vector3().fromArray(part.bounds),part.bounds[3])
+    const box=part.box && new T.Box3(new T.Vector3().fromArray(part.box),new T.Vector3().fromArray(part.box,3)).expandByScalar(.05)
+    g.setDrawRange(0,batch.core)
+    mesh.boundingSphere=sphere
+    // Use distance to the closest side of the crown. This keeps the
+    // detailed cups on near branches even in a large grove. The thinnest
+    // stalks drop below a pixel much sooner in the rippled reflection.
+    mesh.onBeforeRender=(_renderer,_scene,camera)=>{
+      if(box && !frustumFor(camera).intersectsBox(box))return g.setDrawRange(0,0)
+      const nearest=Math.max(sphere.distanceToPoint(camera.position),box?box.distanceToPoint(camera.position):0)
+      const distance=nearest/world.profile.detail
+      const reflection=camera.position.y<0
+      if(reflection || distance>16){
+        const fine=distance<(reflection?6:23)
+        g.setDrawRange(batch.full,fine?indices-batch.full:batch.outline)
+      }else{
+        g.setDrawRange(0,distance<8.5?batch.full:batch.core)
+      }
+    }
+    mesh.onBeforeShadow=()=>g.setDrawRange(0,batch.core)
+  }else{
+    g.boundingSphere=part.bounds ? new T.Sphere(new T.Vector3().fromArray(part.bounds),part.bounds[3]) :
+      new T.Sphere(new T.Vector3(.5,.5,.5),.867)
+    mesh=new T.Mesh(g,material)
+    mesh.position.fromArray(origin)
+    mesh.scale.setScalar(scale)
+    // Small corollas sit inside the instanced sprays. Their individual
+    // stamens disappear before the silhouette, especially in the water.
+    if(name==='pink'){
+      mesh.onBeforeRender=(_renderer,_scene,camera)=>{
+        const inside=camera.position.z<16 && camera.position.y>0
+        g.setDrawRange(0,inside?indices:0)
+      }
+      mesh.onBeforeShadow=()=>g.setDrawRange(0,indices)
+    }
+  }
+  mesh.name=name
+  if(part.zones)cutToView(mesh,part,world)
+  mesh.userData.inlet=part.inlet
+  mesh.updateMatrix()
+  mesh.matrixAutoUpdate=false
+  mesh.receiveShadow=!['litter','pine','pine2','wick','islands'].includes(name)
+  mesh.castShadow=mesh.receiveShadow && !['snowWalk','dryGrass','granite','grove'].includes(name)
+  return mesh
+}
+
+function lighting(scene,lake){
+  scene.fog=new T.FogExp2(lake?0xbfc1d1:0xe8b6a3,lake?.007:.005)
+  const sun=new T.DirectionalLight(lake?0xffe5cc:0xff9b4d,lake?3.16:5.65)
+  if(lake){
+    sun.position.set(9,15.2,-32)
+    sun.target.position.set(-7,1,18)
+  }else{
+    sun.position.set(-51,21,-16)
+    sun.target.position.set(0,5,9)
+  }
+  sun.castShadow=true
+  sun.shadow.mapSize.setScalar(profiles.high.shadow)
+  sun.shadow.normalBias=.011
+  sun.shadow.bias=-.00012
+  const reach=lake?28:19
+  Object.assign(sun.shadow.camera,{left:-reach,right:reach,top:reach,bottom:-reach,near:.3,far:103})
+  sun.shadow.camera.updateProjectionMatrix()
+  const skyLight=new T.HemisphereLight(lake?0xf0eaff:0xffe6ef,lake?0xa19eaf:0x9792b3,lake?1.93:1.12)
+  const fill=new T.DirectionalLight(lake?0xfff3ed:0xeed5ca,lake?.54:.285)
+  fill.position.set(7,11,16)
+  scene.add(skyLight,sun,sun.target,fill)
+  return sun
+}
+
+export function tuneWorld(world,profile){
+  if(world.profile===profile)return
+  world.profile=profile
+  const shadow=world.sun.shadow
+  shadow.map?.dispose()
+  shadow.map=null
+  shadow.mapSize.setScalar(profile.shadow)
+  world.resizeMirror?.(profile.mirror)
+}
+
+export async function loadWorld(id,assets,renderer,signal,preview=false){
+  const scene=new T.Scene()
+  const lake=id==='taihu'
+  const sun=lighting(scene,lake)
+  const world={id,scene,lake,sun,profile:profiles.high,owned:new Set(),occluders:[],time:{value:0},assets:{...assets}}
+  try{
+    const pack=await sourceFor(id,signal)
+    signal?.throwIfAborted()
+    const entries=Object.entries(pack.images)
+    const results=await Promise.allSettled([unpack(pack),...entries.map(([,data])=>decodeSurface(data))])
+    world.buffer=results[0].value
+    for(const result of results.slice(1)){
+      if(result.status==='fulfilled')world.owned.add(result.value)
+    }
+    const failed=results.find(result=>result.status==='rejected')
+    if(failed)throw failed.reason
+    const buffer=results[0].value
+    for(let i=0;i<entries.length;i++){
+      signal?.throwIfAborted()
+      const key=entries[i][0]
+      const tex=results[i+1].value
+      if(key==='powder'||key==='crystals'||key==='rind')tex.colorSpace=T.NoColorSpace
+      world.assets[key]=tex
+    }
+    signal?.throwIfAborted()
+    if(preview){
+      const foliage=sheet(lake?cherrySpray:pineSpray)
+      world.assets[lake?'blossom':'needles']=foliage
+      world.owned.add(foliage)
+    }
+    const banded=[]
+    let flowers
+    for(const part of pack.surfaces){
+      const shared=part.instances && flowers
+      const material=shared || materialFor(part,world.assets,lake,world.time)
+      if(part.instances)flowers=material
+      const mesh=meshFor(part,buffer,material,world)
+      scene.add(mesh)
+      if(part.bands)banded.push({part,mesh})
+    }
+    const mantle=scene.getObjectByName('drift')
+    const origin=mantle?.position.toArray()
+    for(let i=0;i<entries.length;i++){
+      signal?.throwIfAborted()
+      renderer.initTexture(world.assets[entries[i][0]])
+      if(!preview)prepareSight(world,i,entries.length)
+      if(mantle)settleSnow(mantle.geometry,origin,mantle.scale.x,i,entries.length)
+      await restFrame()
+    }
+    signal?.throwIfAborted()
+    for(const {part,mesh} of banded)installBands(world,part,mesh)
+    Object.assign(world,pack.settings,surface(pack.settings))
+    if(world.clearanceOffset!=null){
+      const offset=2*(world.gridRadius||70)
+      const size=2*offset+1
+      const samples=new Uint16Array(buffer,world.clearanceOffset,size*size)
+      world.flightFloor=(x,z)=>{
+        const i=Math.floor(2*x+offset)+size*Math.floor(2*z+offset)
+        return Math.max(samples[i],samples[i+1],samples[i+size],samples[i+size+1])*.01
+      }
+    }
+    const [x,z]=world.spawn
+    if(!world.canWalk(x,z)||!Number.isFinite(world.height(x,z)))throw Error('落脚处不可通行')
+    world.focus=lake?[0,1.7,0]:[-17.5,3,-42.3]
+    skyAndWater(world)
+    if(!preview)portal(world)
+    if(world.expanded)moonShimmer(world)
+    weather(world)
+    remember(id,pack)
+    return world
+  }catch(error){
+    if(!signal?.aborted)sourceCache.delete(id)
+    release(world)
+    throw error
+  }
+}
+
+export function release(world){
+  const resources=world.owned
+  world.scene.traverse(node=>{
+    if(node.isMesh||node.isPoints){
+      resources.add(node.geometry)
+      resources.add(node.material)
+    }
+    if(node.isInstancedMesh)resources.add(node)
+  })
+  world.sun.shadow.dispose()
+  for(const item of resources){
+    item.dispose()
+    if(item.isTexture)item.image?.close?.()
+  }
+  resources.clear()
+  world.scene.clear()
+  world.occluders.length=0
+  // Return a single allocation for the next decode only after all the
+  // geometry referencing it has been detached and disposed.
+  if(world.buffer?.byteLength<=budget)spareBuffer=world.buffer
+  world.buffer=null
+}

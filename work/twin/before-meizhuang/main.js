@@ -1,0 +1,352 @@
+import * as T from 'three'
+import {createTraveler} from '../game/traveler.js'
+import {profiles,pixelRatio,qualityControls} from './quality.js'
+import {common,loadWorld,release,restFrame,tuneWorld} from './landscape.js'
+import {places} from './places.js'
+import {laneX,sixBridges,pavilion} from './extension-ground.js'
+import {tower} from './island-ground.js'
+import {islandEntry,islandSight} from './taohua-ground.js'
+import {moonPool} from './lake-lights.js'
+import {wander} from './wander.js'
+import {fieldOfView} from './camera.js'
+import {soft} from './ground.js'
+import {createFinish} from './finish.js'
+import ripples from '../game/audio/canal.mp3'
+import wind from '../game/audio/wind.mp3'
+import eveningBell from '../game/audio/bell.mp3'
+
+const get=id=>document.getElementById(id)
+const canvas=document.querySelector('canvas')
+const loading=get('loading')
+const veil=get('veil')
+let notice
+function message(text){
+  get('message').textContent=text
+  clearTimeout(notice)
+  notice=setTimeout(()=>get('message').textContent='',2300)
+}
+
+function soundscape(){
+  let source=null,listening=false,lake=true
+  let bell,lastBell=-Infinity
+  function chime(){
+    if(!listening || document.hidden || performance.now()-lastBell<24000)return
+    bell??=new Audio(eveningBell)
+    bell.volume=.164
+    bell.currentTime=0
+    lastBell=performance.now()
+    bell.play().catch(()=>{lastBell=-Infinity})
+  }
+  function play(){
+    bell?.pause()
+    if(source){
+      source.pause()
+      source.removeAttribute('src')
+      source.load()
+      source=null
+    }
+    if(listening && !document.hidden){
+      const current=source=new Audio(lake?ripples:wind)
+      current.loop=true
+      current.volume=lake?.29:.21
+      current.play().catch(()=>{
+        if(source===current){
+          listening=false
+          get('sound').textContent='听景'
+          message('请再点一次听景')
+        }
+      })
+    }
+  }
+  get('sound').onclick=()=>{
+    listening=!listening
+    get('sound').textContent=listening?'静音':'听景'
+    play()
+  }
+  document.addEventListener('visibilitychange',play)
+  return {chime,enter(next){lake=next;play()}}
+}
+
+async function boot(){
+  const renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'})
+  renderer.info.autoReset=false
+  renderer.shadowMap.enabled=true
+  renderer.shadowMap.autoUpdate=false
+  renderer.shadowMap.type=T.PCFSoftShadowMap
+  const camera=new T.PerspectiveCamera(40,1,.065,470)
+  let world,staging=null,phase='initial',trips=0,started=0
+  const quality=qualityControls(profile=>{
+    if(world){
+      tuneWorld(world,profile)
+      renderer.shadowMap.needsUpdate=true
+    }
+    resize()
+  })
+  function resize(){
+    quality.reset()
+    const profile=profiles[quality.level]
+    renderer.setPixelRatio(pixelRatio(profile,innerWidth,innerHeight,devicePixelRatio))
+    renderer.setSize(innerWidth,innerHeight,false)
+    camera.aspect=innerWidth/innerHeight
+    camera.updateProjectionMatrix()
+  }
+  resize()
+  window.addEventListener('resize',resize)
+  const assets=await common()
+  const finish=createFinish(renderer,assets.noise)
+  const ink=get('ink')
+  ink.onchange=quality.reset
+  const avatar=createTraveler()
+  // The traveller already has a slope-following contact shadow. Keep this
+  // high resolution shadow map for the fixed trees, stones and snow.
+  avatar.root.traverse(node=>{if(node.isMesh)node.castShadow=false})
+  const sound=soundscape()
+  let landmark=''
+  function sight({x,y,z},map){
+    const bridge=y<9 && sixBridges.find(([,bx,bz,length])=>
+      Math.abs(bz-z)<length && Math.abs(laneX(z,Math.sign(bx))-x)<3.5)
+    let view=places.taihu.view
+    if(map.taohua && (x>=56 || x>32 && Math.abs(z+45)<2.3))view=islandSight(x,z)
+    else if(bridge)view='苏堤 · '+bridge[0]+'桥'
+    else if(Math.hypot(x-pavilion.x,z-pavilion.z)<17.1)view='东汀 · 松亭听雪'
+    else if(Math.hypot(x+34.72,z+71.4)<13)view='芦湾 · 寒江独钓'
+    else if(Math.hypot(x-moonPool[0],z-moonPool[1])<12)view='湖心 · 三潭印月'
+    else if(Math.hypot(x-tower[0],z-tower[1])<30)view='夕照山 · 雷峰塔'
+    else if(z< -11)view='苏堤 · 雪里桃柳'
+    if(landmark!==view){
+      get('name').textContent=map.taohua && x>=56?'桃花岛':places.taihu.name
+      landmark=get('place').textContent=view
+      if(z<=-99 || view==='湖心 · 三潭印月' || view==='桃花峪 · 东海神珠')sound.chime()
+    }
+  }
+  const pilot=wander(canvas,avatar,camera,assets,{sight,resetTiming:quality.reset,idle:()=>phase==='idle',travel,proximity,cancel,message})
+  const loadingCamera=camera.clone()
+  function enter(next,viewpoint,photo=false){
+    const old=world
+    tuneWorld(next,profiles[quality.level])
+    pilot.enter(next,viewpoint,photo)
+    world=next
+    if(old)release(old)
+    const place=places[world.id]
+    get('toIsland').hidden=!world.taohua
+    if(!next.expanded){
+      get('name').textContent=place.name
+      landmark=get('place').textContent=place.view
+    }
+    get('destination').textContent=place.passage+' · '+places[place.primary].name
+    get('inkOption').hidden=!world.lake
+    sound.enter(world.lake)
+    // A staged scene has already rendered its fixed shadow map in warmDestination.
+    renderer.shadowMap.needsUpdate=!world.sun.shadow.map
+  }
+
+  // Only the destination can occupy the second slot. A late result is
+  // retired without ever taking the traveller out of the source scene.
+  function prepare(){
+    if(staging)return staging
+    const target=places[world.id].primary
+    const job={ready:null,controller:new AbortController()}
+    staging=job
+    job.ready=(async ()=>{
+      let next
+      try{
+        next=await loadWorld(target,assets,renderer,job.controller.signal)
+        if(staging!==job)return
+        const [x,z,yaw,pitch]=next.spawn
+        loadingCamera.position.set(x-5.75*Math.sin(yaw),next.height(x,z)+2.36,z+5.75*Math.cos(yaw))
+        loadingCamera.rotation.set(pitch,-yaw,0,'YXZ')
+        loadingCamera.fov=fieldOfView(camera.aspect,next.lake)
+        loadingCamera.aspect=camera.aspect
+        loadingCamera.updateProjectionMatrix()
+        renderer.setRenderTarget(finish.main)
+        let compilation
+        try{
+          compilation=renderer.compileAsync(next.scene,loadingCamera)
+        }finally{
+          renderer.setRenderTarget(null)
+        }
+        await compilation
+        if(staging!==job)return
+        await restFrame()
+        if(staging!==job)return
+        // Use the same offscreen buffer for warm-up and normal rendering.
+        await new Promise((resolve,reject)=>{job.warm={next,resolve,reject}})
+        if(staging!==job)return
+        job.next=next
+        next=null
+      }catch(error){
+        if(staging===job){
+          const visible=phase==='loading'
+          staging=null
+          phase='idle'
+          if(visible)message('未能抵达，请检查地图文件后重试')
+          console.error(error)
+        }
+      }finally{
+        if(next)release(next)
+      }
+    })()
+    return job
+  }
+  async function travel(){
+    if(phase!=='idle')return
+    phase='loading'
+    const job=prepare()
+    await job.ready
+    if(staging!==job || !job.next)return
+    phase='entering'
+    const focus=new T.Vector3(...world.focus).project(camera)
+    const center=focus.z<1 && Math.abs(focus.x)<1 && Math.abs(focus.y)<1
+    veil.style.setProperty('--focus',center?(50+50*focus.x)+'% '+(50-50*focus.y)+'%':'50% 50%')
+    started=performance.now()
+  }
+  function cancel(){
+    if(!staging)return
+    staging.controller.abort()
+    staging.warm?.resolve()
+    if(staging.next)release(staging.next)
+    staging=null
+    phase='idle'
+    veil.style.opacity='0'
+  }
+  function warmDestination(){
+    const first=staging.warm
+    const refreshSource=renderer.shadowMap.needsUpdate
+    staging.warm=null
+    try{
+      finish.main.scissor.set(0,0,64,36)
+      finish.main.scissorTest=true
+      renderer.setRenderTarget(finish.main)
+      renderer.shadowMap.needsUpdate=true
+      tuneWorld(first.next,profiles[quality.level])
+      renderer.render(first.next.scene,loadingCamera)
+      first.resolve()
+    }catch(error){
+      first.reject(error)
+    }finally{
+      finish.main.scissorTest=false
+      renderer.shadowMap.needsUpdate=refreshSource
+      renderer.setRenderTarget(null)
+    }
+  }
+  function proximity(horizontal,vertical,flying){
+    if(world.expanded && !flying){
+      if(staging)cancel()
+      return
+    }
+    if(horizontal<1.7 && vertical<3.55)travel()
+    else if(horizontal<(world.lake?5.9:6.56) && vertical<6.3)prepare()
+    else if(horizontal>7.5 && staging)cancel()
+  }
+  function transition(now){
+    if(phase==='entering'){
+      const f=soft((now-started)/440)
+      veil.style.opacity=f
+      if(f>=1){
+        enter(staging.next)
+        staging=null
+        phase='arriving'
+        started=now
+        return 0
+      }
+      return f
+    }
+    if(phase==='arriving'){
+      const f=soft((now-started)/615)
+      veil.style.opacity=1-f
+      if(f>=1){
+        phase='idle'
+        trips++
+      }
+    }
+    return 0
+  }
+
+  const {info}=renderer
+  const state=()=>({
+    scene:world.id,phase,trips,quality:quality.level,textures:info.memory.textures,geometries:info.memory.geometries,
+    programs:info.programs.length,calls:info.render.calls,triangles:info.render.triangles,
+    width:canvas.width,height:canvas.height,position:pilot.position.toArray(),
+    prepared:Boolean(staging?.next)
+  })
+  let last=0,t=0,frames=0,recorded=0
+  function tick(now){
+    quality.observe(now,phase==='idle' && (!staging || staging.next))
+    const dt=last?Math.max(.001,Math.min(.066,(now-last)/1000)):.016
+    last=now
+    t+=dt
+    const zoom=transition(now)
+    pilot.step(t,dt,zoom)
+    // Relocate the baked shadow field only after crossing into the next
+    // stretch of the lake. A stationary view still reuses the same map.
+    if(world.expanded){
+      const {sun}=world
+      const {x,z}=pilot.position
+      const center=sun.target.position
+      const recenterZ=Math.abs(z-center.z)>20 && !(center.z===18 && z>0)
+      // Over open sea, keep the nearest bank in the shadow map.
+      const shoreX=Math.min(x,104)
+      const recenterX=Math.abs(shoreX-center.x)>22
+      if(recenterX || recenterZ){
+        const next=Math.min(36,Math.max(-144,Math.round(z/18)*18))
+        const side=Math.round(shoreX/24)*24
+        if(next!==center.z || side!==center.x){
+          center.set(side,1,next)
+          sun.position.set(side+16,15.2,next-50)
+          renderer.shadowMap.needsUpdate=true
+        }
+      }
+    }
+    world.time.value=t
+    if(staging?.warm)warmDestination()
+    info.reset()
+    finish.render(world,camera,ink.checked)
+    frames++
+    if(now-recorded>540){
+      const fps=1000*frames/(now-recorded)
+      if(!get('options').hidden)get('rate').textContent=Math.round(fps)+' FPS'
+      if(!get('meter').hidden){
+        get('meter').textContent=world.profile.label+'画质  ·  '+fps.toFixed(1)+' FPS  ·  '+canvas.width+' × '+canvas.height+
+          '\n几何体 '+info.memory.geometries+'   纹理 '+info.memory.textures+'   传送 '+trips
+      }
+      frames=0
+      recorded=now
+    }
+    requestAnimationFrame(tick)
+  }
+  // Reopen the gallery's lookout in the playable world. Reset and later
+  // trips always use the original shore spawn.
+  const lake=await loadWorld('taihu',assets,renderer)
+  const views=new Map([
+    // x, z, heading, pitch, portrait yaw and distance, optional flight height.
+    ['ferry',islandEntry],
+    ['ridge',[81,-48,2.411,-.216,-.071]],
+    ['beach',[94.6,-39.5,2.61,.09,-.068]],
+    ['pearl',[92.6,-13.1,1.418,-.181,-.018]],
+    ['peach',[82,-14,.345,.023,-.026]],
+    ['tide',[92.7,-22,.433,.04,-.123]],
+    ['lookout',[86,-49.92,-.89,-.097,.061]],
+    ['sea',[141,-39,-1.735,-.672,0,0,40.5]],
+    ['snow',lake.spawn],
+    ['bridge',[-1.88,-.73,.028,-.086,.05]],
+    ['gate',[18.29,-9.1,3.117,.052,-.22]],
+    ['moon',[-9.76,-20.53,1.286,-.137,-.075,3.36]],
+    ['angler',[-24.7,-78.29,-2.192,-.12,-.08]],
+    ['pavilion',[32.21,-68.4,Math.PI/2,-.029,-.088]],
+    ['plum',[-14.82,32.18,-2.644,.108,-.074]],
+    ['tower',[9.28,-114.94,3.088,-.077,.081]]
+  ])
+  const link=location.hash.slice(1)
+  ink.checked=link.startsWith('ink/')
+  const lookout=views.get(ink.checked?link.slice(4):link)
+  const east=link==='taohua' && lake.taohua
+  enter(lake,east?islandEntry:lookout,Boolean(lookout))
+  phase='idle'
+  tick(performance.now())
+  window.shanhe={state}
+  loading.classList.add('ready')
+}
+boot().catch(error=>{
+  console.error(error)
+  loading.textContent='场景载入失败，请使用支持 WebGL 2 的浏览器并检查三维地图目录'
+})

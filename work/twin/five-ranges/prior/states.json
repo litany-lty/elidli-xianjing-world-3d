@@ -1,0 +1,132 @@
+{
+ "lake": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 27,
+   "geometries": 168,
+   "programs": 52,
+   "calls": 137,
+   "triangles": 1019117,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    -15.38,
+    0.9441000104996913,
+    29.8
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": "sakura",
+   "progressSaved": true
+  },
+  "hash": "",
+  "region": "太湖",
+  "view": "长春桥 · 雪樱照影",
+  "hidden": 0,
+  "time": "2026-12-16T17:36:58.877+00:00"
+ },
+ "huangshan": {
+  "state": {
+   "scene": "huangshan",
+   "phase": "idle",
+   "trips": 1,
+   "quality": "high",
+   "textures": 24,
+   "geometries": 46,
+   "programs": 31,
+   "calls": 42,
+   "triangles": 556393,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    0,
+    7.038000000000001,
+    10.66
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "",
+  "region": "黄山",
+  "view": "西海 · 云瀑回天",
+  "hidden": 0,
+  "time": "2026-12-16T17:37:00.955+00:00"
+ },
+ "quiet": {
+  "state": {
+   "scene": "huangshan",
+   "phase": "idle",
+   "trips": 1,
+   "quality": "high",
+   "textures": 24,
+   "geometries": 46,
+   "programs": 31,
+   "calls": 20,
+   "triangles": 455551,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    0,
+    7.038000000000001,
+    10.66
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "",
+  "region": "黄山",
+  "view": "西海 · 云瀑回天",
+  "hidden": 1,
+  "time": "2026-12-16T17:37:02.094+00:00"
+ },
+ "test": {
+  "start": "2026-12-16T17:36:57.189+00:00",
+  "during": [
+   [
+    "2026-12-16T17:36:58.228+00:00",
+    27,
+    64
+   ],
+   [
+    "2026-12-16T17:36:59.260+00:00",
+    14,
+    54
+   ],
+   [
+    "2026-12-16T17:37:00.301+00:00",
+    19,
+    52
+   ],
+   [
+    "2026-12-16T17:37:01.342+00:00",
+    14,
+    49
+   ],
+   [
+    "2026-12-16T17:37:02.386+00:00",
+    13,
+    46
+   ]
+  ],
+  "end": "2026-12-16T17:37:02.095+00:00"
+ }
+}

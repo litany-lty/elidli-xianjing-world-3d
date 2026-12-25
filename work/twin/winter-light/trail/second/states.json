@@ -1,0 +1,218 @@
+{
+ "lamp": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 165,
+   "programs": 49,
+   "calls": 51,
+   "triangles": 329739,
+   "width": 1600,
+   "height": 900,
+   "position": [
+    -8.89,
+    1.2067946815838977,
+    -149.73
+   ],
+   "prepared": false
+  },
+  "hash": "#lamp",
+  "region": "云门雪峡",
+  "hidden": 0
+ },
+ "gorge": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 165,
+   "programs": 49,
+   "calls": 89,
+   "triangles": 576586,
+   "width": 1600,
+   "height": 900,
+   "position": [
+    -4,
+    0.8680000000000001,
+    -143
+   ],
+   "prepared": false
+  },
+  "hash": "#gorge",
+  "region": "云门雪峡",
+  "hidden": 0
+ },
+ "steps": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 165,
+   "programs": 49,
+   "calls": 44,
+   "triangles": 262182,
+   "width": 1600,
+   "height": 900,
+   "position": [
+    -10.79,
+    2.3287258206874504,
+    -157.77
+   ],
+   "prepared": false
+  },
+  "hash": "#steps",
+  "region": "云门雪峡",
+  "hidden": 0
+ },
+ "deck": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 165,
+   "programs": 49,
+   "calls": 50,
+   "triangles": 328780,
+   "width": 1600,
+   "height": 900,
+   "position": [
+    -6.79,
+    1.0201568871545459,
+    -146.5
+   ],
+   "prepared": false
+  },
+  "hash": "#deck",
+  "region": "云门雪峡",
+  "hidden": 0
+ },
+ "eastpass": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 165,
+   "programs": 49,
+   "calls": 56,
+   "triangles": 362540,
+   "width": 1600,
+   "height": 900,
+   "position": [
+    18,
+    2.6780000000000004,
+    -136
+   ],
+   "prepared": false
+  },
+  "hash": "#eastpass",
+  "region": "云门雪峡",
+  "hidden": 0
+ },
+ "reeds": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 165,
+   "programs": 49,
+   "calls": 63,
+   "triangles": 385987,
+   "width": 1600,
+   "height": 900,
+   "position": [
+    -9,
+    0.9890000000000001,
+    39.5
+   ],
+   "prepared": false
+  },
+  "hash": "#reeds",
+  "region": "芦雪汀",
+  "hidden": 0
+ },
+ "icefall": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 21,
+   "geometries": 143,
+   "programs": 42,
+   "calls": 23,
+   "triangles": 272537,
+   "width": 1600,
+   "height": 900,
+   "position": [
+    -1.2,
+    7.118000000000001,
+    -167
+   ],
+   "prepared": false
+  },
+  "hash": "#icefall",
+  "region": "云门雪峡",
+  "hidden": 1
+ },
+ "boardwalk": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 22,
+   "geometries": 143,
+   "programs": 42,
+   "calls": 128,
+   "triangles": 1118181,
+   "width": 1600,
+   "height": 900,
+   "position": [
+    25,
+    5.86,
+    84
+   ],
+   "prepared": false
+  },
+  "hash": "#boardwalk",
+  "region": "芦雪汀",
+  "hidden": 1
+ },
+ "eastpeak": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 22,
+   "geometries": 143,
+   "programs": 42,
+   "calls": 142,
+   "triangles": 923855,
+   "width": 1600,
+   "height": 900,
+   "position": [
+    29,
+    10.898000000000001,
+    -179
+   ],
+   "prepared": false
+  },
+  "hash": "#eastpeak",
+  "region": "云门雪峡",
+  "hidden": 1
+ }
+}

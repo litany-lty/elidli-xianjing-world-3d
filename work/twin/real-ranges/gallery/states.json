@@ -1,0 +1,1618 @@
+{
+ "songshan-walk": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "songshan",
+   "site": "song",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 22,
+   "geometries": 70,
+   "programs": 27,
+   "calls": 64,
+   "triangles": 625246,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    0,
+    596.1647127514202,
+    26
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "中岳嵩山 · 少林塔林",
+  "hidden": 0,
+  "time": "2026-12-16T18:27:09.925+00:00"
+ },
+ "songshan-new": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "songshan",
+   "site": "song",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 22,
+   "geometries": 70,
+   "programs": 27,
+   "calls": 42,
+   "triangles": 527032,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    0,
+    596.1647127513908,
+    26
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "中岳嵩山 · 少林塔林",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:10.874+00:00"
+ },
+ "songshan-1": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "songshan",
+   "site": "song",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 24,
+   "geometries": 91,
+   "programs": 27,
+   "calls": 55,
+   "triangles": 507740,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    -13,
+    598.1780000000001,
+    0
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "中岳嵩山 · 少林塔林",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:11.875+00:00",
+  "moved": [
+   -12.128596050709513,
+   598.1068096865376,
+   -0.0006939224606791867
+  ]
+ },
+ "songshan-2": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "songshan",
+   "site": "song",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 24,
+   "geometries": 105,
+   "programs": 28,
+   "calls": 53,
+   "triangles": 488488,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    -35,
+    634,
+    -73
+   ],
+   "prepared": false,
+   "flying": true,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "中岳嵩山 · 少林塔林",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:13.440+00:00"
+ },
+ "songshan-3": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "songshan",
+   "site": "song",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 24,
+   "geometries": 107,
+   "programs": 28,
+   "calls": 28,
+   "triangles": 270192,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    10040.485086026943,
+    1491.7080445978113,
+    -691.4154883435498
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "中岳嵩山 · 峻极峰 1491.7 米",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:14.368+00:00",
+  "moved": [
+   10039.930402919394,
+   1491.737998987873,
+   -692.0875577029419
+  ]
+ },
+ "songshan-4": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "songshan",
+   "site": "song",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 24,
+   "geometries": 107,
+   "programs": 28,
+   "calls": 27,
+   "triangles": 252356,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    10129.301355941252,
+    1554.7,
+    -583.5833048429429
+   ],
+   "prepared": false,
+   "flying": true,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "中岳嵩山 · 少林塔林",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:15.908+00:00"
+ },
+ "taishan-walk": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "taishan",
+   "site": "tai",
+   "phase": "idle",
+   "trips": 1,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 78,
+   "programs": 28,
+   "calls": 72,
+   "triangles": 470248,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    2.1691,
+    1405.8900000000003,
+    22.7674
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "东岳泰山 · 十八盘 · 南天门",
+  "hidden": 0,
+  "time": "2026-12-16T18:27:18.209+00:00"
+ },
+ "taishan-new": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "taishan",
+   "site": "tai",
+   "phase": "idle",
+   "trips": 1,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 78,
+   "programs": 28,
+   "calls": 47,
+   "triangles": 327998,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    2.1691,
+    1405.8900000000003,
+    22.7674
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "东岳泰山 · 十八盘 · 南天门",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:18.990+00:00"
+ },
+ "taishan-1": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "taishan",
+   "site": "tai",
+   "phase": "idle",
+   "trips": 1,
+   "quality": "high",
+   "textures": 27,
+   "geometries": 177,
+   "programs": 28,
+   "calls": 146,
+   "triangles": 729276,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    -163.5578,
+    1158.6105000000002,
+    561.8412
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "东岳泰山 · 十八盘 · 南天门",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:19.921+00:00",
+  "moved": [
+   -163.3404604342956,
+   1158.882858596234,
+   560.9979083939842
+  ]
+ },
+ "taishan-2": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "taishan",
+   "site": "tai",
+   "phase": "idle",
+   "trips": 1,
+   "quality": "high",
+   "textures": 27,
+   "geometries": 178,
+   "programs": 28,
+   "calls": 80,
+   "triangles": 455816,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    -0.6527,
+    1334.7016000000003,
+    150.8881
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "东岳泰山 · 十八盘 · 南天门",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:21.966+00:00",
+  "moved": [
+   -0.5776417359176604,
+   1335.0498305856117,
+   150.0155245011049
+  ]
+ },
+ "taishan-3": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "taishan",
+   "site": "tai",
+   "phase": "idle",
+   "trips": 1,
+   "quality": "high",
+   "textures": 30,
+   "geometries": 200,
+   "programs": 28,
+   "calls": 39,
+   "triangles": 352561,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    420.9315983365162,
+    1531.938,
+    211.24836369211658
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "东岳泰山 · 玉皇顶 1532.7 米",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:23.511+00:00",
+  "moved": [
+   421.5745674312072,
+   1531.938,
+   210.65494931873144
+  ]
+ },
+ "taishan-4": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "taishan",
+   "site": "tai",
+   "phase": "idle",
+   "trips": 1,
+   "quality": "high",
+   "textures": 31,
+   "geometries": 203,
+   "programs": 28,
+   "calls": 45,
+   "triangles": 362717,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    398.0922155415126,
+    1548.7,
+    232.3274764235219
+   ],
+   "prepared": false,
+   "flying": true,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "东岳泰山 · 玉皇顶 1532.7 米",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:25.079+00:00"
+ },
+ "huashan-walk": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "huashan",
+   "site": "hua",
+   "phase": "idle",
+   "trips": 2,
+   "quality": "high",
+   "textures": 25,
+   "geometries": 194,
+   "programs": 27,
+   "calls": 188,
+   "triangles": 770635,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    688.3849,
+    1662.6135,
+    515.0945
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "西岳华山 · 苍龙岭 · 莲花峰",
+  "hidden": 0,
+  "time": "2026-12-16T18:27:27.315+00:00"
+ },
+ "huashan-new": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "huashan",
+   "site": "hua",
+   "phase": "idle",
+   "trips": 2,
+   "quality": "high",
+   "textures": 25,
+   "geometries": 194,
+   "programs": 27,
+   "calls": 155,
+   "triangles": 659694,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    688.3849,
+    1662.6135,
+    515.0945
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "西岳华山 · 苍龙岭 · 莲花峰",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:28.160+00:00"
+ },
+ "huashan-1": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "huashan",
+   "site": "hua",
+   "phase": "idle",
+   "trips": 2,
+   "quality": "high",
+   "textures": 25,
+   "geometries": 194,
+   "programs": 27,
+   "calls": 80,
+   "triangles": 499636,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    486.5993,
+    1838.038,
+    483.57
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "西岳华山 · 苍龙岭 · 莲花峰",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:29.115+00:00",
+  "moved": [
+   485.794946737757,
+   1838.2912010242608,
+   483.9993558111399
+  ]
+ },
+ "huashan-2": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "huashan",
+   "site": "hua",
+   "phase": "idle",
+   "trips": 2,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 226,
+   "programs": 28,
+   "calls": 41,
+   "triangles": 331204,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    -0.0313,
+    2077.7314000000006,
+    18.5436
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "西岳华山 · 苍龙岭 · 莲花峰",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:30.756+00:00",
+  "moved": [
+   -0.07813862877705922,
+   2078.158641474195,
+   17.64734422151909
+  ]
+ },
+ "huashan-3": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "huashan",
+   "site": "hua",
+   "phase": "idle",
+   "trips": 2,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 227,
+   "programs": 28,
+   "calls": 27,
+   "triangles": 314444,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    -424.41953031877347,
+    2154.9380000000006,
+    123.50261793337854
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "西岳华山 · 落雁峰 2154.9 米",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:32.334+00:00",
+  "moved": [
+   -425.1478124877423,
+   2154.938,
+   123.02464110971042
+  ]
+ },
+ "huashan-4": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "huashan",
+   "site": "hua",
+   "phase": "idle",
+   "trips": 2,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 227,
+   "programs": 28,
+   "calls": 31,
+   "triangles": 358229,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    -307.7035176887622,
+    2217.9,
+    200.27163509363038
+   ],
+   "prepared": false,
+   "flying": true,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "西岳华山 · 苍龙岭 · 莲花峰",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:34.252+00:00"
+ },
+ "huashan-5": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "huashan",
+   "site": "hua",
+   "phase": "idle",
+   "trips": 2,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 227,
+   "programs": 28,
+   "calls": 71,
+   "triangles": 457522,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    168.0449,
+    1944.1838000000002,
+    410.439
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "西岳华山 · 苍龙岭 · 莲花峰",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:35.172+00:00"
+ },
+ "pass": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "huashan",
+   "site": "hua",
+   "phase": "idle",
+   "trips": 2,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 247,
+   "programs": 28,
+   "calls": 141,
+   "triangles": 657626,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    145.1495645888046,
+    1951.0422072641782,
+    413.0737012770127
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "西岳华山 · 苍龙岭 · 莲花峰",
+  "hidden": 0,
+  "time": "2026-12-16T18:27:40.433+00:00"
+ },
+ "hengshan-south-walk": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "hengshan-south",
+   "site": "zhu",
+   "phase": "idle",
+   "trips": 3,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 82,
+   "programs": 29,
+   "calls": 71,
+   "triangles": 509746,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    1.3949,
+    1292.3257,
+    29.1957
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "南岳衡山 · 祝融峰",
+  "hidden": 0,
+  "time": "2026-12-16T18:27:42.670+00:00"
+ },
+ "hengshan-south-new": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "hengshan-south",
+   "site": "zhu",
+   "phase": "idle",
+   "trips": 3,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 82,
+   "programs": 29,
+   "calls": 48,
+   "triangles": 390152,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    1.3949,
+    1292.3257,
+    29.1957
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "南岳衡山 · 祝融峰",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:43.453+00:00"
+ },
+ "hengshan-south-1": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "hengshan-south",
+   "site": "zhu",
+   "phase": "idle",
+   "trips": 3,
+   "quality": "high",
+   "textures": 28,
+   "geometries": 123,
+   "programs": 29,
+   "calls": 85,
+   "triangles": 443031,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    87.7363,
+    1257.2613000000001,
+    241.4363
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "南岳衡山 · 祝融峰",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:44.374+00:00",
+  "moved": [
+   87.97678886774331,
+   1257.3790874752196,
+   240.59904595201084
+  ]
+ },
+ "hengshan-south-2": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "hengshan-south",
+   "site": "zhu",
+   "phase": "idle",
+   "trips": 3,
+   "quality": "high",
+   "textures": 28,
+   "geometries": 125,
+   "programs": 29,
+   "calls": 65,
+   "triangles": 473538,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    23,
+    1336,
+    106
+   ],
+   "prepared": false,
+   "flying": true,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "南岳衡山 · 祝融峰",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:45.932+00:00"
+ },
+ "hengshan-south-3": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "hengshan-south",
+   "site": "zhu",
+   "phase": "idle",
+   "trips": 3,
+   "quality": "high",
+   "textures": 28,
+   "geometries": 127,
+   "programs": 29,
+   "calls": 66,
+   "triangles": 410960,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    30.509328364317447,
+    1300.2380000000003,
+    76.8360716106192
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "南岳衡山 · 祝融峰 1300.2 米",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:46.850+00:00",
+  "moved": [
+   29.90290576803971,
+   1300.238,
+   76.21067983614248
+  ]
+ },
+ "hengshan-south-4": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "hengshan-south",
+   "site": "zhu",
+   "phase": "idle",
+   "trips": 3,
+   "quality": "high",
+   "textures": 28,
+   "geometries": 128,
+   "programs": 29,
+   "calls": 84,
+   "triangles": 515374,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    127.65891370681365,
+    1363.2,
+    177.22565108867582
+   ],
+   "prepared": false,
+   "flying": true,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "南岳衡山 · 祝融峰",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:48.423+00:00"
+ },
+ "hengshan-north-walk": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "hengshan-north",
+   "site": "heng",
+   "phase": "idle",
+   "trips": 4,
+   "quality": "high",
+   "textures": 23,
+   "geometries": 95,
+   "programs": 28,
+   "calls": 89,
+   "triangles": 644211,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    10,
+    1210.0380000000002,
+    72
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "北岳恒山 · 金龙峡 · 悬空寺",
+  "hidden": 0,
+  "time": "2026-12-16T18:27:50.767+00:00"
+ },
+ "hengshan-north-new": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "hengshan-north",
+   "site": "heng",
+   "phase": "idle",
+   "trips": 4,
+   "quality": "high",
+   "textures": 23,
+   "geometries": 95,
+   "programs": 28,
+   "calls": 65,
+   "triangles": 521677,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    10,
+    1210.038,
+    72
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "北岳恒山 · 金龙峡 · 悬空寺",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:51.560+00:00"
+ },
+ "hengshan-north-1": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "hengshan-north",
+   "site": "heng",
+   "phase": "idle",
+   "trips": 4,
+   "quality": "high",
+   "textures": 23,
+   "geometries": 98,
+   "programs": 28,
+   "calls": 40,
+   "triangles": 369434,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    -47.7997,
+    1219.5312000000001,
+    25.9605
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "北岳恒山 · 金龙峡 · 悬空寺",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:52.490+00:00",
+  "moved": [
+   -48.27979534230048,
+   1219.6346963702586,
+   25.23371711041619
+  ]
+ },
+ "hengshan-north-2": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "hengshan-north",
+   "site": "heng",
+   "phase": "idle",
+   "trips": 4,
+   "quality": "high",
+   "textures": 23,
+   "geometries": 109,
+   "programs": 28,
+   "calls": 52,
+   "triangles": 411636,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    -13,
+    1247.0380000000002,
+    4.85
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "北岳恒山 · 金龙峡 · 悬空寺",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:54.200+00:00",
+  "moved": [
+   -12.169223844700227,
+   1247.038,
+   4.85
+  ]
+ },
+ "hengshan-north-3": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "hengshan-north",
+   "site": "heng",
+   "phase": "idle",
+   "trips": 4,
+   "quality": "high",
+   "textures": 25,
+   "geometries": 128,
+   "programs": 28,
+   "calls": 93,
+   "triangles": 515849,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    1330.3786410946009,
+    2016.1126381347879,
+    1543.2949842133596
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "北岳恒山 · 天峰岭 2016.1 米",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:55.757+00:00",
+  "moved": [
+   1329.6803266702339,
+   2016.1379994835263,
+   1542.7741936592365
+  ]
+ },
+ "hengshan-north-4": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "hengshan-north",
+   "site": "heng",
+   "phase": "idle",
+   "trips": 4,
+   "quality": "high",
+   "textures": 25,
+   "geometries": 132,
+   "programs": 28,
+   "calls": 97,
+   "triangles": 560432,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    1442.2812500785442,
+    2079.1,
+    1626.9246183306188
+   ],
+   "prepared": false,
+   "flying": true,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "北岳恒山 · 金龙峡 · 悬空寺",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:57.508+00:00"
+ },
+ "hengshan-north-5": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "hengshan-north",
+   "site": "heng",
+   "phase": "idle",
+   "trips": 4,
+   "quality": "high",
+   "textures": 25,
+   "geometries": 132,
+   "programs": 28,
+   "calls": 41,
+   "triangles": 398692,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    -11,
+    1249.7,
+    32.4
+   ],
+   "prepared": false,
+   "flying": true,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "北岳恒山 · 金龙峡 · 悬空寺",
+  "hidden": 1,
+  "time": "2026-12-16T18:27:58.487+00:00"
+ },
+ "taihu": {
+  "state": {
+   "scene": "taihu",
+   "mountain": null,
+   "site": null,
+   "phase": "idle",
+   "trips": 5,
+   "quality": "high",
+   "textures": 29,
+   "geometries": 175,
+   "programs": 54,
+   "calls": 137,
+   "triangles": 1019117,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    -15.38,
+    0.9441000104997324,
+    29.8
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": "sakura",
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "太湖",
+  "view": "长春桥 · 雪樱照影",
+  "hidden": 0,
+  "time": "2026-12-16T18:28:01.093+00:00"
+ },
+ "roundtrip": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "songshan",
+   "site": "song",
+   "phase": "idle",
+   "trips": 6,
+   "quality": "high",
+   "textures": 25,
+   "geometries": 80,
+   "programs": 32,
+   "calls": 67,
+   "triangles": 575274,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    -0.7782326175265998,
+    599.0046867144958,
+    13.045024763704964
+   ],
+   "prepared": false,
+   "flying": true,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "中岳嵩山 · 少林塔林",
+  "hidden": 0,
+  "time": "2026-12-16T18:28:04.897+00:00"
+ },
+ "atlas": {
+  "state": {
+   "scene": "wuyue",
+   "mountain": "songshan",
+   "site": "song",
+   "phase": "idle",
+   "trips": 6,
+   "quality": "high",
+   "textures": 25,
+   "geometries": 80,
+   "programs": 32,
+   "calls": 64,
+   "triangles": 625246,
+   "width": 1920,
+   "height": 1080,
+   "position": [
+    0,
+    596.1647127536247,
+    26
+   ],
+   "prepared": false,
+   "flying": false,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "#wuyue",
+  "region": "五岳",
+  "view": "中岳嵩山 · 少林塔林",
+  "hidden": 0,
+  "time": "2026-12-16T18:28:05.588+00:00"
+ },
+ "test": {
+  "start": "2026-12-16T18:27:08.679+00:00",
+  "during": [
+   [
+    "2026-12-16T18:27:09.711+00:00",
+    25,
+    97
+   ],
+   [
+    "2026-12-16T18:27:10.737+00:00",
+    11,
+    99
+   ],
+   [
+    "2026-12-16T18:27:11.765+00:00",
+    12,
+    99
+   ],
+   [
+    "2026-12-16T18:27:12.801+00:00",
+    32,
+    99
+   ],
+   [
+    "2026-12-16T18:27:13.832+00:00",
+    20,
+    97
+   ],
+   [
+    "2026-12-16T18:27:14.860+00:00",
+    10,
+    99
+   ],
+   [
+    "2026-12-16T18:27:15.890+00:00",
+    12,
+    96
+   ],
+   [
+    "2026-12-16T18:27:16.918+00:00",
+    20,
+    98
+   ],
+   [
+    "2026-12-16T18:27:17.958+00:00",
+    24,
+    94
+   ],
+   [
+    "2026-12-16T18:27:18.995+00:00",
+    53,
+    58
+   ],
+   [
+    "2026-12-16T18:27:20.027+00:00",
+    30,
+    58
+   ],
+   [
+    "2026-12-16T18:27:21.060+00:00",
+    26,
+    81
+   ],
+   [
+    "2026-12-16T18:27:22.089+00:00",
+    10,
+    99
+   ],
+   [
+    "2026-12-16T18:27:23.117+00:00",
+    9,
+    99
+   ],
+   [
+    "2026-12-16T18:27:24.148+00:00",
+    11,
+    99
+   ],
+   [
+    "2026-12-16T18:27:25.177+00:00",
+    13,
+    99
+   ],
+   [
+    "2026-12-16T18:27:26.211+00:00",
+    30,
+    99
+   ],
+   [
+    "2026-12-16T18:27:27.241+00:00",
+    10,
+    99
+   ],
+   [
+    "2026-12-16T18:27:28.279+00:00",
+    11,
+    98
+   ],
+   [
+    "2026-12-16T18:27:29.309+00:00",
+    10,
+    99
+   ],
+   [
+    "2026-12-16T18:27:30.339+00:00",
+    13,
+    99
+   ],
+   [
+    "2026-12-16T18:27:31.371+00:00",
+    29,
+    99
+   ],
+   [
+    "2026-12-16T18:27:32.414+00:00",
+    22,
+    98
+   ],
+   [
+    "2026-12-16T18:27:33.461+00:00",
+    34,
+    98
+   ],
+   [
+    "2026-12-16T18:27:34.499+00:00",
+    44,
+    98
+   ],
+   [
+    "2026-12-16T18:27:35.542+00:00",
+    32,
+    72
+   ],
+   [
+    "2026-12-16T18:27:36.574+00:00",
+    29,
+    50
+   ],
+   [
+    "2026-12-16T18:27:37.604+00:00",
+    35,
+    44
+   ],
+   [
+    "2026-12-16T18:27:38.634+00:00",
+    17,
+    45
+   ],
+   [
+    "2026-12-16T18:27:39.664+00:00",
+    25,
+    44
+   ],
+   [
+    "2026-12-16T18:27:40.699+00:00",
+    14,
+    54
+   ],
+   [
+    "2026-12-16T18:27:41.728+00:00",
+    36,
+    52
+   ],
+   [
+    "2026-12-16T18:27:42.755+00:00",
+    36,
+    49
+   ],
+   [
+    "2026-12-16T18:27:43.787+00:00",
+    20,
+    42
+   ],
+   [
+    "2026-12-16T18:27:44.816+00:00",
+    25,
+    46
+   ],
+   [
+    "2026-12-16T18:27:45.847+00:00",
+    22,
+    45
+   ],
+   [
+    "2026-12-16T18:27:46.877+00:00",
+    36,
+    46
+   ],
+   [
+    "2026-12-16T18:27:47.907+00:00",
+    27,
+    60
+   ],
+   [
+    "2026-12-16T18:27:48.942+00:00",
+    24,
+    98
+   ],
+   [
+    "2026-12-16T18:27:49.974+00:00",
+    18,
+    99
+   ],
+   [
+    "2026-12-16T18:27:51.009+00:00",
+    32,
+    84
+   ],
+   [
+    "2026-12-16T18:27:52.046+00:00",
+    21,
+    99
+   ],
+   [
+    "2026-12-16T18:27:53.081+00:00",
+    20,
+    91
+   ],
+   [
+    "2026-12-16T18:27:54.111+00:00",
+    23,
+    99
+   ],
+   [
+    "2026-12-16T18:27:55.144+00:00",
+    13,
+    99
+   ],
+   [
+    "2026-12-16T18:27:56.179+00:00",
+    27,
+    91
+   ],
+   [
+    "2026-12-16T18:27:57.211+00:00",
+    15,
+    99
+   ],
+   [
+    "2026-12-16T18:27:58.238+00:00",
+    13,
+    99
+   ],
+   [
+    "2026-12-16T18:27:59.272+00:00",
+    39,
+    94
+   ],
+   [
+    "2026-12-16T18:28:00.303+00:00",
+    24,
+    93
+   ],
+   [
+    "2026-12-16T18:28:01.340+00:00",
+    22,
+    100
+   ],
+   [
+    "2026-12-16T18:28:02.372+00:00",
+    19,
+    99
+   ],
+   [
+    "2026-12-16T18:28:03.403+00:00",
+    17,
+    92
+   ],
+   [
+    "2026-12-16T18:28:04.433+00:00",
+    39,
+    94
+   ],
+   [
+    "2026-12-16T18:28:05.463+00:00",
+    11,
+    100
+   ],
+   [
+    "2026-12-16T18:28:06.497+00:00",
+    45,
+    98
+   ],
+   [
+    "2026-12-16T18:28:07.531+00:00",
+    28,
+    99
+   ]
+  ],
+  "end": "2026-12-16T18:28:07.354+00:00"
+ }
+}

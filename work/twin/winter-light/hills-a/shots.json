@@ -1,0 +1,154 @@
+{
+ "cloudgate": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 143,
+  "programs": 41,
+  "calls": 30,
+  "triangles": 339643,
+  "width": 1376,
+  "height": 774,
+  "position": [
+   11,
+   7.1,
+   -138
+  ],
+  "prepared": false
+ },
+ "bridge": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 143,
+  "programs": 41,
+  "calls": 71,
+  "triangles": 519106,
+  "width": 1376,
+  "height": 774,
+  "position": [
+   -1.88,
+   4.499183563629428,
+   -0.73
+  ],
+  "prepared": false
+ },
+ "winterlake": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 143,
+  "programs": 41,
+  "calls": 143,
+  "triangles": 995151,
+  "width": 1376,
+  "height": 774,
+  "position": [
+   -7,
+   24.37,
+   128
+  ],
+  "prepared": false
+ },
+ "returnpass": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 143,
+  "programs": 41,
+  "calls": 143,
+  "triangles": 1067086,
+  "width": 1376,
+  "height": 774,
+  "position": [
+   11,
+   4.49,
+   -209
+  ],
+  "prepared": false
+ },
+ "eastpeak": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 143,
+  "programs": 41,
+  "calls": 142,
+  "triangles": 904585,
+  "width": 1376,
+  "height": 774,
+  "position": [
+   29,
+   10.898000000000001,
+   -179
+  ],
+  "prepared": false
+ },
+ "boardwalk": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 143,
+  "programs": 41,
+  "calls": 129,
+  "triangles": 1068390,
+  "width": 1376,
+  "height": 774,
+  "position": [
+   25,
+   5.86,
+   84
+  ],
+  "prepared": false
+ },
+ "snow": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 143,
+  "programs": 41,
+  "calls": 203,
+  "triangles": 1638210,
+  "width": 1376,
+  "height": 774,
+  "position": [
+   -15.38,
+   0.94410001049969,
+   29.8
+  ],
+  "prepared": false
+ },
+ "gate": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 143,
+  "programs": 41,
+  "calls": 75,
+  "triangles": 525834,
+  "width": 1376,
+  "height": 774,
+  "position": [
+   18.29,
+   1.0360778926626157,
+   -9.1
+  ],
+  "prepared": false
+ }
+}

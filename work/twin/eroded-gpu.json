@@ -1,0 +1,137 @@
+[
+  {
+    "Device Utilization %": 72,
+    "Renderer Utilization %": 69,
+    "Tiler Utilization %": 19,
+    "Alloc system memory": 8625618944,
+    "In use system memory": 2116845568,
+    "backgroundRenderCPU": 2.4,
+    "seconds": 0.26
+  },
+  {
+    "Device Utilization %": 60,
+    "Renderer Utilization %": 59,
+    "Tiler Utilization %": 26,
+    "Alloc system memory": 8959180800,
+    "In use system memory": 2351841280,
+    "backgroundRenderCPU": 1.6,
+    "seconds": 2.82
+  },
+  {
+    "Device Utilization %": 100,
+    "Renderer Utilization %": 100,
+    "Tiler Utilization %": 0,
+    "Alloc system memory": 9555689472,
+    "In use system memory": 2903998464,
+    "backgroundRenderCPU": 2.0,
+    "seconds": 5.44
+  },
+  {
+    "Device Utilization %": 86,
+    "Renderer Utilization %": 84,
+    "Tiler Utilization %": 11,
+    "Alloc system memory": 9537716224,
+    "In use system memory": 3199401984,
+    "backgroundRenderCPU": 2.4,
+    "seconds": 8.06
+  },
+  {
+    "Device Utilization %": 99,
+    "Renderer Utilization %": 98,
+    "Tiler Utilization %": 3,
+    "Alloc system memory": 9468379136,
+    "In use system memory": 3133472768,
+    "backgroundRenderCPU": 1.9,
+    "seconds": 10.66
+  },
+  {
+    "Device Utilization %": 92,
+    "Renderer Utilization %": 81,
+    "Tiler Utilization %": 14,
+    "Alloc system memory": 9468051456,
+    "In use system memory": 3120087040,
+    "backgroundRenderCPU": 1.6,
+    "seconds": 13.21
+  },
+  {
+    "Device Utilization %": 96,
+    "Renderer Utilization %": 95,
+    "Tiler Utilization %": 87,
+    "Alloc system memory": 9566404608,
+    "In use system memory": 3275620352,
+    "backgroundRenderCPU": 1.8,
+    "seconds": 15.77
+  },
+  {
+    "Device Utilization %": 89,
+    "Renderer Utilization %": 89,
+    "Tiler Utilization %": 57,
+    "Alloc system memory": 9541468160,
+    "In use system memory": 3103277056,
+    "backgroundRenderCPU": 1.9,
+    "seconds": 18.35
+  },
+  {
+    "Device Utilization %": 90,
+    "Renderer Utilization %": 89,
+    "Tiler Utilization %": 23,
+    "Alloc system memory": 9432039424,
+    "In use system memory": 3016458240,
+    "backgroundRenderCPU": 1.8,
+    "seconds": 20.91
+  },
+  {
+    "Device Utilization %": 100,
+    "Renderer Utilization %": 100,
+    "Tiler Utilization %": 0,
+    "Alloc system memory": 9448423424,
+    "In use system memory": 3173269504,
+    "backgroundRenderCPU": 2.3,
+    "seconds": 23.53
+  },
+  {
+    "Device Utilization %": 96,
+    "Renderer Utilization %": 96,
+    "Tiler Utilization %": 18,
+    "Alloc system memory": 9634299904,
+    "In use system memory": 3472588800,
+    "backgroundRenderCPU": 1.7,
+    "seconds": 26.08
+  },
+  {
+    "Device Utilization %": 92,
+    "Renderer Utilization %": 90,
+    "Tiler Utilization %": 22,
+    "Alloc system memory": 9652355072,
+    "In use system memory": 3486040064,
+    "backgroundRenderCPU": 1.8,
+    "seconds": 28.66
+  },
+  {
+    "Device Utilization %": 83,
+    "Renderer Utilization %": 82,
+    "Tiler Utilization %": 24,
+    "Alloc system memory": 9640787968,
+    "In use system memory": 3430187008,
+    "backgroundRenderCPU": 1.6,
+    "seconds": 31.21
+  },
+  {
+    "Device Utilization %": 95,
+    "Renderer Utilization %": 95,
+    "Tiler Utilization %": 21,
+    "Alloc system memory": 9613475840,
+    "In use system memory": 3452829696,
+    "backgroundRenderCPU": 1.6,
+    "seconds": 33.76
+  },
+  {
+    "Device Utilization %": 90,
+    "Renderer Utilization %": 90,
+    "Tiler Utilization %": 24,
+    "Alloc system memory": 8523104256,
+    "In use system memory": 2061467648,
+    "backgroundRenderCPU": 1.6,
+    "seconds": 34.56
+  }
+]

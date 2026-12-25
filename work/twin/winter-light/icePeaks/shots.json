@@ -1,0 +1,59 @@
+{
+ "cloudgate": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 144,
+  "programs": 41,
+  "calls": 65,
+  "triangles": 601434,
+  "width": 1728,
+  "height": 972,
+  "position": [
+   11,
+   7.1,
+   -138
+  ],
+  "prepared": false
+ },
+ "icefall": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 21,
+  "geometries": 144,
+  "programs": 41,
+  "calls": 24,
+  "triangles": 295978,
+  "width": 1728,
+  "height": 972,
+  "position": [
+   -1.2,
+   7.1180000001356145,
+   -167
+  ],
+  "prepared": false
+ },
+ "channel": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 144,
+  "programs": 41,
+  "calls": 29,
+  "triangles": 329374,
+  "width": 1728,
+  "height": 972,
+  "position": [
+   11,
+   3.2,
+   -150
+  ],
+  "prepared": false
+ }
+}

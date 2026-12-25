@@ -1,0 +1,1038 @@
+{
+ "gorge": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 165,
+   "programs": 49,
+   "calls": 89,
+   "triangles": 574934,
+   "width": 1360,
+   "height": 765,
+   "position": [
+    -4,
+    0.8680000000000004,
+    -143
+   ],
+   "prepared": false
+  },
+  "hash": "#gorge",
+  "region": "云门雪峡",
+  "hidden": 0,
+  "time": "2026-12-16T14:51:42.140+00:00"
+ },
+ "lamp": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 165,
+   "programs": 49,
+   "calls": 86,
+   "triangles": 554388,
+   "width": 1360,
+   "height": 765,
+   "position": [
+    -8.883183347989009,
+    1.2054440791202006,
+    -149.71272594256106
+   ],
+   "prepared": false
+  },
+  "hash": "#gorge",
+  "region": "云门雪峡",
+  "hidden": 0,
+  "time": "2026-12-16T14:51:45.767+00:00"
+ },
+ "look": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 165,
+   "programs": 49,
+   "calls": 49,
+   "triangles": 391121,
+   "width": 1360,
+   "height": 765,
+   "position": [
+    -8.883183347989009,
+    1.2054443099853187,
+    -149.71272594256106
+   ],
+   "prepared": false
+  },
+  "hash": "#gorge",
+  "region": "云门雪峡",
+  "hidden": 0,
+  "time": "2026-12-16T14:51:46.500+00:00"
+ },
+ "view": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 165,
+   "programs": 49,
+   "calls": 51,
+   "triangles": 329804,
+   "width": 1360,
+   "height": 765,
+   "position": [
+    -8.883183347989009,
+    1.2054443099853187,
+    -149.71272594256106
+   ],
+   "prepared": false
+  },
+  "hash": "#gorge",
+  "region": "云门雪峡",
+  "hidden": 0,
+  "time": "2026-12-16T14:51:47.536+00:00"
+ },
+ "still": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 165,
+   "programs": 49,
+   "calls": 60,
+   "triangles": 414900,
+   "width": 1360,
+   "height": 765,
+   "position": [
+    -8.883183347989009,
+    1.2054443099853187,
+    -149.71272594256106
+   ],
+   "prepared": false
+  },
+  "hash": "#gorge",
+  "region": "云门雪峡",
+  "hidden": 1,
+  "time": "2026-12-16T14:51:48.049+00:00"
+ },
+ "stairs": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 165,
+   "programs": 49,
+   "calls": 41,
+   "triangles": 254570,
+   "width": 1360,
+   "height": 765,
+   "position": [
+    -18.038087267263002,
+    3.77616739979848,
+    -163.0171926302518
+   ],
+   "prepared": false
+  },
+  "hash": "#gorge",
+  "region": "云门雪峡",
+  "hidden": 0,
+  "time": "2026-12-16T14:51:53.448+00:00"
+ },
+ "ridge": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 165,
+   "programs": 49,
+   "calls": 43,
+   "triangles": 351282,
+   "width": 1360,
+   "height": 765,
+   "position": [
+    -17.814962371613422,
+    10.964060894963987,
+    -179.61113507604682
+   ],
+   "prepared": false
+  },
+  "hash": "#gorge",
+  "region": "云门雪峡",
+  "hidden": 0,
+  "time": "2026-12-16T14:51:58.482+00:00"
+ },
+ "reset": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 165,
+   "programs": 49,
+   "calls": 134,
+   "triangles": 1096107,
+   "width": 1360,
+   "height": 765,
+   "position": [
+    -15.38,
+    0.9441000104997017,
+    29.8
+   ],
+   "prepared": false
+  },
+  "hash": "#gorge",
+  "region": "太湖",
+  "hidden": 0,
+  "time": "2026-12-16T14:51:59.317+00:00"
+ },
+ "toManor": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 165,
+   "programs": 49,
+   "calls": 64,
+   "triangles": 367010,
+   "width": 1360,
+   "height": 765,
+   "position": [
+    -23.034212182964296,
+    1.2082068266135946,
+    -52.04620453798242
+   ],
+   "prepared": false
+  },
+  "hash": "#gorge",
+  "region": "太湖",
+  "hidden": 0,
+  "time": "2026-12-16T14:52:03.347+00:00"
+ },
+ "toIsland": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 166,
+   "programs": 49,
+   "calls": 68,
+   "triangles": 384178,
+   "width": 1360,
+   "height": 765,
+   "position": [
+    44.80940945968939,
+    1.6174333123485485,
+    -44.200748501056665
+   ],
+   "prepared": false
+  },
+  "hash": "#gorge",
+  "region": "太湖",
+  "hidden": 0,
+  "time": "2026-12-16T14:52:07.351+00:00"
+ },
+ "toReeds": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 166,
+   "programs": 49,
+   "calls": 49,
+   "triangles": 269576,
+   "width": 1360,
+   "height": 765,
+   "position": [
+    -14.131754711082746,
+    0.9796016511859277,
+    49.19911098420636
+   ],
+   "prepared": false
+  },
+  "hash": "#gorge",
+  "region": "芦雪汀",
+  "hidden": 0,
+  "time": "2026-12-16T14:52:11.350+00:00"
+ },
+ "toGorge": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 166,
+   "programs": 49,
+   "calls": 47,
+   "triangles": 388169,
+   "width": 1360,
+   "height": 765,
+   "position": [
+    -8.827140607384132,
+    1.4876645388956116,
+    -152.92892426912525
+   ],
+   "prepared": false
+  },
+  "hash": "#gorge",
+  "region": "云门雪峡",
+  "hidden": 0,
+  "time": "2026-12-16T14:52:15.350+00:00"
+ },
+ "ascend": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 173,
+   "programs": 50,
+   "calls": 53,
+   "triangles": 392626,
+   "width": 1360,
+   "height": 765,
+   "position": [
+    -8.827140607384132,
+    11.933493271244688,
+    -152.92892426912525
+   ],
+   "prepared": false
+  },
+  "hash": "#gorge",
+  "region": "云门雪峡",
+  "hidden": 0,
+  "time": "2026-12-16T14:52:17.921+00:00"
+ },
+ "lower": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 173,
+   "programs": 50,
+   "calls": 93,
+   "triangles": 678360,
+   "width": 1360,
+   "height": 765,
+   "position": [
+    -8.827140607384132,
+    8.1115536205426,
+    -152.92892426912525
+   ],
+   "prepared": false
+  },
+  "hash": "#gorge",
+  "region": "云门雪峡",
+  "hidden": 0,
+  "time": "2026-12-16T14:52:19.050+00:00"
+ },
+ "land": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 173,
+   "programs": 50,
+   "calls": 47,
+   "triangles": 388169,
+   "width": 1360,
+   "height": 765,
+   "position": [
+    -8.827140607384132,
+    1.487664545240576,
+    -152.92892426912525
+   ],
+   "prepared": false
+  },
+  "hash": "#gorge",
+  "region": "云门雪峡",
+  "hidden": 0,
+  "time": "2026-12-16T14:52:20.647+00:00"
+ },
+ "legacy": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 165,
+   "programs": 49,
+   "calls": 134,
+   "triangles": 1089328,
+   "width": 1360,
+   "height": 765,
+   "position": [
+    -15.38,
+    0.94410001049969,
+    29.8
+   ],
+   "prepared": false
+  },
+  "hash": "",
+  "region": "太湖",
+  "hidden": 0,
+  "time": "2026-12-16T14:52:22.400+00:00"
+ },
+ "avenue": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 165,
+   "programs": 49,
+   "calls": 106,
+   "triangles": 784116,
+   "width": 1360,
+   "height": 765,
+   "position": [
+    -17.811521229729156,
+    0.9149047651824271,
+    19.953271746136505
+   ],
+   "prepared": false
+  },
+  "hash": "",
+  "region": "太湖",
+  "hidden": 0,
+  "time": "2026-12-16T14:52:25.298+00:00"
+ },
+ "lakefly": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 172,
+   "programs": 50,
+   "calls": 97,
+   "triangles": 629498,
+   "width": 1360,
+   "height": 765,
+   "position": [
+    -27.250220986386893,
+    11.71136435864207,
+    -6.280400767541367
+   ],
+   "prepared": false
+  },
+  "hash": "",
+  "region": "太湖",
+  "hidden": 0,
+  "time": "2026-12-16T14:52:29.099+00:00"
+ },
+ "rear": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 26,
+   "geometries": 172,
+   "programs": 50,
+   "calls": 97,
+   "triangles": 577511,
+   "width": 1360,
+   "height": 765,
+   "position": [
+    -27.250220986386893,
+    11.71136475161728,
+    -6.280400767541367
+   ],
+   "prepared": false
+  },
+  "hash": "",
+  "region": "太湖",
+  "hidden": 0,
+  "time": "2026-12-16T14:52:29.643+00:00"
+ },
+ "via-1": {
+  "state": {
+   "scene": "huangshan",
+   "phase": "idle",
+   "trips": 1,
+   "quality": "high",
+   "textures": 23,
+   "geometries": 50,
+   "programs": 29,
+   "calls": 42,
+   "triangles": 556393,
+   "width": 1360,
+   "height": 765,
+   "position": [
+    0,
+    7.038000000000001,
+    10.66
+   ],
+   "prepared": false
+  },
+  "hash": "",
+  "region": "黄山",
+  "hidden": 0,
+  "time": "2026-12-16T14:52:32.280+00:00"
+ },
+ "summit-stair": {
+  "state": {
+   "scene": "huangshan",
+   "phase": "idle",
+   "trips": 1,
+   "quality": "high",
+   "textures": 23,
+   "geometries": 50,
+   "programs": 29,
+   "calls": 42,
+   "triangles": 554625,
+   "width": 1360,
+   "height": 765,
+   "position": [
+    2.316822186044388,
+    7.200999999991249,
+    10.117531463389097
+   ],
+   "prepared": false
+  },
+  "hash": "",
+  "region": "黄山",
+  "hidden": 0,
+  "time": "2026-12-16T14:52:33.876+00:00"
+ },
+ "summit-flight": {
+  "state": {
+   "scene": "huangshan",
+   "phase": "idle",
+   "trips": 1,
+   "quality": "high",
+   "textures": 23,
+   "geometries": 50,
+   "programs": 29,
+   "calls": 47,
+   "triangles": 366703,
+   "width": 1360,
+   "height": 765,
+   "position": [
+    0.22794246620707256,
+    17.1709100014463,
+    1.1961608173924656
+   ],
+   "prepared": false
+  },
+  "hash": "",
+  "region": "黄山",
+  "hidden": 0,
+  "time": "2026-12-16T14:52:36.658+00:00"
+ },
+ "via-2": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 2,
+   "quality": "high",
+   "textures": 28,
+   "geometries": 172,
+   "programs": 51,
+   "calls": 134,
+   "triangles": 1089328,
+   "width": 1360,
+   "height": 765,
+   "position": [
+    -15.38,
+    0.9441000104996898,
+    29.8
+   ],
+   "prepared": false
+  },
+  "hash": "",
+  "region": "太湖",
+  "hidden": 0,
+  "time": "2026-12-16T14:52:39.608+00:00"
+ },
+ "via-3": {
+  "state": {
+   "scene": "huangshan",
+   "phase": "idle",
+   "trips": 3,
+   "quality": "high",
+   "textures": 23,
+   "geometries": 50,
+   "programs": 29,
+   "calls": 42,
+   "triangles": 556393,
+   "width": 1360,
+   "height": 765,
+   "position": [
+    0,
+    7.038,
+    10.66
+   ],
+   "prepared": false
+  },
+  "hash": "",
+  "region": "黄山",
+  "hidden": 0,
+  "time": "2026-12-16T14:52:41.816+00:00"
+ },
+ "via-4": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 4,
+   "quality": "high",
+   "textures": 28,
+   "geometries": 172,
+   "programs": 51,
+   "calls": 134,
+   "triangles": 1089328,
+   "width": 1360,
+   "height": 765,
+   "position": [
+    -15.38,
+    0.94410001049969,
+    29.8
+   ],
+   "prepared": false
+  },
+  "hash": "",
+  "region": "太湖",
+  "hidden": 0,
+  "time": "2026-12-16T14:52:44.165+00:00"
+ },
+ "medium": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 4,
+  "quality": "medium",
+  "textures": 27,
+  "geometries": 172,
+  "programs": 51,
+  "calls": 52,
+  "triangles": 341952,
+  "width": 1088,
+  "height": 612,
+  "position": [
+   -4,
+   0.8680000000000001,
+   -143
+  ],
+  "prepared": false
+ },
+ "low": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 4,
+  "quality": "low",
+  "textures": 27,
+  "geometries": 172,
+  "programs": 51,
+  "calls": 52,
+  "triangles": 341952,
+  "width": 816,
+  "height": 459,
+  "position": [
+   -4,
+   0.868,
+   -143
+  ],
+  "prepared": false
+ },
+ "high": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 4,
+  "quality": "high",
+  "textures": 27,
+  "geometries": 172,
+  "programs": 51,
+  "calls": 89,
+  "triangles": 570922,
+  "width": 1360,
+  "height": 765,
+  "position": [
+   -4,
+   0.868,
+   -143
+  ],
+  "prepared": false
+ },
+ "transferMs": [
+  [
+   "huangshan",
+   1310
+  ],
+  [
+   "taihu",
+   1505
+  ],
+  [
+   "huangshan",
+   1424
+  ],
+  [
+   "taihu",
+   1632
+  ]
+ ],
+ "test": {
+  "start": "2026-12-16T14:51:40.419+00:00",
+  "during": [
+   [
+    "2026-12-16T14:51:41.447+00:00",
+    43,
+    66
+   ],
+   [
+    "2026-12-16T14:51:42.474+00:00",
+    28,
+    66
+   ],
+   [
+    "2026-12-16T14:51:43.500+00:00",
+    30,
+    66
+   ],
+   [
+    "2026-12-16T14:51:44.526+00:00",
+    33,
+    64
+   ],
+   [
+    "2026-12-16T14:51:45.553+00:00",
+    30,
+    67
+   ],
+   [
+    "2026-12-16T14:51:46.580+00:00",
+    28,
+    70
+   ],
+   [
+    "2026-12-16T14:51:47.605+00:00",
+    26,
+    69
+   ],
+   [
+    "2026-12-16T14:51:48.632+00:00",
+    27,
+    71
+   ],
+   [
+    "2026-12-16T14:51:49.657+00:00",
+    27,
+    70
+   ],
+   [
+    "2026-12-16T14:51:50.686+00:00",
+    26,
+    68
+   ],
+   [
+    "2026-12-16T14:51:51.711+00:00",
+    26,
+    66
+   ],
+   [
+    "2026-12-16T14:51:52.742+00:00",
+    36,
+    75
+   ],
+   [
+    "2026-12-16T14:51:53.771+00:00",
+    29,
+    74
+   ],
+   [
+    "2026-12-16T14:51:54.799+00:00",
+    33,
+    75
+   ],
+   [
+    "2026-12-16T14:51:55.828+00:00",
+    37,
+    73
+   ],
+   [
+    "2026-12-16T14:51:56.856+00:00",
+    26,
+    71
+   ],
+   [
+    "2026-12-16T14:51:57.884+00:00",
+    28,
+    70
+   ],
+   [
+    "2026-12-16T14:51:58.912+00:00",
+    28,
+    80
+   ],
+   [
+    "2026-12-16T14:51:59.944+00:00",
+    28,
+    81
+   ],
+   [
+    "2026-12-16T14:52:00.980+00:00",
+    31,
+    68
+   ],
+   [
+    "2026-12-16T14:52:02.013+00:00",
+    31,
+    67
+   ],
+   [
+    "2026-12-16T14:52:03.039+00:00",
+    29,
+    69
+   ],
+   [
+    "2026-12-16T14:52:04.074+00:00",
+    27,
+    64
+   ],
+   [
+    "2026-12-16T14:52:05.108+00:00",
+    27,
+    73
+   ],
+   [
+    "2026-12-16T14:52:06.137+00:00",
+    29,
+    73
+   ],
+   [
+    "2026-12-16T14:52:07.173+00:00",
+    25,
+    69
+   ],
+   [
+    "2026-12-16T14:52:08.202+00:00",
+    28,
+    76
+   ],
+   [
+    "2026-12-16T14:52:09.236+00:00",
+    27,
+    79
+   ],
+   [
+    "2026-12-16T14:52:10.267+00:00",
+    29,
+    76
+   ],
+   [
+    "2026-12-16T14:52:11.297+00:00",
+    27,
+    72
+   ],
+   [
+    "2026-12-16T14:52:12.327+00:00",
+    31,
+    75
+   ],
+   [
+    "2026-12-16T14:52:13.355+00:00",
+    27,
+    73
+   ],
+   [
+    "2026-12-16T14:52:14.386+00:00",
+    27,
+    75
+   ],
+   [
+    "2026-12-16T14:52:15.416+00:00",
+    29,
+    78
+   ],
+   [
+    "2026-12-16T14:52:16.443+00:00",
+    28,
+    71
+   ],
+   [
+    "2026-12-16T14:52:17.474+00:00",
+    28,
+    79
+   ],
+   [
+    "2026-12-16T14:52:18.508+00:00",
+    27,
+    79
+   ],
+   [
+    "2026-12-16T14:52:19.539+00:00",
+    29,
+    74
+   ],
+   [
+    "2026-12-16T14:52:20.567+00:00",
+    26,
+    73
+   ],
+   [
+    "2026-12-16T14:52:21.595+00:00",
+    36,
+    68
+   ],
+   [
+    "2026-12-16T14:52:22.623+00:00",
+    32,
+    82
+   ],
+   [
+    "2026-12-16T14:52:23.652+00:00",
+    36,
+    80
+   ],
+   [
+    "2026-12-16T14:52:24.677+00:00",
+    28,
+    81
+   ],
+   [
+    "2026-12-16T14:52:25.705+00:00",
+    29,
+    84
+   ],
+   [
+    "2026-12-16T14:52:26.735+00:00",
+    29,
+    80
+   ],
+   [
+    "2026-12-16T14:52:27.762+00:00",
+    28,
+    75
+   ],
+   [
+    "2026-12-16T14:52:28.789+00:00",
+    27,
+    74
+   ],
+   [
+    "2026-12-16T14:52:29.818+00:00",
+    27,
+    79
+   ],
+   [
+    "2026-12-16T14:52:30.848+00:00",
+    51,
+    91
+   ],
+   [
+    "2026-12-16T14:52:31.880+00:00",
+    34,
+    79
+   ],
+   [
+    "2026-12-16T14:52:32.909+00:00",
+    38,
+    70
+   ],
+   [
+    "2026-12-16T14:52:33.945+00:00",
+    42,
+    75
+   ],
+   [
+    "2026-12-16T14:52:35.013+00:00",
+    46,
+    79
+   ],
+   [
+    "2026-12-16T14:52:36.049+00:00",
+    35,
+    90
+   ],
+   [
+    "2026-12-16T14:52:37.079+00:00",
+    24,
+    99
+   ],
+   [
+    "2026-12-16T14:52:38.115+00:00",
+    52,
+    78
+   ],
+   [
+    "2026-12-16T14:52:39.140+00:00",
+    16,
+    98
+   ],
+   [
+    "2026-12-16T14:52:40.167+00:00",
+    23,
+    100
+   ],
+   [
+    "2026-12-16T14:52:41.197+00:00",
+    46,
+    89
+   ],
+   [
+    "2026-12-16T14:52:42.225+00:00",
+    28,
+    100
+   ],
+   [
+    "2026-12-16T14:52:43.251+00:00",
+    24,
+    100
+   ],
+   [
+    "2026-12-16T14:52:44.281+00:00",
+    39,
+    85
+   ],
+   [
+    "2026-12-16T14:52:45.353+00:00",
+    59,
+    69
+   ],
+   [
+    "2026-12-16T14:52:46.413+00:00",
+    68,
+    61
+   ],
+   [
+    "2026-12-16T14:52:47.457+00:00",
+    50,
+    85
+   ],
+   [
+    "2026-12-16T14:52:48.487+00:00",
+    41,
+    96
+   ]
+  ],
+  "end": "2026-12-16T14:52:47.748+00:00"
+ }
+}

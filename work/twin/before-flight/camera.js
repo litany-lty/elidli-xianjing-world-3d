@@ -1,0 +1,134 @@
+import * as T from 'three'
+import {clamp} from './ground.js'
+import {tower,terraceY} from './island-ground.js'
+import {clearDistance} from './sight.js'
+
+const {sin,cos,atan2,exp,abs,max,PI}=Math
+const neutral=-.148
+const ranges=[3.45,5.35,8.4]
+const rangeNames=['近景','中景','远景']
+const delta=angle=>atan2(sin(angle),cos(angle))
+
+export function fieldOfView(aspect,lake,photo=0){
+  if(aspect<1)return 63
+  return 48+((lake?40:44)-48)*photo
+}
+
+export function thirdPerson(camera,hero){
+  const target=new T.Vector3(),ideal=new T.Vector3()
+  const rangeName=document.getElementById('rangeName')
+  let world,yaw,pitch,wantedYaw,wantedPitch,range,wantedRange,preset
+  let quiet=false,photo=0,manual=0,centering=false,photoPitch
+  let height,compression=0,behind=false,close=false
+
+  function setRange(distance){
+    wantedRange=clamp(distance,2.75,11.5)
+    preset=wantedRange<4.4?0:wantedRange<6.875?1:2
+    rangeName.textContent=rangeNames[preset]
+  }
+  function reset(map,pose=map.spawn){
+    world=map
+    photoPitch=pose[3]
+    yaw=wantedYaw=pose[2]
+    pitch=wantedPitch=neutral
+    setRange(ranges[1])
+    range=wantedRange
+    height=hero.position.y
+    behind=close=centering=false
+    compression=manual=0
+    photo=Number(quiet)
+    place(0,0,0,false)
+  }
+  function turn(horizontal,vertical){
+    wantedYaw+=horizontal
+    wantedPitch=clamp(wantedPitch+vertical,-1.22,.84)
+    manual=1.6
+    centering=false
+  }
+  function center(facing){
+    wantedYaw=yaw+delta(facing-yaw)
+    wantedPitch=neutral
+    manual=1.6
+    centering=true
+  }
+  function update(dt){
+    manual=max(0,manual-dt)
+    // Filter the target angles, not the mouse deltas. A given movement
+    // turns the same angle at 30, 60 or 120 Hz.
+    const response=1-exp(-(centering?11:35)*dt)
+    yaw+=(wantedYaw-yaw)*response
+    pitch+=(wantedPitch-pitch)*response
+    range+=(wantedRange-range)*(1-exp(-13*dt))
+    photo+=(Number(quiet)-photo)*(1-exp(-11*dt))
+    if(abs(photo-Number(quiet))<.001)photo=Number(quiet)
+    if(centering && abs(wantedYaw-yaw)+abs(wantedPitch-pitch)<.001)centering=false
+    return yaw
+  }
+  function followCourse(dt,course){
+    // Only assist forward travel. Rotating behind a held strafe or
+    // reversing the view while backing up would feed back into steering.
+    if(quiet || manual>0 || behind)return
+    const error=delta(course-yaw)
+    if(abs(error)<1.18)wantedYaw+=clamp(error*1.6,-.68,.68)*dt
+    wantedPitch+=(neutral-wantedPitch)*(1-exp(-1.65*dt))
+  }
+  function place(dt,zoom,flight,reverse){
+    const {x,y,z}=hero.position
+    const aspect=camera.aspect
+    const frame=clamp((aspect-.56)*1.9,0,1)
+    const fov=fieldOfView(aspect,world.lake,photo)
+    if(camera.fov!==fov){
+      camera.fov=fov
+      camera.updateProjectionMatrix()
+    }
+    // Absorb individual stair treads and keep up with take-off.
+    height+=(y-height)*(1-exp(-(10+13*flight)*dt))
+    height=clamp(height,y-.32,y+.38)
+    const angle=yaw+(reverse?PI:0)
+    const tilt=pitch+photo*(photoPitch-neutral)
+    const scenicRange=world.lake?5.82:6.248
+    const distance=(range+photo*(scenicRange-ranges[1]))*(1-.38*zoom)+1.63*max(0,1.38-aspect)
+    const back=distance*cos(tilt)
+    // Keep the character near the centre at every zoom. In photo mode
+    // return to the map's authored view over the lake or the ridge.
+    const shoulder=distance*(.108-.04*flight)
+    const offset=frame*(shoulder+photo*((world.lake?2.194:-1.445)-shoulder))
+    const rise=.084+photo*((world.lake ? .214 : .2)-.084)
+    target.set(x,height+1.18,z)
+    const floor=height+.38-flight*distance
+    ideal.set(x-sin(angle)*back+cos(angle)*offset,
+      max(floor,target.y+distance*(rise-sin(tilt))),
+      z+cos(angle)*back+sin(angle)*offset)
+
+    // Pull in at contact. Ease out more slowly so grazing a tree does
+    // not cause a second snap when the far side clears the camera.
+    const length=target.distanceTo(ideal)
+    let visible=clearDistance(world,target,ideal)
+    if(world.expanded && z< -105 && y<terraceY+4){
+      // At the lookout the nearest obstruction can be above the centre
+      // ray. Reserve room for the top of the frame under the flared eave.
+      const radius=Math.hypot(x-tower[0],z-tower[1])
+      const rearRadius=Math.hypot(ideal.x-tower[0],ideal.z-tower[1])
+      if(rearRadius<5.34 && rearRadius<radius){
+        const clearance=Math.max(.06,(radius-5.34)/(radius-rearRadius))
+        visible=Math.min(visible,clearance*length)
+      }
+    }
+    if(reverse!==behind)compression=0
+    behind=reverse
+    compression=max(1-visible/length,compression*exp(-7*dt))
+    const actual=max(.025,length*(1-compression))
+    camera.position.lerpVectors(target,ideal,actual/length)
+    close=actual<(close?1.02:.78)
+    hero.visible=!quiet && !close
+    const portrait=world.lake ? .187*(1-frame)*photo : 0
+    camera.rotation.set(tilt,-angle-portrait,0,'YXZ')
+    camera.updateMatrixWorld()
+  }
+  return {
+    reset,turn,center,update,place,followCourse,
+    zoom:amount=>setRange(wantedRange+amount),
+    cycle:()=>setRange(ranges[(preset+1)%ranges.length]),
+    quiet:value=>{quiet=value}
+  }
+}

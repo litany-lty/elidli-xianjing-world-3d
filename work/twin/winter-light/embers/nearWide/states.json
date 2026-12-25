@@ -1,0 +1,283 @@
+{
+ "root": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 27,
+   "geometries": 175,
+   "programs": 53,
+   "calls": 143,
+   "triangles": 1044101,
+   "width": 1280,
+   "height": 720,
+   "position": [
+    -15.38,
+    3.756694006844474,
+    29.8
+   ],
+   "prepared": false,
+   "flying": true,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": "sakura",
+   "progressSaved": true
+  },
+  "hash": "",
+  "region": "太湖",
+  "hidden": 0,
+  "time": "2026-12-16T15:50:55.310+00:00"
+ },
+ "first": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 27,
+   "geometries": 175,
+   "programs": 53,
+   "calls": 120,
+   "triangles": 923925,
+   "width": 1280,
+   "height": 720,
+   "position": [
+    -15.494792794294417,
+    3.7372438749667944,
+    27.206657652113762
+   ],
+   "prepared": false,
+   "flying": true,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [],
+   "unlocked": false,
+   "nearSpirit": "sakura",
+   "progressSaved": true
+  },
+  "hash": "",
+  "region": "太湖",
+  "hidden": 0,
+  "time": "2026-12-16T15:50:57.141+00:00"
+ },
+ "leaf": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 27,
+   "geometries": 175,
+   "programs": 53,
+   "calls": 124,
+   "triangles": 923770,
+   "width": 1280,
+   "height": 720,
+   "position": [
+    -15.784413173781594,
+    3.7223830250923444,
+    25.35178697683862
+   ],
+   "prepared": false,
+   "flying": true,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [
+    "sakura"
+   ],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "",
+  "region": "太湖",
+  "hidden": 0,
+  "time": "2026-12-16T15:50:59.703+00:00"
+ },
+ "bank": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 27,
+   "geometries": 175,
+   "programs": 53,
+   "calls": 215,
+   "triangles": 1367659,
+   "width": 1280,
+   "height": 720,
+   "position": [
+    -16.279807797691046,
+    3.7363633161934056,
+    23.495634993664073
+   ],
+   "prepared": false,
+   "flying": true,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [
+    "sakura"
+   ],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "",
+  "region": "太湖",
+  "hidden": 0,
+  "time": "2026-12-16T15:51:03.003+00:00"
+ },
+ "sky": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 27,
+   "geometries": 175,
+   "programs": 53,
+   "calls": 213,
+   "triangles": 1324209,
+   "width": 1280,
+   "height": 720,
+   "position": [
+    -16.279807797691046,
+    6.5129663942792595,
+    23.495634993664073
+   ],
+   "prepared": false,
+   "flying": true,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [
+    "sakura"
+   ],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "",
+  "region": "太湖",
+  "hidden": 0,
+  "time": "2026-12-16T15:51:04.020+00:00"
+ },
+ "path": {
+  "state": {
+   "scene": "taihu",
+   "phase": "idle",
+   "trips": 0,
+   "quality": "high",
+   "textures": 27,
+   "geometries": 175,
+   "programs": 53,
+   "calls": 209,
+   "triangles": 1193608,
+   "width": 1280,
+   "height": 720,
+   "position": [
+    -17.10257745842333,
+    3.750713697771186,
+    21.427305011991994
+   ],
+   "prepared": false,
+   "flying": true,
+   "riding": false,
+   "rideAmount": 0,
+   "spirits": [
+    "sakura"
+   ],
+   "unlocked": false,
+   "nearSpirit": null,
+   "progressSaved": true
+  },
+  "hash": "",
+  "region": "太湖",
+  "hidden": 0,
+  "time": "2026-12-16T15:51:08.153+00:00"
+ },
+ "test": {
+  "start": "2026-12-16T15:50:53.645+00:00",
+  "during": [
+   [
+    "2026-12-16T15:50:54.672+00:00",
+    42,
+    64
+   ],
+   [
+    "2026-12-16T15:50:55.699+00:00",
+    28,
+    80
+   ],
+   [
+    "2026-12-16T15:50:56.727+00:00",
+    26,
+    80
+   ],
+   [
+    "2026-12-16T15:50:57.755+00:00",
+    28,
+    80
+   ],
+   [
+    "2026-12-16T15:50:58.782+00:00",
+    34,
+    77
+   ],
+   [
+    "2026-12-16T15:50:59.807+00:00",
+    29,
+    78
+   ],
+   [
+    "2026-12-16T15:51:00.834+00:00",
+    26,
+    80
+   ],
+   [
+    "2026-12-16T15:51:01.862+00:00",
+    27,
+    78
+   ],
+   [
+    "2026-12-16T15:51:02.889+00:00",
+    25,
+    74
+   ],
+   [
+    "2026-12-16T15:51:03.915+00:00",
+    27,
+    76
+   ],
+   [
+    "2026-12-16T15:51:04.942+00:00",
+    27,
+    80
+   ],
+   [
+    "2026-12-16T15:51:05.971+00:00",
+    27,
+    80
+   ],
+   [
+    "2026-12-16T15:51:07.001+00:00",
+    27,
+    73
+   ],
+   [
+    "2026-12-16T15:51:08.031+00:00",
+    29,
+    74
+   ],
+   [
+    "2026-12-16T15:51:09.059+00:00",
+    29,
+    70
+   ]
+  ],
+  "end": "2026-12-16T15:51:08.153+00:00"
+ }
+}

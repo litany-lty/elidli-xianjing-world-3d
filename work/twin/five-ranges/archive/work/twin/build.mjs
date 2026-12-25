@@ -1,0 +1,427 @@
+import {build} from '../game/node_modules/esbuild/lib/main.js'
+import fs from 'node:fs'
+import {places} from './places.js'
+import {scales} from './ember-scales.js'
+import {fileURLToPath} from 'node:url'
+import path from 'node:path'
+import {gzipSync} from 'node:zlib'
+import {DataUtils} from '../game/node_modules/three/build/three.module.js'
+
+const here=fileURLToPath(new URL('.',import.meta.url))
+const out=path.resolve(here,'../../outputs')
+const library=path.resolve(here,'../game/node_modules')
+const config={absWorkingDir:here, nodePaths:[library], bundle:true,write:false,logLevel:'warning'}
+const title='仙境游园'
+const folder=path.join(process.argv.includes('--cards')?here:out,title,'三维地图')
+
+// Project the mountain triangles onto a half-metre grid. In flight only the
+// nearest four samples are needed, regardless of how many peaks are in view.
+function flightSurface(group,{clearanceGrid,expanded}){
+  const {width,height,x:west,z:north}=clearanceGrid
+  const field=new Uint16Array(width*height)
+  const solid=new Set(['slate','granite','roof'])
+  if(expanded){
+    for(const part of ['stones','timber','plaster','meadow','snowWalk','snow','icefall'])solid.add(part)
+  }
+  const triangle=[0,1,2]
+  group.traverse(mesh=>{
+    if(!solid.has(mesh.name) || (expanded && !mesh.userData.inlet))return
+    const g=mesh.geometry
+    const points=g.attributes.position.array
+    const index=g.index.array
+    for(let i=0;i<index.length;i+=3){
+      const [a,b,c]=triangle.map(k=>index[i+k]*3)
+      const ax=(points[a]-west)*2,az=(points[a+2]-north)*2
+      const bx=(points[b]-west)*2,bz=(points[b+2]-north)*2
+      const cx=(points[c]-west)*2,cz=(points[c+2]-north)*2
+      const det=(bz-cz)*(ax-cx)+(cx-bx)*(az-cz)
+      if(Math.abs(det)<1e-6)continue
+      const right=Math.min(width-1,Math.max(ax,bx,cx))
+      const front=Math.min(height-1,Math.max(az,bz,cz))
+      for(let z=Math.max(0,Math.ceil(Math.min(az,bz,cz)));z<=front;z++){
+        for(let x=Math.max(0,Math.ceil(Math.min(ax,bx,cx)));x<=right;x++){
+          const u=((bz-cz)*(x-cx)+(cx-bx)*(z-cz))/det
+          const v=((cz-az)*(x-cx)+(ax-cx)*(z-cz))/det
+          if(u<0 || v<0 || u+v>1)continue
+          const y=u*points[a+1]+v*points[b+1]+(1-u-v)*points[c+1]
+          const n=z*width+x
+          field[n]=Math.max(field[n],Math.ceil(y*100))
+        }
+      }
+    }
+  })
+  return field
+}
+
+// Reuse the flight survey to measure open sky at the walls of the gorge.
+// Two half-floats per vertex replace runtime shadow queries outside the
+// player's local shadow map. Ignore the ridge behind the surface normal.
+function gorgeExposure(geometry,grid,field,relief){
+  const {position,normal,uv}=geometry.attributes
+  const directions=Array.from({length:12},(_,k)=>{
+    const angle=k*Math.PI/6
+    return [Math.cos(angle),Math.sin(angle)]
+  })
+  const radii=[.87,1.7,3.6,7.5,14.5]
+  for(let i=0;i<position.count;i++){
+    const x=position.getX(i)-grid.x,z=position.getZ(i)-grid.z
+    const y=position.getY(i)+.23
+    let weight=0,open=0,sun=0
+    for(const [dx,dz] of directions){
+      const facing=dx*normal.getX(i)+dz*normal.getZ(i)
+      const facingSky=Math.max(.03,.24+facing+.44*normal.getY(i))
+      let slope=0
+      for(const radius of radii){
+        const row=Math.round(2*(z+dz*radius)),col=Math.round(2*(x+dx*radius))
+        if(row<0 || row>=grid.height || col<0 || col>=grid.width)continue
+        slope=Math.max(slope,(field[row*grid.width+col]*.01-y)/radius)
+      }
+      const sky=1-slope/Math.hypot(1,slope)
+      open+=sky*facingSky
+      weight+=facingSky
+      if(dx>.768 && dz>=0)sun+=sky*.5
+    }
+    const contact=relief?uv.getX(i):0
+    uv.setXY(i,(open/weight)*(1-.76*contact),sun*(1-contact))
+  }
+}
+
+// Trace the actual waterline of each rock and bank. Each texel covers
+// a quarter metre. Arch spans, hulls and piers leave the water open.
+function shoreIce(group,lamps){
+  const width=928,height=1280
+  const origin=[-104,-210]
+  const shore=new Uint8Array(width*height)
+  const radius=14
+  function stamp(x,z){
+    const left=Math.max(0,Math.floor(x-radius))
+    const right=Math.min(width-1,Math.ceil(x+radius))
+    const bottom=Math.min(height-1,Math.ceil(z+radius))
+    for(let j=Math.max(0,Math.floor(z-radius));j<=bottom;j++){
+      for(let i=left;i<=right;i++){
+        const d=(i-x)**2+(j-z)**2
+        if(d>=radius*radius)continue
+        const k=j*width+i
+        shore[k]=Math.max(shore[k],Math.round(255*(1-Math.sqrt(d)/radius)))
+      }
+    }
+  }
+  group.traverse(mesh=>{
+    if(mesh.name!=='snow' && mesh.name!=='stones' && mesh.name!=='icefall')return
+    // Low shelves can be only a few centimetres high. Trace the actual
+    // water plane for ice, keeping the snow line of the other banks.
+    const waterline=mesh.name==='icefall'?0:.09
+    const vertices=mesh.geometry.attributes.position.array
+    const indices=mesh.geometry.index.array
+    for(let i=0;i<indices.length;i+=3){
+      let first
+      for(let j=0;j<3;j++){
+        const a=indices[i+j]*3,b=indices[i+(j+1)%3]*3
+        const low=vertices[a+1],high=vertices[b+1]
+        if((low>waterline)===(high>waterline))continue
+        const t=(waterline-low)/(high-low)
+        const x=(vertices[a]+t*(vertices[b]-vertices[a])-origin[0])*4-.5
+        const z=(vertices[a+2]+t*(vertices[b+2]-vertices[a+2])-origin[1])*4-.5
+        if(!first){
+          first=[x,z]
+          continue
+        }
+        const dx=first[0]-x,dz=first[1]-z
+        // Leave the short wave trains between the three moon lanterns clear.
+        if(mesh.name==='stones' && lamps.some(([lx,,lz])=>Math.hypot(x/4+origin[0]-lx,z/4+origin[1]-lz)<.6))continue
+        const steps=Math.ceil(Math.max(Math.abs(dx),Math.abs(dz)))+1
+        for(let k=0;k<=steps;k++)stamp(x+dx*k/steps,z+dz*k/steps)
+      }
+    }
+  })
+  return {shore,width,height,origin}
+}
+
+// A uniform quantisation scale for each bounding cube preserves normals.
+async function pack(group,settings,assets,lamps){
+  const {packGeometry,finishRelief,finishIce}=await import('./geometry-pack.mjs')
+  for(const mesh of group.children){
+    if(mesh.userData.relief)finishRelief(mesh)
+    if(mesh.name==='icefall')finishIce(mesh.geometry)
+  }
+  let clearance
+  if(settings.id==='huangshan'||settings.expanded){
+    settings.clearanceGrid=settings.expanded?{x:-104,z:-210,width:457,height:641}:
+      {x:-70,z:-70,width:281,height:281}
+    clearance=flightSurface(group,settings)
+  }
+  let size=0
+  const chunks=[],surfaces=[]
+  // These finishes sample directly in world space. Keep UVs for snow depth,
+  // bark rings, petal masks and any stone with a signed frost exclusion.
+  const worldSpace=new Set(['snow','bridge','plaster','roof','wick','timber'])
+  function store(values){
+    const data=Buffer.from(values.buffer,values.byteOffset,values.byteLength)
+    const pad=(4-data.length%4)%4
+    const start=size
+    chunks.push(data,Buffer.alloc(pad))
+    size+=data.length+pad
+    return start
+  }
+  group.traverse(mesh=>{
+    if(!mesh.isMesh)return
+    const g=mesh.geometry
+    if(!g.attributes.position.array.every(Number.isFinite)){
+      throw new Error(mesh.name+': invalid vertex in '+settings.id)
+    }
+    g.computeBoundingBox()
+    // Leave room on every side of the quantised cube for wind-shaped edges.
+    if(mesh.name==='drift')g.boundingBox.expandByScalar(.1)
+    const {min,max}=g.boundingBox
+    const scale=Math.max(max.x-min.x,max.y-min.y,max.z-min.z)
+    const origin=min.toArray()
+    const {position,color,normal,uv}=g.attributes
+    // Keep the tiny shared flower templates in their local metre space.
+    // Instance matrices can then go straight from the map to the GPU.
+    const positions=mesh.isInstancedMesh ? position.array :
+      Uint16Array.from(position.array,(v,i)=>Math.round((v-origin[i%3])*65535/scale))
+    const normals=Int8Array.from(normal.array,v=>Math.round(v*127))
+    const peak=mesh.isInstancedMesh?1.6:color.array.reduce((a,b)=>Math.max(a,b),1)
+    const colors=Uint8Array.from(color.array,v=>Math.round(255*Math.max(0,v)/peak))
+    // Neighbouring faces share vertices. Compress the jumps, keeping the
+    // source indices intact for the flight and collision survey below.
+    const gorge=mesh.userData.crags || mesh.name==='icefall'
+    const {index,bands,fullCount}=packGeometry(mesh,settings.id==='taihu',gorge?positions:null)
+    for(let i=index.length-1;i>0;i--)index[i]-=index[i-1]
+    if(gorge)gorgeExposure(g,settings.clearanceGrid,clearance,mesh.userData.relief)
+    const stone=mesh.name==='stones' && !mesh.userData.crags && uv.array.every((v,i)=>i%2===0 || v>=0)
+    const omitUV=settings.id==='taihu' && !mesh.userData.deck && (stone || worldSpace.has(mesh.name) || uv.array.every(v=>v===0))
+    const halfUV=!omitUV && settings.expanded
+    const coords=halfUV?Uint16Array.from(uv.array,DataUtils.toHalfFloat):uv.array
+    const offsets=[positions,normals,colors,omitUV?null:coords,index].map(a=>a?store(a):null)
+    const part={name:mesh.name,inlet:mesh.userData.inlet,crags:mesh.userData.crags||undefined,boughs:mesh.userData.boughs,origin,scale,peak,count:position.count,offsets,indices:fullCount,
+      halfUV,wide:index.BYTES_PER_ELEMENT===4,delta:true,bands,map:mesh.material.map?.name}
+    if(index.length>part.indices)part.drawIndices=index.length
+    if(mesh.isInstancedMesh){
+      part.instances={
+        count:mesh.count,matrices:store(mesh.instanceMatrix.array),
+        tints:store(mesh.instanceColor.array),...mesh.userData
+      }
+      mesh.computeBoundingSphere()
+      mesh.computeBoundingBox()
+      part.box=[...mesh.boundingBox.min.toArray(),...mesh.boundingBox.max.toArray()]
+      const bound=mesh.boundingSphere
+      part.bounds=[...bound.center.toArray(),bound.radius+.05]
+    }else if(settings.id!=='huangshan'){
+      g.computeBoundingSphere()
+      const bound=g.boundingSphere
+      const center=bound.center.toArray().map((v,i)=>(v-origin[i])/scale)
+      part.bounds=[...center,(bound.radius+.145)/scale]
+    }
+    surfaces.push(part)
+  })
+  const images={}
+  for(const [key,file] of Object.entries(assets)){
+    const data=fs.readFileSync(path.join(here,'../game/art',file))
+    images[key]='data:image/'+(file.endsWith('webp')?'webp':'jpeg')+';base64,'+data.toString('base64')
+  }
+  const other=settings.id==='taihu'?'huangshan':'taihu'
+  const card=path.join(here,other+'-portal.jpg')
+  if(!process.argv.includes('--cards')){
+    if(settings.id==='taihu'){
+      images.rind='data:image/webp;base64,'+fs.readFileSync(path.join(here,'rind.webp')).toString('base64')
+      images.powder='data:image/png;base64,'+fs.readFileSync(path.join(here,'powder.png')).toString('base64')
+    }
+    if(other==='taihu'){
+      images.dawn='data:image/jpeg;base64,'+fs.readFileSync(path.join(here,'dawn.jpg')).toString('base64')
+    }
+    const leaves=settings.id==='taihu'?'blossom':'needles'
+    images[leaves]='data:image/png;base64,'+fs.readFileSync(path.join(here,leaves+'.png')).toString('base64')
+    if(settings.id==='taihu')images.horizon='data:image/jpeg;base64,'+fs.readFileSync(card).toString('base64')
+  }
+  if(clearance)settings.clearanceOffset=store(clearance)
+  if(settings.expanded){
+    const {shore,width,height,origin}=shoreIce(group,lamps)
+    settings.shoreIce={offset:store(shore),width,height,origin}
+  }
+  const data=gzipSync(Buffer.concat(chunks),{level:6})
+  const payload={settings,surfaces,images,size,data:data.toString('base64')}
+  const name=places[settings.id].name
+  const source='document.currentScript.accept('+JSON.stringify(payload)+')'
+  fs.writeFileSync(path.join(folder,name+'.js'),source)
+  console.log(name,surfaces.length,'batches',surfaces.reduce((n,g)=>n+(g.instances?g.instances.full*g.instances.count:g.indices)/3,0),'max triangles',
+    (size/1048576).toFixed(2),'MiB decoded,',(Buffer.byteLength(source)/1048576).toFixed(2),'MiB package')
+}
+
+async function landscapes(){
+  const result=await build({...config,platform:'node',format:'cjs',
+    stdin:{resolveDir:here,contents:`
+      export {Group} from 'three'
+      export {horizons} from './distance.js'
+      export {lakeMap} from './taihu.js'
+      export {moonLamps} from './lake-lights.js'
+      export {summitMap} from './huangshan.js'
+    `}})
+  const mod={exports:{}}
+  new Function('module',result.outputFiles[0].text)(mod)
+  const {Group,lakeMap,summitMap,horizons,moonLamps}=mod.exports
+  fs.mkdirSync(folder,{recursive:true})
+  const lake=new Group()
+  horizons(lake,true)
+  await pack(lake,lakeMap(lake),{
+    pine:'pine.webp',chalk:'plastered_wall_diff_1k.jpg',crystals:'snow_02_nor_gl_1k.jpg'
+  },moonLamps)
+  const cliff=new Group()
+  horizons(cliff,false)
+  await pack(cliff,summitMap(cliff),{pine:'pine.webp',pine2:'pine2.webp',cliff:'cliff.webp',cloud:'vapour.webp'})
+}
+async function engine(){
+  const result=await build({...config,entryPoints:['main.js'],format:'iife',minify:true,
+    loader:{'.jpg':'dataurl','.webp':'dataurl','.mp3':'dataurl'}})
+  const license=fs.readFileSync(path.join(library,'three/LICENSE'),'utf8')
+  // Keep optional media out of the executable bundle. The inert data blocks
+  // travel with the offline page, without making the JS parser retain copies.
+  const sounds=['crossing','dragon-theme','canal','wind','bell','touch','sweep']
+  const media=[['scales',scales],...sounds.map(name=>[
+    name,fs.readFileSync(path.join(here,'../game/audio',name+'.mp3'),'base64')
+  ])]
+  const blocks=media.map(([name,data])=>
+    '<script type="application/octet-stream" id="asset-'+name+'">'+data+'</script>').join('')
+  const template=fs.readFileSync(path.join(here,'index.html'),'utf8')
+    .replace('<script>/* APP */',()=>blocks+'<script>/* APP */')
+  const html=template.replace('/* APP */',()=>'/*\n'+license+'\n*/\n'+result.outputFiles[0].text.replaceAll('</script','<\\/script'))
+  const shortcuts=[
+    ['西湖','','进入太湖'],
+    ['桃花岛','#taohua','从东堤出发'],
+    ['梅庄','#meizhuang','从西堤出发'],
+    ['芦雪汀','#reeds','从南堤出发'],
+    ['云门雪峡','#gorge','从夕照山西麓出发']
+  ]
+  // Keep the original file URL available for saved cameras, snow seeds and bookmarks.
+  for(const [prefix,game] of [[title,title+'.html'],['烟柳','烟柳·太湖与黄山.html']]){
+    fs.writeFileSync(path.join(out,game),html)
+    for(const [name,hash,action] of shortcuts){
+      const target=game+hash
+      const entry='<!doctype html><html lang="zh-CN"><meta charset="utf-8">'+
+        '<title>'+title+' · '+name+'</title><meta http-equiv="refresh" content="0;url='+target+'">'+
+        '<a href="'+target+'">'+action+'</a></html>'
+      fs.writeFileSync(path.join(out,prefix+'·'+name+'.html'),entry)
+    }
+  }
+  console.log('Game',(Buffer.byteLength(html)/1048576).toFixed(2),'MiB')
+}
+async function studio(){
+  const result=await build({...config,format:'iife',minify:true,loader:{'.jpg':'dataurl','.webp':'dataurl','.png':'dataurl'},
+    stdin:{resolveDir:here,contents:`
+      import * as T from 'three'
+      import {common,loadWorld,release} from './landscape.js'
+      import {createFinish} from './finish.js'
+      import sunset from '../../outputs/仙境游园/概念原画/黄山·云瀑回天.png'
+      import barkColour from '../game/art/sakura_bark_diff_1k.jpg'
+      import barkHeight from '../game/art/sakura_bark_disp_1k.jpg'
+      import height from '../game/art/snow_02_disp_1k.jpg'
+      import occlusion from '../game/art/snow_02_arm_1k.jpg'
+      import roughness from '../game/art/snow_02_rough_1k.jpg'
+      import scattering from '../game/art/snow_02_translucent_1k.jpg'
+
+      // Rob Tuytel, Snow 02 (CC0), https://polyhaven.com/a/snow_02
+      // Pack values, not colours. Keep the high-frequency normals at 1K.
+      async function packSnow(){
+        const sheet=document.createElement('canvas')
+        const width=sheet.width=sheet.height=512
+        const ctx=sheet.getContext('2d',{willReadFrequently:true})
+        const packed=ctx.createImageData(width,width)
+        for(const [channel,source] of [height,occlusion,roughness,scattering].entries()){
+          const channelMap=new Image()
+          channelMap.src=source
+          await channelMap.decode()
+          ctx.drawImage(channelMap,0,0,width,width)
+          const values=ctx.getImageData(0,0,width,width).data
+          for(let i=0;i<values.length;i+=4)packed.data[i+channel]=values[i]
+        }
+        ctx.putImageData(packed,0,0)
+        return sheet
+      }
+
+      // Charlotte Baglioni, Sakura Bark (CC0), https://polyhaven.com/a/sakura_bark
+      // Keep the fine relief in luminance and the slower albedo changes in chroma.
+      async function packBark(){
+        const sheet=document.createElement('canvas')
+        const size=sheet.width=sheet.height=1024
+        const ctx=sheet.getContext('2d',{willReadFrequently:true})
+        async function pixels(src){
+          const picture=new Image()
+          picture.src=src
+          await picture.decode()
+          ctx.drawImage(picture,0,0)
+          return ctx.getImageData(0,0,size,size)
+        }
+        const colour=await pixels(barkColour)
+        const height=await pixels(barkHeight)
+        const data=colour.data
+        for(let i=0;i<data.length;i+=4){
+          const tone=data[i]*.27+data[i+1]*.61+data[i+2]*.12
+          data[i+2]=104+data[i]-data[i+1]
+          data[i]=tone
+          data[i+1]=128+(height.data[i]-120)*1.75
+        }
+        ctx.putImageData(colour,0,0)
+        return sheet
+      }
+
+      async function paint(){
+        const renderer=new T.WebGLRenderer({antialias:true})
+        renderer.shadowMap.enabled=true
+        renderer.shadowMap.type=T.PCFSoftShadowMap
+        renderer.setSize(512,512)
+        const assets=await common()
+        const finish=createFinish(renderer,assets.noise)
+        // Only the cloud colour in the clear upper-left sky of the art
+        // is sampled for the sunset. The terrain, mist and trees are meshes.
+        const sample=new Image()
+        sample.src=sunset
+        await sample.decode()
+        const tile=document.createElement('canvas')
+        tile.width=640
+        tile.height=320
+        tile.getContext('2d').drawImage(sample,0,0,640,320,0,0,640,320)
+        assets.dawn=new T.CanvasTexture(tile)
+        assets.dawn.colorSpace=T.SRGBColorSpace
+        const snow=await packSnow()
+        assets.powder=new T.CanvasTexture(snow)
+        assets.powder.wrapS=assets.powder.wrapT=T.RepeatWrapping
+        const rind=await packBark()
+        assets.rind=new T.CanvasTexture(rind)
+        assets.rind.wrapS=assets.rind.wrapT=T.RepeatWrapping
+        const stills={
+          rind:rind.toDataURL('image/webp',.93).split(',')[1],
+          dawn:tile.toDataURL('image/jpeg',.97).split(',')[1],
+          powder:snow.toDataURL('image/png').split(',')[1]
+        }
+        for(const id of ['taihu','huangshan']){
+          const world=await loadWorld(id,assets,renderer,null,true)
+          const lake=world.lake
+          const camera=new T.PerspectiveCamera(lake?43:45,1,.08,450)
+          if(lake){
+            camera.position.set(-3.2,3.45,21.9)
+            camera.lookAt(0,1.89,0)
+          }else{
+            // Look along the cleft so the two spires overlap in the arch.
+            camera.position.set(-46,16,-22)
+            camera.lookAt(-14,8.4,-43)
+            camera.fov=78
+            camera.updateProjectionMatrix()
+            world.sun.position.set(-42,32,-60)
+            world.sun.target.position.set(-17,5,-43)
+            world.sun.intensity=8.4
+          }
+          finish.render(world,camera)
+          stills[id]=renderer.domElement.toDataURL('image/jpeg',.92).split(',')[1]
+          const leaves=lake?'blossom':'needles'
+          stills[leaves]=world.assets[leaves].image.toDataURL('image/png').split(',')[1]
+          release(world)
+        }
+        return stills
+      }
+      window.stills=paint()
+    `}})
+  fs.writeFileSync(path.join(here,'studio.html'),'<meta charset="utf-8"><script>'+result.outputFiles[0].text+'</script>')
+}
+if(!process.argv.includes('--game'))await landscapes()
+if(process.argv.includes('--cards'))await studio()
+else if(!process.argv.includes('--maps'))await engine()

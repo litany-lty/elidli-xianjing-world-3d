@@ -1,0 +1,116 @@
+{
+ "winterlake": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 143,
+  "programs": 41,
+  "calls": 143,
+  "triangles": 996621,
+  "width": 1392,
+  "height": 783,
+  "position": [
+   -7,
+   24.37,
+   128
+  ],
+  "prepared": false
+ },
+ "bridge": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 143,
+  "programs": 41,
+  "calls": 71,
+  "triangles": 519362,
+  "width": 1392,
+  "height": 783,
+  "position": [
+   -1.88,
+   4.499183563629428,
+   -0.73
+  ],
+  "prepared": false
+ },
+ "eastpeak": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 143,
+  "programs": 41,
+  "calls": 142,
+  "triangles": 904509,
+  "width": 1392,
+  "height": 783,
+  "position": [
+   29,
+   10.898000000000001,
+   -179
+  ],
+  "prepared": false
+ },
+ "cloudgate": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 143,
+  "programs": 41,
+  "calls": 30,
+  "triangles": 338239,
+  "width": 1392,
+  "height": 783,
+  "position": [
+   11,
+   7.1,
+   -138
+  ],
+  "prepared": false
+ },
+ "snow": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 143,
+  "programs": 41,
+  "calls": 203,
+  "triangles": 1638454,
+  "width": 1392,
+  "height": 783,
+  "position": [
+   -15.38,
+   0.94410001049969,
+   29.8
+  ],
+  "prepared": false
+ },
+ "reedview": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 143,
+  "programs": 41,
+  "calls": 128,
+  "triangles": 1133197,
+  "width": 1392,
+  "height": 783,
+  "position": [
+   -5.37,
+   1.318472037859661,
+   82.71
+  ],
+  "prepared": false
+ }
+}

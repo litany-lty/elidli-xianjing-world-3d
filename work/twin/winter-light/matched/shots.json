@@ -1,0 +1,40 @@
+{
+ "icefall": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 21,
+  "geometries": 143,
+  "programs": 41,
+  "calls": 23,
+  "triangles": 279716,
+  "width": 1920,
+  "height": 1080,
+  "position": [
+   -1.2,
+   7.118000000000001,
+   -167
+  ],
+  "prepared": false
+ },
+ "eastpeak": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 143,
+  "programs": 41,
+  "calls": 142,
+  "triangles": 898424,
+  "width": 1920,
+  "height": 1080,
+  "position": [
+   29,
+   10.898000000000001,
+   -179
+  ],
+  "prepared": false
+ }
+}

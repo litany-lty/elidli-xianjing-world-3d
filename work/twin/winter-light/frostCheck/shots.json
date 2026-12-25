@@ -1,0 +1,21 @@
+{
+ "lip": {
+  "scene": "taihu",
+  "phase": "idle",
+  "trips": 0,
+  "quality": "high",
+  "textures": 22,
+  "geometries": 143,
+  "programs": 41,
+  "calls": 21,
+  "triangles": 211621,
+  "width": 1008,
+  "height": 567,
+  "position": [
+   8,
+   25.6,
+   -180
+  ],
+  "prepared": false
+ }
+}
