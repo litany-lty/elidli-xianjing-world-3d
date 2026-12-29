@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>五岳 · 山形考据与实机图录｜仙境游园</title>
+<style>
+*{box-sizing:border-box}html{background:#f4f0e7;color:#272e2a;scroll-behavior:smooth}
+body{margin:0;font:16px/1.87 "Songti SC",STSong,serif}
+main{width:min(1280px,92%);margin:auto}
+h1,h2,h3,p,figure{margin:0}
+button,a{font:inherit;cursor:pointer;transition:color .18s;text-decoration:none;color:inherit}
+a{color:#865035;border-bottom:1px solid #986a50a3}
+button{border:0;background:none;color:#575b52;padding:6px 0}
+button:hover,a:hover,button[aria-current=true]{color:#ae3e24}
+button[aria-current=true]{box-shadow:0 1px #ae3e24}
+header,nav,footer,#stops,.scene,.rail{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header{padding:1.35em 0 .94em}
+h1{font-size:clamp(25px,3vw,42px);font-weight:600;letter-spacing:.13em;line-height:1.4}
+header small{display:block;letter-spacing:.36em;color:#925739;font-size:14px}
+nav{border-top:1px solid #bcb6a6;justify-content:space-around;gap:4px;padding:8px 0 16px}
+nav button{font-size:clamp(18px,2vw,24px);letter-spacing:.19em;padding:3px 9px}
+nav span{font-size:14px;letter-spacing:.08em;margin-right:.64em}
+figure{position:relative;background:#2b3030;isolation:isolate}
+img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.scene{color:#fff6e8;position:absolute;inset:auto 0 0;padding:56px 4% 3%;background:linear-gradient(transparent,#151c21b0);align-items:end}
+.scene h2{font-size:clamp(26px,3vw,43px);letter-spacing:.12em;font-weight:500;line-height:1.22}
+.scene a{border-color:#f6e2bfab;color:#fff3d6;white-space:nowrap;letter-spacing:.12em}
+.scene a:hover{color:white}
+#stops{justify-content:flex-start;flex-wrap:wrap;padding:14px 0 20px;gap:7px 25px}
+#stops button{letter-spacing:.08em}
+#stops :last-child{margin-left:auto}
+.copy{display:grid;grid-template-columns:36fr 64fr;gap:4vw;border-top:1px solid #c2bbac;padding:25px 0 32px}
+.copy h2{font-size:clamp(24px,2.6vw,34px);line-height:1.55;letter-spacing:.12em}
+#peak{display:block;color:#915137;margin:10px 0 15px;letter-spacing:.13em}
+.copy p+p{margin-top:.68em}
+#lead{font-size:17px;line-height:2}
+#bounds{color:#726d60;font:14px/1.8 system-ui;margin-top:1em}
+#instructions{border-block:1px solid #bdb3a2;background:#e9e4d7;padding:14px 19px;margin:0 0 1.5em;letter-spacing:.035em}
+details{border-top:1px solid #c2bbac;padding:12px 0 22px}
+summary{font-size:22px;cursor:pointer;padding:6px 0;letter-spacing:.1em}
+details p{max-width:84ch;margin:7px 0 16px}
+#compare{--cut:50%;position:relative;overflow:hidden}
+#compare .before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#compare:after{content:"";position:absolute;top:0;bottom:0;width:2px;background:#fbefe1;left:var(--cut);pointer-events:none}
+#compare input{position:absolute;inset:0;opacity:0;width:100%;cursor:ew-resize;height:100%;margin:0;z-index:2}
+#compare:focus-within{outline:2px solid #a96037}
+#compare b{position:absolute;left:var(--cut);top:50%;transform:translate(-50%,-50%);background:#fff4df;color:#584538;font-size:19px;line-height:40px;width:40px;text-align:center;border-radius:50%;z-index:1}
+.rail{font-size:14px;color:#625747;padding-top:7px}
+.scroll{overflow-x:auto;margin:16px 0 22px}
+table{border-collapse:collapse;font:14px/1.72 -apple-system,BlinkMacSystemFont,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;width:100%;text-align:right}
+td,th{padding:10px 14px;border-bottom:1px solid #c7beae8c}
+th:first-child{text-align:left}
+thead{background:#e8e1d4}
+#timing tbody tr:nth-child(5n) td,#timing tbody tr:nth-child(5n) th{border-color:#8b806b}
+#sources{padding:1.5em 0 2em;border-top:1px solid #b9ac98}
+#sources h2{font-size:24px;letter-spacing:.13em}
+#sources p{margin:12px 0}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px;font:14px/1.85 system-ui}
+small{font-size:13px}
+footer{border-top:1px solid #bcb6a6;padding:1.5em 0 3em}
+@media(max-width:760px){
+ .copy{grid-template-columns:1fr;gap:1em}
+ header{align-items:end}header a{font-size:13px}
+ nav span{display:block;font-size:12px;margin:0}
+ .scene{padding:12px 14px;font-size:14px}.scene h2{font-size:21px}
+ #stops{gap:0 12px;font-size:15px}
+ #stops :last-child{margin-left:0}
+ #instructions{font-size:14px}
+ .rail{font-size:12px}
+}
+</style>
+<main>
+  <header><h1><small>仙境游园</small>五岳山形考</h1><a href="../仙境游园·五岳.html">进入五岳 ↗</a></header>
+  <nav aria-label="选山"></nav>
+  <figure>
+    <img id="photo" alt="">
+    <div class="scene"><h2 id="label"></h2><a id="play">从这里出发 ↗</a></div>
+  </figure>
+  <div id="stops"></div>
+  <article class="copy">
+    <div><h2 id="head"></h2><span id="peak"></span><p id="lead"></p><p id="bounds"></p></div>
+    <div id="facts"></div>
+  </article>
+  <p id="instructions">按 Y 选山和落脚点，按空格起落，WASD 移动，E / Q 升降，Shift 加速，R 归位，F 往返太湖。选择「五岳连游」可在一张小地图里连续游览。</p>
+  <details id="comparison">
+    <summary>连游版同机位对照</summary>
+    <p>拖动分界线比较建筑变化。两张图都在连游地图，以同一出生点、同一朝向、同一静观镜头拍摄，分辨率 2560 × 1440。上方的独立山域另设了机位和地形尺度。</p>
+    <figure id="compare">
+      <img id="current" alt="连游新版"><img id="old" class="before" alt="连游旧版">
+      <b>↔</b><input type="range" min="0" max="100" value="50" aria-label="左右拖动比较">
+    </figure>
+    <div class="rail"><span>左 · 修改前</span><a id="tour">前往连游版</a><span>右 · 修改后</span></div>
+  </details>
+  <details open>
+    <summary>哪些地方能按一比一看</summary>
+    <p>场景以米为单位，五座山各自加载。地标之间使用经纬度换算出的平面距离，高程按米表达。五岳跨省的间距用选山传送处理。游览范围以核心景区为中心，外围山地主要供御剑观景，落地集中在铺装山道、庭院和峰顶附近。</p>
+    <p>取六幅 Copernicus GLO-30 地表高程栅格。原始间距为 1 角秒，在当地约为东西 24 至 28 米、南北 31 米。地表包含林冠，窄脊、台阶和崖下空间会失真。近景沿开放地图路线加密，峰顶用公告高程校正，建筑与裸岩另外建模。模型中每 5 厘米存一档地表高度，这是文件存储精度。实地误差仍受原始栅格、定位、植被和推定地形影响。</p>
+    <p>五座主峰分别取玉皇顶 1532.7 米、落雁峰 2154.9 米、祝融峰 1300.2 米、天峰岭 2016.1 米、峻极峰 1491.7 米。泰山以极顶石最高点为准，场景在下方设置庙院地坪与更低的地基。局部切平面使用 WGS84 椭球曲率半径，地表基准取 EGM2008。公开资料所用高程基准可能不同。</p>
+    <p>验收时读取打包地形。沿 5,453 个中心点，以各段半宽的 0%、左右 60% 和 92% 检查地表是否穿过设计踏面，共 27,265 个样本。另检查中心线碰撞圆和各出发点。样本均通过。实机用键鼠体验各山入口、选景、起落和跨图往返，尚未逐级手走全部山道。</p>
+    <div class="links">
+      <a href="五岳实录/建筑量测.md">建筑量测</a><a href="五岳实录/路线考据.md">路线资料与取舍</a>
+      <a href="五岳实录/地形与节点.json">高程控制点</a><a href="五岳实录/通行核验.json">横断采样结果</a>
+      <a href="五岳实录/交互记录.json">逐站实机记录</a>
+    </div>
+  </details>
+  <details id="performance">
+    <summary>1440p 高画质御剑实测</summary>
+    <p>本机 Apple M5、24 GiB 内存，macOS 26.5.2。本机 Chrome 无头窗口经 ANGLE Metal 运行 WebGL 2，渲染缓冲为 2560 × 1440，DPR 为 1。各山先起飞，随后按住 Shift、W、E 约 5.5 秒。新版另用 Shift、S、C 反向回看约 5.25 秒，保持高度。计时只覆盖飞行段。</p>
+    <p>北京时间 2026 年 12 月 17 日。此前告知的并行活动包括 14:09 的只读审查、14:30 的人机协同学习修复与人物建模、14:41 的 Cloud Run Qwen 评测及可能的本机计分。各任务在采样时是否仍在运行、分别占用多少资源均未知。iostat 和 AGX 图形设备读数约每秒取一次，组前列取最近五次平均，组内包含游戏本身。</p>
+    <div class="scroll"><table><thead><tr><th>测试</th><th>起止时间</th><th>开始前 CPU / GPU</th><th>运行中 CPU / GPU</th><th>样本</th></tr></thead><tbody>__GROUPS__</tbody></table></div>
+    <p>首轮新版取景前 GPU 平均 90%，同轮五段去程约 49.37 至 60.00 FPS。取景时截图键名覆盖了部分逐帧记录，单独复测了完整五山往返，逐段结果见下表。旧版为压缩连游路线，新版飞行距离和升降速度也有变化，各组均按当时负载记录，帧率差不能据此归因于修改。</p>
+    <p>五山往返共记录 53.91 秒、3,176 帧，合计平均 58.91 FPS，33 帧超过 25 毫秒，最长 66.7 毫秒。29 次长帧出现在泰山，4 次出现在嵩山。华山、衡山、恒山的各两段均达到 60 FPS。同机补测中，嵩山两段均达到 60 FPS，泰山分别为 53.30 与 56.96 FPS。两次泰山航行期间都采到了整机 GPU 超过 90% 的时刻，具体负载来源未知。</p>
+    <div class="scroll"><table id="timing"><thead><tr><th>路线</th><th>时间</th><th>平均 FPS</th><th>P95 / 最长帧 ms</th><th>&gt;25 ms / 总帧</th><th>渲染 RSS MiB</th><th>CPU / GPU</th></tr></thead><tbody>__RUNS__</tbody></table></div>
+    <p>各性能组开始前的采样均存在波动。帧间隔由 requestAnimationFrame 时间戳统计。内存为各段结束时 Chrome 渲染进程常驻总量，含浏览器开销与备用渲染进程，峰值和原生全屏表现未测。首轮交互验证另在 1440 × 810 运行，图录补拍为 1920 × 1080。</p>
+    <div class="links"><a href="五岳实录/实景帧时.json">实景逐帧数据</a><a href="五岳实录/旧版帧时.json">旧版逐帧数据</a><a href="五岳实录/两山补测.json">两山复测帧时</a><a href="五岳实录/取景负载.json">试玩与取景负载</a></div>
+  </details>
+  <section id="sources">
+    <h2>图源与资料</h2>
+    <p>图录全部由游戏实机渲染。山道、古建和植被在项目中建模，沿用《仙境游园》原有的晚霞、岩面与松树贴图。天气、草木、照明和少数峰顶题石作美术演绎。</p>
+    <div class="links">
+      <a href="https://www.fjjsjl.org.cn/article/view/1004">五岳高程公告</a>
+      <a href="https://shandong-chorography.org/database/b9/section/13/article/454/">南天门</a>
+      <a href="https://shandong-chorography.org/database/b9/section/13/article/358/">玉皇庙</a>
+      <a href="https://www.sxfjyl.org/h-nd-49.html">华山五峰</a>
+      <a href="https://www.openstreetmap.org/way/942662861">祝融殿院落</a>
+      <a href="https://www.byhs.net.cn/culture_detial/77.html">悬空寺</a>
+      <a href="https://wwj.zhengzhou.gov.cn/country/3175049.jhtml">少林寺塔林</a>
+    </div>
+    <p>开放地图与路线 © OpenStreetMap 贡献者。路线文件按 ODbL 1.0 提供。<a href="https://www.openstreetmap.org/copyright">署名与许可</a>　<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>　<a href="五岳实录/原始路线.geojson">原始路线</a>　<a href="五岳实录/山道中线.geojson">山道中线</a></p>
+    <p><a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM">Copernicus DEM GLO-30</a>　<a href="https://registry.opendata.aws/copernicus-dem/">公开栅格</a></p>
+    <p><small lang="en">produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</small></p>
+    <details><summary>分项参考</summary><div class="links">__SOURCES__</div></details>
+  </section>
+  <footer>仙境游园 · 五岳<a href="../仙境游园.html">回到太湖 ↗</a></footer>
+</main>
+<script>
+const mountains=__DATA__
+const $=id=>document.getElementById(id)
+const nav=document.querySelector('nav')
+function active(group,index){
+  Array.from(group.children).forEach((button,j)=>button.setAttribute('aria-current',String(index===j)))
+}
+function select(index){
+  const m=mountains[index],folder='五岳实录/'+m.id,game='../仙境游园.html#'
+  active(nav,index)
+  $('head').textContent=m.head
+  $('peak').textContent=m.peak+'　'+m.meters.toFixed(1)+' 米'
+  $('lead').textContent=m.intro
+  $('bounds').textContent='地形覆盖约 '+m.extent.toFixed(1)+' × '+m.extent.toFixed(1)+' 公里'
+  $('facts').replaceChildren(...m.facts.map(text=>{
+    const p=document.createElement('p')
+    p.textContent=text
+    return p
+  }))
+  $('old').src=folder+'旧.jpg'
+  $('current').src=folder+'连游.jpg'
+  $('tour').href=game+'tour/'+m.id
+  const items=m.stops.concat('游玩视角')
+  $('stops').replaceChildren(...items.map((title,j)=>{
+    const button=document.createElement('button')
+    button.textContent=title
+    button.onclick=()=>{
+      active($('stops'),j)
+      const playing=j===m.stops.length
+      $('photo').src=folder+(playing?'游玩':'-'+j)+'.jpg'
+      $('label').textContent=m.name.slice(2)+' · '+title
+      $('photo').alt=$('label').textContent
+      $('play').href=game+m.id+(playing?'':'/'+j)
+    }
+    return button
+  }))
+  $('stops').firstChild.click()
+}
+mountains.forEach((m,i)=>{
+  const button=document.createElement('button')
+  const side=document.createElement('span')
+  side.textContent=m.name.slice(0,2)
+  button.append(side,m.name.slice(2))
+  button.onclick=()=>select(i)
+  nav.append(button)
+})
+document.querySelector('#compare input').oninput=e=>$('compare').style.setProperty('--cut',e.target.value+'%')
+select(0)
+</script>
+</html>

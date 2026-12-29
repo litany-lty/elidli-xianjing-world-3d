@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>仙境游园</title>
+<style>
+*{box-sizing:border-box}
+:root{--song:"Songti SC",STSong,"Noto Serif CJK SC",serif;--ui:"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;overflow:hidden;background:#8d9aab;color:#fffdf4;font-family:var(--song);user-select:none;touch-action:none}
+canvas,main,#veil,#loading{position:fixed;inset:0;width:100%;height:100%}
+canvas{cursor:grab;outline:none;touch-action:none}
+canvas:active{cursor:grabbing}
+canvas.locked{cursor:none}
+main{pointer-events:none;background:linear-gradient(180deg,#0b192633,transparent 23%,transparent 79%,#10162073);text-shadow:0 2px 8px #08111dcc,0 0 20px #10182177;transition:opacity .4s}
+main.hide{opacity:0}
+main.hide button,main.hide #stick{pointer-events:none}
+button{pointer-events:auto;font-family:inherit;color:inherit;text-shadow:inherit;cursor:pointer;letter-spacing:.11em;font-size:16px;background:none;border:none;padding:9px 2px;transition:color .2s,opacity .3s}
+button:hover,button:focus-visible{color:#ffe6ad;outline-color:#fff9de}
+header,footer{position:absolute;left:4.1%;right:4.1%;display:flex;align-items:center;justify-content:space-between;gap:1em}
+header{top:max(4.5%,env(safe-area-inset-top));align-items:flex-start}
+header>section,nav{display:flex;align-items:center;gap:26px}
+header>section{gap:16px}
+h1{font-weight:500;font-size:clamp(28px,2.28vw,44px);letter-spacing:.17em;margin:0;line-height:1.28}
+#place{letter-spacing:.21em;font-size:clamp(14px,1.1vw,19px);border-left:1px solid #fff9;padding-left:20px}
+nav button{font-size:15px}
+#options{position:absolute;right:0;top:calc(100% + 14px);z-index:2;width:min(310px,91vw);max-height:calc(100dvh - 96px);overflow:auto;pointer-events:auto;touch-action:pan-y;padding:12px 20px 16px;background:linear-gradient(140deg,#15252cf2,#162629eb);border:1px solid #fff3;border-radius:8px;box-shadow:0 12px 42px #06182038;backdrop-filter:blur(16px);text-shadow:none;font:14px/1.45 var(--ui);accent-color:#f3d7a2}
+#options label,#options div{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:40px}
+#options label[hidden]{display:none}
+#options button{font-size:15px}
+#options .daylight{min-height:44px;gap:12px}
+.daylight output{flex:1;text-align:right;letter-spacing:.07em}
+#hour{border:1px solid #ffefd353;background:#20353b;color:#ffefd3;border-radius:5px;min-height:35px;padding:4px 10px;font:inherit;cursor:pointer}
+#hour:focus-visible{outline:2px solid #d2aa64}
+#options input[type=range]{display:block;width:100%;margin:0 0 10px;cursor:pointer}
+#options input[type=checkbox]{width:17px;height:17px;margin:0;cursor:pointer}
+#options output{font-variant-numeric:tabular-nums;color:#f4d8a2}
+#options div{border-top:1px solid #ffffff36;margin-top:8px;padding-top:6px}
+#options section{display:flex;align-items:center}
+#options #routes{display:grid;grid-template-columns:1fr 1fr;gap:0 6px}
+#options #routes button{padding:8px 0;text-align:left;white-space:nowrap;font-size:14px}
+.quality-head{justify-content:space-between}
+#options #measure{font:13px var(--ui);letter-spacing:.04em}
+#measure[aria-pressed=true]{color:#ffe1a6}
+#rate{font:12px ui-monospace,monospace;color:#eee9dcbb;margin-right:10px}
+#quality{margin:2px 0 10px;border:1px solid #ffefd338;border-radius:5px;overflow:hidden}
+#options #quality label{position:relative;flex:1;min-height:38px;cursor:pointer}
+#quality input{position:absolute;opacity:0;width:1px;height:1px}
+#quality span{width:100%;text-align:center;line-height:38px}
+#quality label:hover span{background:#fffbf012}
+#quality input:checked+span{background:#f2dfbc;color:#1c353b;font-weight:600}
+#quality input:focus-visible+span{outline:2px solid #d2aa64;outline-offset:-3px}
+#advice:not([hidden]){position:absolute;bottom:max(14%,78px);right:4.1%;display:flex;align-items:center;white-space:nowrap;padding:4px 5px 4px 17px;gap:8px;background:#132733ea;box-shadow:0 4px 18px #0d17252e;border:1px solid #fff3;border-radius:7px;font:14px var(--ui);letter-spacing:.04em;text-shadow:none}
+#advice button{font:inherit;letter-spacing:inherit;min-height:38px}
+#reduce{color:#ffe2ad;padding:6px 10px;border-left:1px solid #fff3;margin-left:4px;padding-left:16px}
+#advice #dismiss{color:#ffffffbb;font-size:20px;width:36px;padding:0}
+#advice button:hover{color:white;background:#ffffff12}
+canvas:not(.locked) + main #advice kbd{display:none}
+main:has(#options:not([hidden])) :is(#meter,#advice:not([hidden])){display:none}
+#options kbd{color:#f4d8a2;margin-right:5px}
+#motionCredits{font:12px/1.65 var(--ui);color:#fff9ebc9;margin-top:6px}
+#motionCredits summary{cursor:pointer;width:fit-content}
+#motionCredits a{color:inherit;text-underline-offset:2px}
+#options p{font:12px/1.6 var(--ui);color:#fff9ebbd;margin:7px 0 0}
+#screen{width:16px;height:16px;padding:0;background:linear-gradient(#fff,#fff) left top/6px 1.5px,linear-gradient(#fff,#fff) left top/1.5px 6px,linear-gradient(#fff,#fff) right top/6px 1.5px,linear-gradient(#fff,#fff) right top/1.5px 6px,linear-gradient(#fff,#fff) left bottom/6px 1.5px,linear-gradient(#fff,#fff) left bottom/1.5px 6px,linear-gradient(#fff,#fff) right bottom/6px 1.5px,linear-gradient(#fff,#fff) right bottom/1.5px 6px;background-repeat:no-repeat;filter:drop-shadow(0 1px 3px #142234)}
+footer{bottom:max(5%,env(safe-area-inset-bottom));align-items:flex-end}
+#tip{font:13px/2 var(--ui);letter-spacing:.07em;display:flex;gap:1.8em;align-items:center}
+kbd{font:inherit;font-size:.95em;letter-spacing:.13em;margin-right:.36em}
+#go{display:flex;align-items:center;gap:12px;font-size:clamp(16px,1.25vw,22px);border-bottom:1px solid #ffe5b7ad;padding:8px 0 11px}
+#go:after{content:"⟶";font:24px/1 serif;color:#ffeac3}
+#go kbd{font:15px Georgia,serif;padding:.11em .36em;border-radius:4px;border:1px solid #fffc}
+#meter{position:absolute;right:4.1%;top:max(88px,14%);font:14px/1.75 ui-monospace,monospace;text-align:right;white-space:pre-line}
+#message{position:absolute;bottom:21%;left:0;width:100%;text-align:center;letter-spacing:.18em}
+#veil,#loading{pointer-events:none}
+#veil{background:radial-gradient(ellipse at var(--focus,50% 50%),#fffef6 2%,#fff2d9 25%,#efdabc 45%,#c1cddd 76%,#9baebb);opacity:0}
+#loading{display:grid;place-items:center;background:radial-gradient(circle at center,#e6e1d6,#a5b7c7);color:#314052;letter-spacing:.32em;transition:opacity .52s;font-size:20px}
+#loading span{font:500 clamp(36px,4.4vw,64px)/1.4 "Kaiti SC",STKaiti,var(--song);letter-spacing:.24em;padding-left:.24em}
+#loading.ready{opacity:0}
+#stick,#jump,#elevation{display:none}
+@media(pointer:coarse),(max-width:730px){
+header{top:max(18px,env(safe-area-inset-top))}
+nav{gap:14px}
+#advice:not([hidden]){top:max(88px,calc(env(safe-area-inset-top) + 66px));bottom:auto;right:auto;left:50%;transform:translateX(-50%)}
+#options{max-height:calc(100dvh - 106px);overscroll-behavior:contain}
+nav button{font-size:13px}
+#tip,#go kbd,#screen{display:none}
+#place{padding-left:12px;letter-spacing:.08em;font-size:14px}
+header>section{gap:9px}
+h1{font-size:24px}
+#stick{display:block;position:absolute;left:7%;bottom:8%;border:1px solid #fffd;border-radius:50%;width:94px;height:94px;background:#10283b22;pointer-events:auto}
+#stick i{position:absolute;left:31px;top:31px;width:30px;height:30px;background:#fffc;border-radius:50%;box-shadow:0 1px 9px #15223140}
+#jump{display:block;position:absolute;bottom:calc(6% + 56px);right:6%;font-size:16px}
+#elevation:not([hidden]){display:flex;position:absolute;bottom:calc(6% + 53px);right:calc(6% + 54px);gap:6px}
+#elevation button{height:46px;width:46px;border:1px solid #fffd;border-radius:50%;background:#10283b33;font-size:21px;padding:0;touch-action:none}
+#elevation button:active{background:#fff5}
+#options p,#options kbd{display:none}
+footer{bottom:6%;right:6%;justify-content:flex-end}
+#go{font-size:16px}
+#meter{font-size:11px}
+main:has(#advice:not([hidden])) #meter{top:max(147px,calc(env(safe-area-inset-top) + 123px))}
+}
+@media(max-width:550px){header>section{display:block}#place{display:block;padding:0;border:0;margin-top:7px}nav{gap:clamp(6px,2vw,12px)}nav button{white-space:nowrap}header{gap:6px}}
+@media(max-width:354px){#place{font-size:12px;letter-spacing:0}nav button{letter-spacing:.02em}}
+/* Shared ink wash, luminous paper and thin key outlines. */
+:root{--paper:#fff2d4;--gold:#efcf95;--ink:#16292d}
+main{background:linear-gradient(180deg,#0e1d2b75,transparent 20%,transparent 78%,#1019239c)}
+header{top:max(4.2%,env(safe-area-inset-top))}
+h1{white-space:nowrap}
+nav{gap:clamp(15px,1.75vw,32px)}
+nav button{font:500 15px var(--song);letter-spacing:.16em}
+#sound[aria-pressed=true]{color:var(--paper)}
+#tip{font:14px var(--ui);gap:clamp(14px,1.95vw,38px);letter-spacing:.08em}
+#tip span{display:inline-flex;gap:8px;align-items:center;white-space:nowrap}
+#tip span:last-child{color:#fff6e3df}
+#tip span:last-child:before{content:"";width:1px;height:13px;background:#fff6de6e;margin-right:10px}
+#tip kbd,#go kbd,#quest kbd{display:inline-grid;place-items:center;border:1px solid #ffefd99e;box-shadow:inset 0 -2px 0 #fff1d92b;min-width:23px;height:23px;padding:0 6px;background:#10202c47;border-radius:4px;color:#fff8e6;font:500 12px/1 var(--ui);letter-spacing:.08em;margin:0}
+#go{white-space:nowrap;letter-spacing:.16em;font-size:17px;position:relative;border-color:#ffe4ba91}
+#go:after{content:"";width:24px;height:8px;transform:skewX(42deg);border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);margin-right:6px}
+#go.near{color:#ffde98;border-color:var(--gold);text-shadow:0 1px 5px #071924,0 0 14px #ffca6d}
+#go.near kbd{background:var(--gold);color:var(--ink);text-shadow:none}
+#quest{position:absolute;top:calc(100% + 14px);left:0;display:flex;gap:14px;align-items:center}
+#flowers,#call:not([hidden]){display:flex;align-items:center;gap:11px;padding:8px 12px;font-size:15px;letter-spacing:.16em;background:linear-gradient(104deg,#142b31bf,#1a303d81);border:1px solid #f3dcaf69;border-radius:3px;box-shadow:0 5px 21px #0b1c2526}
+#flowers:hover,#call:hover{border-color:#ffecb9;background-color:#14283077}
+#seals{display:flex;gap:5px}
+#seals img{width:20px;height:20px;filter:grayscale(1) brightness(1.6);opacity:.62;transition:opacity .45s,filter .55s}
+#seals img.found{opacity:1;filter:drop-shadow(0 0 4px #ffd08885)}
+#call:not([hidden]){color:#ffebc5;background:linear-gradient(115deg,#73342bee,#4c1e19bf)}
+#quest kbd{font-size:11px;height:19px;min-width:18px;padding:0 3px;color:var(--paper);border-color:#fff1d660;background:none}
+#clue{font:14px var(--song);letter-spacing:.15em;position:absolute;top:calc(100% + 10px);white-space:nowrap;color:#ffefd5;left:5px;text-shadow:0 1px 4px #0e202c,0 0 11px #0e202c}
+#options,#journal{background:linear-gradient(154deg,#183238f5,#10232cf2 67%,#25282bf5);border:1px solid #f4dbac7d;border-radius:4px;box-shadow:inset 0 0 0 4px #10212966,0 15px 44px #09171d40;backdrop-filter:blur(14px);color:#fff7e7;scrollbar-width:thin;scrollbar-color:#c5aa79 transparent}
+#journal{position:absolute;top:calc(100% + 14px);left:0;z-index:3;padding:22px 26px 18px;width:min(383px,92vw);max-height:calc(100dvh - 152px);overflow:auto;overscroll-behavior:contain;pointer-events:auto;touch-action:pan-y;text-shadow:none}
+#journal:not([hidden]){animation:unfold .26s ease-out}
+@keyframes unfold{from{opacity:0;transform:translateY(-9px)}}
+.booktop{display:flex;align-items:center;gap:14px}
+.booktop h2{font-size:25px;letter-spacing:.23em;font-weight:500;margin:0;color:var(--paper)}
+#total{font:italic 17px Georgia,serif;letter-spacing:.1em;color:var(--gold)}
+#closeBook{font:300 26px/1 var(--ui);margin-left:auto;width:36px;height:36px;padding:0;color:#ead8b9}
+#journal p{font:14px/1.65 var(--song);margin:10px 0 14px;letter-spacing:.06em;color:#f9ead4}
+#entries button{display:flex;align-items:center;width:100%;gap:15px;text-align:left;padding:19px 0;letter-spacing:.1em;border-top:1px solid #f6e3bf38}
+#entries button:disabled{cursor:default;color:inherit}
+#entries img{width:40px;height:40px;filter:saturate(.84) drop-shadow(0 3px 8px #03192280)}
+#entries strong{font:500 16px var(--song)}
+#entries small{display:block;font:12px/1.7 var(--ui);letter-spacing:.04em;margin-top:5px;color:#eaeee4bd}
+#entries em{font:14px var(--song);margin-left:auto;color:var(--gold);white-space:nowrap}
+#entries .found em{color:#bccdc5}
+#entries button:enabled:hover em{color:#fff5da;text-decoration:underline;text-underline-offset:6px}
+#backLake,#callInBook{color:var(--gold);width:100%;border-top:1px solid #f6e3bf38;padding-top:15px}
+#callInBook:not([hidden]){background:linear-gradient(90deg,transparent,#ab523a66,transparent);padding:12px 0}
+main:has(#journal:not([hidden])) :is(#quest,#advice:not([hidden])),main:has(#options:not([hidden])) #quest{display:none}
+#message:not(:empty){left:50%;width:max-content;max-width:92vw;transform:translateX(-50%);font-size:clamp(16px,1.16vw,22px);line-height:1.7;letter-spacing:.18em;padding:10px 56px;color:#fff3d6;background:linear-gradient(90deg,transparent,#0b202bc7 21%,#0b202bc7 79%,transparent)}
+#message:not(:empty):after{content:"";position:absolute;bottom:0;left:10%;width:80%;height:1px;background:linear-gradient(90deg,transparent,#efd094,transparent)}
+main.hide{visibility:hidden}
+@media(max-width:1050px){#tip{font-size:13px;gap:16px}#tip span:last-child{display:none}}
+@media(pointer:coarse),(max-width:730px){
+  header{top:max(16px,env(safe-area-inset-top))}
+  nav{gap:clamp(6px,2vw,14px)}
+  nav button{font-size:13px;letter-spacing:.05em}
+  #quest{gap:9px}
+  #journal,#options{max-height:calc(100dvh - 114px);padding:14px 16px}
+  #entries button{gap:10px;padding:14px 0}
+  #entries img{width:32px;height:32px}
+  #entries strong{font-size:15px}
+  #tip,#go kbd,#quest kbd{display:none}
+  #go,#flowers,#call:not([hidden]){font-size:14px}
+  #jump{min-width:49px;height:49px;padding:0 6px;border:1px solid #fff9;border-radius:50%;background:#132b3c70;font-size:15px}
+  #message:not(:empty){bottom:31%;padding:8px 25px;letter-spacing:.08em}
+  #advice:not([hidden]){top:unset;bottom:calc(6% + 126px);font-size:12px;padding-left:9px}
+  #meter{top:24%;font-size:10px}
+}
+@media(max-width:369px){#seals img{width:15px;height:15px}#entries em{font-size:12px}#entries small{letter-spacing:0}}
+@media(max-height:505px){#clue{display:none}#journal,#options{max-height:calc(100dvh - 89px)}#entries button{padding:8px 0}#quest,#journal{top:calc(100% + 5px)}}
+#stops:not(:empty){display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px 16px;border-top:1px solid #f6e3bf38;padding:16px 0 6px}
+#stops button{font:15px var(--song);letter-spacing:.06em;color:#f6ddac;padding:5px 0}
+#mountainFoot{display:flex;justify-content:space-between;margin-top:9px;align-items:center}
+#mountainFoot a{color:#eeead7bd;font:12px var(--ui);text-decoration:none;letter-spacing:.08em}
+#mountainFoot button{font:14px var(--song);color:#dfcfb2;letter-spacing:.09em;padding:7px 0}
+#stops button:hover,#mountainFoot :hover{color:white;text-decoration:underline;text-underline-offset:5px}
+#atlas{color:#ffeac2;white-space:nowrap}
+#atlas kbd{font:11px var(--ui);border:1px solid #ffedc68c;margin:0 0 0 7px;padding:2px 4px;border-radius:3px}
+#mountains{position:absolute;right:0;top:calc(100% + 14px);width:min(465px,91vw);max-height:calc(100dvh - 114px);overflow:auto;pointer-events:auto;touch-action:pan-y;z-index:4;background:radial-gradient(ellipse at 50% 55%,#364a43bd,transparent 63%),linear-gradient(147deg,#1c343af7,#14282efa 72%,#322d2af9);border:1px solid #dfbc7ca1;box-shadow:inset 0 0 0 5px #14282d75,0 18px 44px #0a161f40;backdrop-filter:blur(15px);border-radius:4px;padding:18px 22px 22px;text-shadow:none}
+#mountains:not([hidden]){animation:unfold .23s ease-out}
+#closeAtlas{margin-left:auto;color:#efdebd;font:25px/1 var(--ui);width:37px;height:37px;padding:0}
+#summits{position:relative;display:grid;align-items:center;grid-template-columns:repeat(3,1fr);gap:8px 1px;margin-top:2px}
+#summits:before{content:'';position:absolute;left:50%;top:50%;width:52%;aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #ceaf7842;border-radius:50%;box-shadow:0 0 0 4px #10282e66,0 0 0 5px #ceaf781f;pointer-events:none}
+#summits button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:88px;border:1px solid transparent;font-weight:500;font-size:21px;letter-spacing:.18em;line-height:1.35}
+#summits [data-peak=songshan]{grid-area:2/2}
+#summits [data-peak=hengshan-north]{grid-area:1/2}
+#summits [data-peak=hengshan-south]{grid-area:3/2}
+#summits [data-peak=huashan]{grid-area:2/1}
+#summits [data-peak=taishan]{grid-area:2/3}
+#summits em{font:13px var(--song);letter-spacing:.24em;color:var(--gold)}
+#summits small{font:12px var(--ui);color:#e8e2d7cc;letter-spacing:.07em}
+#summits button[aria-current]{color:#fff1c8;background:linear-gradient(90deg,transparent,#893c2faf 32%,#893c2faf 68%,transparent)}
+#summits button:hover,#summits button:focus-visible{background:#b5915652;border-color:#fbdb9688}
+main:has(#mountains:not([hidden])) :is(#quest,#advice,#meter){display:none}
+@media(max-width:860px),(pointer:coarse){
+  #atlas kbd{display:none}
+  header:has(#atlas:not([hidden]))>section{display:block}
+  header:has(#atlas:not([hidden])) #place{display:block;border:none;white-space:nowrap;padding:0;margin-top:6px;letter-spacing:.08em}
+  #mountains{padding:12px 14px 16px}
+  #summits button{min-height:68px;font-size:18px;padding:5px 0}
+}
+@media(max-width:560px){
+  header:has(#atlas:not([hidden])) #place{position:absolute;top:100%;font-size:13px}
+  header:has(#atlas:not([hidden])) #quest{top:calc(100% + 36px)}
+  #mountains{top:calc(100% + 33px);max-height:calc(100dvh - 123px)}
+  header:has(#atlas:not([hidden])) nav button{white-space:nowrap}
+}
+@media(max-height:430px){
+  #summits{grid-template-columns:repeat(5,1fr);margin-top:6px}
+  #summits button[data-peak]{grid-area:auto}
+  #summits:before{display:none}
+}
+#fitting{display:none}
+main.studying{background:none}
+main.studying>:not(#fitting,#meter,#message){display:none}
+main.studying #fitting{display:flex;gap:21px;position:absolute;right:max(18px,3vw);bottom:max(18px,env(safe-area-inset-bottom));align-items:center;padding:0 18px;border:1px solid #fff4;border-radius:3px;background:#112728ad}
+#fitting button{font:15px var(--song);min-height:44px}
+#fitting button:hover{color:#f4d297}
+@media(pointer:coarse){#fitting kbd,#portrait kbd{display:none}}
+</style>
+</head>
+<body>
+<canvas aria-label="仙境游园"></canvas>
+<main>
+  <header>
+    <section><h1 id="name"></h1><span id="place"></span></section>
+    <nav>
+      <button id="atlas" aria-expanded="false" aria-controls="mountains" hidden>五岳图<kbd>Y</kbd></button>
+      <button id="sound">听景</button>
+      <button id="settings" aria-controls="options" aria-expanded="false" title="画质与视角">设置</button>
+      <button id="reset" title="R">归位</button>
+      <button id="hide" title="H">静观</button>
+      <button id="screen" aria-label="全屏"></button>
+    </nav>
+    <aside id="mountains" aria-label="五岳图" hidden>
+      <div class="booktop">
+        <h2 id="atlasTitle">五岳图</h2><button id="closeAtlas" aria-label="合上五岳图">×</button>
+      </div>
+      <div id="summits"></div>
+      <div id="stops"></div>
+      <div id="mountainFoot">
+        <button id="tourMode"></button>
+        <a href="仙境游园/五岳·山形考据.html#sources" target="_blank" rel="noopener">地形与路线出处</a>
+      </div>
+    </aside>
+    <aside id="options" aria-label="画质与视角" hidden>
+      <section class="quality-head">
+        <span id="quality-title">画质</span>
+        <button id="measure" title="显示性能数据 (P)" aria-pressed="false"><span id="rate"></span>性能数据</button>
+      </section>
+      <section id="quality" role="radiogroup" aria-labelledby="quality-title">
+        <label><input type="radio" name="quality" value="high" checked autocomplete="off"><span>高</span></label>
+        <label><input type="radio" name="quality" value="medium" autocomplete="off"><span>中</span></label>
+        <label><input type="radio" name="quality" value="low" autocomplete="off"><span>低</span></label>
+      </section>
+      <section class="daylight"><label for="hour">时辰</label><output id="hourValue" for="hour" aria-live="off"></output>
+        <select id="hour" autocomplete="off">
+          <option value="original">原景</option>
+          <option value="dawn">晨曦</option>
+          <option value="noon">晴昼</option>
+          <option value="dusk">晚照</option>
+          <option value="night">月夜</option>
+          <option value="cycle">昼夜流转</option>
+        </select>
+      </section>
+      <section id="routes">
+        <button id="toIsland" hidden>东堤 · 桃花岛</button>
+        <button id="toManor" hidden>西堤 · 梅庄</button>
+        <button id="toReeds" hidden>南堤 · 芦雪汀</button>
+        <button id="toGorge" hidden>北岸 · 云门雪峡</button>
+      </section>
+      <label id="inkOption" hidden><span><kbd>M</kbd>水墨设色</span><input id="ink" type="checkbox" autocomplete="off"></label>
+      <button id="portrait" type="button"><kbd>K</kbd>近看清灵</button>
+      <label for="sensitivity">镜头灵敏度<output id="amount" for="sensitivity">100%</output></label>
+      <input type="range" id="sensitivity" min="35" max="200" value="100" step="5">
+      <label>前行时镜头自动回正<input id="follow" type="checkbox" checked></label>
+      <label>反转上下视角<input id="invert" type="checkbox"></label>
+      <div>
+        <button id="cycle"><kbd>V</kbd><span id="rangeName">中景</span></button>
+        <button id="center"><kbd>X</kbd>回到身后</button>
+      </div>
+      <p>拖动环视，点击锁定鼠标，Esc 释放。滚轮调远近，按住 C 回望，R 归位。按 J 打开三花笺。</p>
+      <details id="motionCredits">
+        <summary>动作来源</summary>
+        行走与疾跑经剪辑、重定向和混合，待机动作经适配。<br>
+        <a href="https://accad.osu.edu/research/motion-lab/mocap-system-and-data" target="_blank" rel="noopener">Open Motion Project · ACCAD / The Ohio State University · Female 1 B02 T2、C03</a>
+        · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a><br>
+        <a href="https://www.ianxmason.com/100style/" target="_blank" rel="noopener">100STYLE · Ian Mason</a>
+        · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
+      </details>
+    </aside>
+    <section id="quest">
+      <button id="flowers" aria-controls="journal" aria-expanded="false" title="三花笺 (J)">
+        <span id="seals"></span><span>三花笺</span><kbd>J</kbd>
+      </button>
+      <button id="call" hidden><kbd>L</kbd><span id="actionName">召唤赤龙</span></button>
+      <span id="clue"></span>
+    </section>
+    <aside id="journal" aria-label="三花笺" hidden>
+      <div class="booktop">
+        <h2>三花笺</h2><span id="total"></span>
+        <button id="closeBook" aria-label="合上三花笺">×</button>
+      </div>
+      <p id="invitation"></p>
+      <div id="entries"></div>
+      <p id="unsaved" hidden>浏览器未能保存，本次游园仍可收集。</p>
+      <button id="callInBook" hidden>召唤赤龙</button>
+      <button id="backLake" hidden>返回太湖寻花</button>
+    </aside>
+  </header>
+  <div id="meter" hidden></div>
+  <aside id="advice" aria-label="画质建议" aria-live="polite" hidden>
+    <span>画面有些卡顿</span>
+    <button id="reduce"><kbd>G</kbd><span id="suggestion"></span></button>
+    <button id="dismiss" aria-label="保持当前画质" title="保持当前画质">×</button>
+  </aside>
+  <div id="message" role="status"></div>
+  <div id="stick"><i></i></div>
+  <button id="jump">御剑</button>
+  <div id="elevation" hidden><button id="lower" aria-label="下降">↓</button><button id="raise" aria-label="上升">↑</button></div>
+  <footer>
+    <div id="tip"></div>
+    <button id="go"><kbd>F</kbd><span id="destination"></span></button>
+  </footer>
+  <div id="fitting">
+    <button id="listen">回眸</button>
+    <button id="fit">看面容</button>
+    <button id="leaveFit"><kbd>K</kbd>回游园</button>
+  </div>
+</main>
+<div id="veil"></div>
+<div id="loading"><span>仙境游园</span></div>
+<script>/* APP */</script>
+</body></html>

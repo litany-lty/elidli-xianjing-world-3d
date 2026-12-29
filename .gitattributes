@@ -1,0 +1,4 @@
+# The offline HTML includes each upstream license verbatim.
+work/twin/vendor/*.LICENSE -text whitespace=cr-at-eol
+*.u16 binary
+*.bin binary
