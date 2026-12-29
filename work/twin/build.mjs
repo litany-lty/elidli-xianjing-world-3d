@@ -13,7 +13,8 @@ import {needleAtlas} from './yue-atlas.mjs'
 import {coverSouthPeak} from './hua-survey.mjs'
 
 const here=fileURLToPath(new URL('.',import.meta.url))
-const out=path.resolve(here,'../../outputs')
+const outputArg=process.argv.find(arg=>arg.startsWith('--out='))
+const out=outputArg?path.resolve(outputArg.slice('--out='.length)):path.resolve(here,'../../outputs')
 const library=path.resolve(here,'../game/node_modules')
 // Pin one copy of Three across the game and its extensions. The offline
 // distribution also carries the original license notices for each module.
@@ -364,6 +365,7 @@ async function landscapes(){
   }
 }
 async function engine(){
+  fs.mkdirSync(out,{recursive:true})
   const result=await build({...config,entryPoints:['main.js'],format:'iife',minify:true,
     loader:{'.jpg':'dataurl','.webp':'dataurl','.mp3':'dataurl'}})
   const notices=libraries.map(([name,version,key])=>
@@ -404,6 +406,18 @@ async function engine(){
       fs.writeFileSync(path.join(out,prefix+'·'+name+'.html'),entry)
     }
   }
+  // The in-game atlas links to the field guide, including its offline photographs.
+  const guide=path.join(here,'real-ranges','offline',title)
+  const guideOut=path.join(out,title)
+  fs.mkdirSync(guideOut,{recursive:true})
+  const page='五岳·山形考据.html'
+  fs.copyFileSync(path.join(guide,page),path.join(guideOut,page))
+  const records='五岳实录'
+  fs.mkdirSync(path.join(guideOut,records),{recursive:true})
+  for(const entry of fs.readdirSync(path.join(guide,records),{withFileTypes:true})){
+    if(!entry.isFile() || !/^[^.]+\.(jpg|json|geojson|md)$/.test(entry.name))continue
+    fs.copyFileSync(path.join(guide,records,entry.name),path.join(guideOut,records,entry.name))
+  }
   console.log('Game',(Buffer.byteLength(html)/1048576).toFixed(2),'MiB')
 }
 async function studio(){
@@ -412,7 +426,7 @@ async function studio(){
       import * as T from 'three'
       import {common,loadWorld,release} from './landscape.js'
       import {createFinish} from './finish.js'
-      import sunset from '../../outputs/仙境游园/概念原画/黄山·云瀑回天.png'
+      import sunset from './art/黄山·云瀑回天.png'
       import barkColour from '../game/art/sakura_bark_diff_1k.jpg'
       import barkHeight from '../game/art/sakura_bark_disp_1k.jpg'
       import height from '../game/art/snow_02_disp_1k.jpg'

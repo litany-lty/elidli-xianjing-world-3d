@@ -15,3 +15,7 @@ node_modules/
 *.glb
 *.fbx
 *.zip
+/outputs/
+/work/garden-polish/frames/
+/work/twin/studio.html
+/work/twin/仙境游园/三维地图/
